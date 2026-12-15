@@ -1,0 +1,34 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=description content="Estimate the fence distance for any hit at Ebbets Field, Big League Dreams Chino Hills."><title>BaseballVision | Ebbets Field • Chino Hills</title>
+<style>*{box-sizing:border-box}body{margin:auto;max-width:640px;background:#091c23;color:#f8f7ec;font:16px/1.45 system-ui;padding:20px}small,b,a{color:#a2e8d1}h1{margin:2px 0 8px;letter-spacing:-1px}p{margin:8px 0}output{font-size:32px;font-weight:750;color:#ffdc70}svg{display:block;width:100%;touch-action:none;cursor:crosshair}text{fill:white;font:bold 15px system-ui;text-anchor:middle}input{width:100%;accent-color:#ffdc70}section{display:flex;justify-content:space-between;align-items:center;border-block:1px solid #42616b;padding:6px 0}footer{font-size:14px;color:#bbccd0;margin-top:18px}</style>
+<header style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><strong style="font:bold italic 24px system-ui;letter-spacing:-1px">Baseball<span style="color:#ffdc70">Vision</span></strong><button id="share" style="background:#ffdc70;color:#091c23;font:bold 14px system-ui;border:0;padding:9px 14px;cursor:pointer">Share hit ↗</button></header><small>BIG LEAGUE DREAMS &nbsp; / &nbsp; CHINO HILLS, CA</small><h1>Ebbets Field</h1>
+<section><output id="result">≈ 305 ft</output><b id="direction">Straightaway center</b></section>
+<svg id="field" viewBox="-246 -353 492 386" aria-label="Estimated fence distances in feet as viewed from home plate">
+<path d="M0 0L-202 -202L-40 -307L46 -304L192 -192Z" fill="#17594e" stroke="#eef2dd" stroke-width="2"/>
+<path d="M0 0L-82 -82Q0 -167 82 -82Z" fill="#af7151"/><path d="M0 0L-48 -48L0 -96L48 -48Z" fill="#286f58" stroke="white"/>
+<path d="M-141 -141A200 200 0 0 1 141 -141M-177 -177A250 250 0 0 1 177 -177" stroke="#b9ead5" opacity=".5" stroke-dasharray="4 5" fill="none"/>
+<text x="-53" y="-184">200</text><text x="-64" y="-233">250</text>
+<text x="-210" y="-216">285</text><text x="-125" y="-282">285</text><text y="-321">305</text><text x="129" y="-277">280</text><text x="206" y="-204">270</text>
+<path id="ray" stroke="#ffdb61" stroke-width="3"/><circle id="dot" r="6" fill="#ffdb61"/><circle r="5" fill="white"/><text y="22">HOME</text></svg>
+<input type=range min="-45" max="45" value="0" id="angle" aria-label="Degrees from center field">
+<div style="display:flex;justify-content:space-between"><small>LEFT LINE</small><small>CENTER</small><small>RIGHT LINE</small></div>
+<p>Tap the field or move the slider to match where the ball crossed the wall. The readout estimates the horizontal distance from home plate to the permanent fence.</p>
+<footer>Allow roughly 5–10 ft for map uncertainty, plus any uncertainty in direction. A ball that cleared the wall may have traveled farther. Temporary fences change the estimate.<p>Based on Esri World Imagery and Google satellite views of the eastern diamond. Field identification inferred from turf and wall configuration. Unofficial measurements rounded to 5 ft.</p><a href="https://www.google.com/maps/@33.9588766,-117.6770282,19z/data=!3m1!1e3">Check satellite view ↗</a></footer>
+<script>
+const el=id=>document.getElementById(id),field=el('field'),slider=el('angle');
+function draw(){
+let a=+slider.value,t=Math.tan(a*Math.PI/180),d=307+40*105/162;
+d=Math.min(d/(1-105/162*t),(307-40*3/86)/(1+3/86*t),(304+46*112/146)/(1+112/146*t));
+let x=d*t;el('ray').setAttribute('d','M0 0L'+x+' '+(-d));el('dot').setAttribute('cx',x);el('dot').setAttribute('cy',-d);
+el('result').value='≈ '+5*Math.round(Math.hypot(x,d)/5)+' ft';el('direction').textContent=a?Math.abs(a)+'° '+(a<0?'left':'right')+' of center':'Straightaway center'}
+function point(e){let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(field.getScreenCTM().inverse());if(p.y<0){slider.value=Math.atan2(p.x,-p.y)*180/Math.PI;draw()}}
+field.onpointerdown=e=>{field.setPointerCapture(e.pointerId);point(e)};field.onpointermove=e=>{if(e.buttons)point(e)};slider.oninput=draw;
+const start=Number(new URLSearchParams(location.search).get('angle'));
+if(Number.isFinite(start))slider.value=start;
+draw();
+el('share').onclick=async function(){
+const url=new URL(location.href);url.searchParams.set('angle',slider.value);
+try{if(navigator.share)await navigator.share({title:document.title,text:'Ebbets Field • '+el('result').value+' to the fence',url:url.href});
+else{await navigator.clipboard.writeText(url.href);this.textContent='Copied!';setTimeout(()=>this.textContent='Share hit ↗',1800)}}
+catch(e){if(e.name!=='AbortError')prompt('Copy this link',url.href)}
+}
+</script></html>
