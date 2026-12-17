@@ -1,0 +1,64 @@
+name: BaseballVision daily team lists
+on:
+  schedule:
+    - cron: '37 12 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/baseballvision-teams.cjs']
+permissions:
+  contents: read
+concurrency:
+  group: baseballvision-team-import
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser for public USSSA lists
+        run: |
+          npm install --prefix "$RUNNER_TEMP/teamtools" --ignore-scripts playwright@1.57.0
+          "$RUNNER_TEMP/teamtools/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Refresh organizer lists
+        run: NODE_PATH="$RUNNER_TEMP/teamtools/node_modules" node scripts/baseballvision-teams.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: teams
+          path: public/baseballvision/teams.json
+          retention-days: 2
+  publish:
+    needs: collect
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: teams
+          path: public/baseballvision
+      - name: Publish only the team database
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node -e "if(require('./public/baseballvision/teams.json').version!==1) process.exit(1)"
+          git add public/baseballvision/teams.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Refresh BaseballVision public team listings"
+            git push origin HEAD:main
+            gh workflow run deploy.yml --ref main
+          fi
