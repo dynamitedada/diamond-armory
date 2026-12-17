@@ -1,7 +1,7 @@
 <!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>BaseballVision • Review</title>
 <style>body{background:#0c2026;color:white;font:16px/1.5 system-ui;max-width:760px;margin:4vw auto;padding:14px}button,input{padding:12px;margin:5px;font:inherit}article{padding:16px;background:#143038;margin:16px 0;overflow-wrap:anywhere}a,h2{color:#cdff75}img{display:block;max-width:100%}</style>
 <h2>BaseballVision / Owner review</h2>
-<p>Use the REVIEW_KEY from the service environment. Keep it private. Check the field, date, measurement method and configuration. Approving a permanent tape, laser or official measurement affects the profile. Rejecting permanently deletes the photo.</p>
+<p>Use the REVIEW_KEY from the service environment. Keep it private. Check the field, date, measurement method and configuration. Approving a permanent tape, laser official or documented tournament measurement affects the profile. Rejecting permanently deletes the photo.</p>
 <form><input id="key" type="password" required placeholder="Review key" autocomplete="off"><button>Open queue</button></form>
 <div id="list"></div><button id="older" hidden>Older entries</button>
 <script>
@@ -13,7 +13,7 @@ if(!r.ok)throw Error('Request failed. Check the key and try again.');return path
 async function load(){
 try{let rows=await api('queue?before='+last);older.hidden=rows.length<100;
 if(!last)list.textContent=rows.length?'':'No submissions yet.';
-for(let r of rows){last=r.id;let card=document.createElement('article'),link=document.createElement('a'),note=document.createElement('p'),status=document.createElement('b');link.href='https://dynamitedada.github.io/diamond-armory/baseballvision/?field='+encodeURIComponent(r.field);link.target='_blank';link.rel='noreferrer';link.textContent=r.field;note.textContent=['#'+r.id,r.username,r.observed.slice(0,10),r.config,['Photo','Tape','Laser','Official','Aerial','Other'][r.method],r.spot,r.feet+' ft',r.note].join(' · ');status.textContent=r.status;card.append(link,note,status,document.createElement('br'));
+for(let r of rows){last=r.id;let card=document.createElement('article'),link=document.createElement('a'),note=document.createElement('p'),status=document.createElement('b');link.href='https://dynamitedada.github.io/diamond-armory/baseballvision/?field='+encodeURIComponent(r.field);link.target='_blank';link.rel='noreferrer';link.textContent=r.field;note.textContent=['#'+r.id,r.username,r.observed.slice(0,10),r.config,['Photo','Tape','Laser','Official','Aerial','Other','Tournament document'][r.method],r.spot,r.feet+' ft',r.note].join(' · ');status.textContent=r.status;card.append(link,note,status,document.createElement('br'));
 function button(name,fn){let b=document.createElement('button');b.textContent=name;b.onclick=async()=>{try{await fn(b)}catch(e){alert(e.message)}};card.append(b)}
 if(r.attached)button('Photo',async b=>{let img=new Image();img.src=URL.createObjectURL(await api('photo/'+r.id));b.replaceWith(img)});
 for(let action of ['approved','rejected','pending'])button(action,async()=>{if(!confirm('Set #'+r.id+' to '+action+'?'))return;await api('review',{id:r.id,status:action});status.textContent=action});list.append(card)}
