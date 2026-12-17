@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/baseballvision-teams.cjs']
+    paths: ['scripts/baseballvision-teams.cjs', '.github/workflows/baseballvision-teams.yml']
 permissions:
   contents: read
 concurrency:
@@ -14,19 +14,19 @@ concurrency:
 jobs:
   collect:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
       - name: Install browser for public USSSA lists
         run: |
           npm install --prefix "$RUNNER_TEMP/teamtools" --ignore-scripts playwright@1.57.0
-          "$RUNNER_TEMP/teamtools/node_modules/.bin/playwright" install --with-deps chromium
+          "$RUNNER_TEMP/teamtools/node_modules/.bin/playwright" install --only-shell chromium
       - name: Refresh organizer lists
         run: NODE_PATH="$RUNNER_TEMP/teamtools/node_modules" node scripts/baseballvision-teams.cjs
       - uses: actions/upload-artifact@v4
@@ -42,7 +42,7 @@ jobs:
       contents: write
       actions: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: main
       - uses: actions/download-artifact@v4
