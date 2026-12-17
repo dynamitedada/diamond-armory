@@ -362,15 +362,16 @@ if($('nextEvent'))$('nextEvent').onclick=()=>pick('schedule',future(p)[0])
 const ranges=[5,10,25,50,100,250],radiusChoices=r=>ranges.map(n=>'<option value="'+n+'" '+(r===n?'selected':'')+'>'+n+' miles</option>').join('');
 let prefs={},radius=100,updateHome=()=>{},radiusChanged=false;
 try{let savedRadius=Number(localStorage.getItem('bvMiles'));if(ranges.includes(savedRadius))radius=savedRadius}catch{}
-let chosenTeam=null,teamRows=[],teamFeed={},teamThrough='',teamLoaded=false;
+let entryCounts=new Map(),chosenTeam=null,teamRows=[],teamFeed={},teamThrough='',teamLoaded=false;
 const teamKey=s=>s.normalize('NFKD').toLowerCase().replace(/\b(\d{1,2})\s*u\b/g,'$1u').replace(/[^a-z0-9]/g,'');
 const clubKey=s=>teamKey(s.replace(/\b\d{1,2}\s*u\b/gi,''));
 const teamTitle=t=>t.name+(t.age&&!new RegExp('\\b'+t.age+'\\s*u\\b','i').test(t.name)?' · '+t.age+'U':'');
 function indexTeams(){
-teamRows=[];
+teamRows=[];entryCounts.clear();
 for(let [k,e] of Object.entries(events)){
 if(!up(k)||e.cancelled)continue;
 let g=teamFeed[k]?.groups||entries[k]||{};
+let prior=teamRows.length;
 for(let [a,group] of Object.entries(g)){
 let names=Array.isArray(group)?group:typeof group==='string'?group.split('|'):[];
 for(let name of names){
@@ -379,7 +380,9 @@ let age=+a||Number(name.match(/\b(\d{1,2})\s*u\b/i)?.[1])||0;
 let key=teamKey(name),alias=clubKey(name);
 if(key)teamRows.push({k,name,age,key,alias})
 }
-}}
+}
+if(teamFeed[k]?.groups||entries[k])entryCounts.set(k,teamRows.length-prior)
+}
 teamRows.sort((a,b)=>day(a.k)-day(b.k)||a.name.localeCompare(b.name))
 }
 indexTeams();
@@ -446,7 +449,7 @@ let sites=parks.filter(p=>p.games?.[k]).map(p=>({p,mi:pos?hav(pos,p.center):0}))
 if(!sites.length||(!hit&&sites[0].mi>radius))continue;let assignments=gameSites(hit);if(assignments.length)sites.sort((a,b)=>Number(assignments.some(t=>t[2]===b.p.id))-Number(assignments.some(t=>t[2]===a.p.id)));
 let major=/world series|championship|qualifier|\bNIT\b|national|regional/i.test(e.name);
 rows.push({k,e,sites,major,mi:sites[0].mi,hit,assignments})}
-return rows.sort((a,b)=>Number(!!b.hit)-Number(!!a.hit)||(a.hit&&b.hit?day(a.k)-day(b.k):0)||week(a.k)-week(b.k)||(b.e.teams||0)-(a.e.teams||0)||Number(b.major)-Number(a.major)||b.sites.length-a.sites.length||a.mi-b.mi||day(a.k)-day(b.k))
+return rows.sort((a,b)=>Number(!!b.hit)-Number(!!a.hit)||(a.hit&&b.hit?day(a.k)-day(b.k):0)||week(a.k)-week(b.k)||(entryCounts.get(b.k)??b.e.teams??0)-(entryCounts.get(a.k)??a.e.teams??0)||Number(b.major)-Number(a.major)||b.sites.length-a.sites.length||a.mi-b.mi||day(a.k)-day(b.k))
 }
 let satelliteWanted=params.get('view')==='satellite',viewVersion=0;
 function fieldSwitch(){
@@ -671,7 +674,7 @@ loc.textContent=focused?'· Team events include travel outside this radius':(mes
 $('switches').hidden=rows.length<2;if(!rows.length){preview(pos,league,[]);track.innerHTML='';hosts.innerHTML='<p>No matching tournaments listed for the next twelve weeks. Try another city or clear the directory filters.</p>';return}
 let preferred=explicitEvent?null:teamMatches(prefs).find(m=>rows.some(r=>r.k===m.k));
 let active=rows.find(r=>r.k===(preferred?.k||selected))||rows[0];if(active.k!==selected)selectedPark='';selected=active.k;
-track.innerHTML=rows.map(({k,e,sites,mi})=>'<button data-event="'+k+'" aria-pressed="'+(k===selected)+'"><span class="split"><small class="lime">'+e.org+'</small><small>'+stamp(k)+'</small></span><strong>'+e.name+'</strong><span class="foot">'+(e.teams?e.teams+' teams · ':'')+sites[0].p.city+', '+state(sites[0].p)+(pos?' · '+miles(mi):'')+' · '+sites.length+(sites.length===1?' park':' parks')+'</span></button>').join('');
+track.innerHTML=rows.map(({k,e,sites,mi})=>'<button data-event="'+k+'" aria-pressed="'+(k===selected)+'"><span class="split"><small class="lime">'+e.org+'</small><small>'+stamp(k)+'</small></span><strong>'+e.name+'</strong><span class="foot">'+(entryCounts.has(k)?(entryCounts.get(k)?entryCounts.get(k)+(entryCounts.get(k)===1?' team entry · ':' team entries · '):''):(e.teams?e.teams+' teams · ':''))+sites[0].p.city+', '+state(sites[0].p)+(pos?' · '+miles(mi):'')+' · '+sites.length+(sites.length===1?' park':' parks')+'</span></button>').join('');
 function show(r,override=false){
 selected=r.k;for(let b of track.children)b.setAttribute('aria-pressed',b.dataset.event===selected);
 hosts.innerHTML='<div class="split"><h2>Tournament parks <span class="lime">/ '+r.sites.length+'</span></h2>'+ext(r.e.url,'Organizer venue list')+'</div><small>'+esc(r.e.name)+' · '+stamp(r.k)+'</small>'+teamSource(r.k,r.hit)+'<div class="venues">'+r.sites.map(({p,mi})=>{
