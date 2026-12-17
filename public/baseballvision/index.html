@@ -72,6 +72,13 @@ function imageSource(f,backup){
  if(f?.imagery==='charlotte'&&!backup)return 'https://agis.charlottecountyfl.gov/arcgis/rest/services/Aerials/Aerials2026/MapServer/export';
  return backup?'https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage':'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export'
 }
+function imageURL(f,alt,box){
+ // Keep the projected pixel size inside the available imagery levels for small extents.
+ // Every layer keeps the exact same square footprint, including the zoomed infield.
+ let [left,,right]=box.split(',').map(Number);
+ const side=alt||f?.imagery==='charlotte'?1000:Math.max(128,Math.min(1000,Math.floor((right-left)/.33)));
+ return imageSource(f,alt)+'?bbox='+box+'&bboxSR=3857&imageSR=3857&size='+side+','+side+'&format=jpg&f=image';
+}
 function olderSite(f){return f?.noOlder||f?.imagery==='charlotte'}
 function chartMarks(f){
  let t=new Set([...Object.keys(f.listed||{}),...Object.keys(f.measured||{})]);
@@ -316,7 +323,7 @@ for(let [key,val] of Object.entries(attrs))photo.setAttribute(key,val);
 info.textContent=backup?'Trying alternate aerial imagery…':'Loading satellite imagery…';
 let settled=false;
 function finish(){if(settled||version!==viewVersion)return false;settled=true;clearTimeout(timer);return true}
-let timer=setTimeout(()=>photo.onerror(),backup?20000:12000);
+let timer=setTimeout(()=>photo.onerror(),backup?40000:30000);
 photo.onload=()=>{if(!finish())return;svg.setAttribute('data-photo','on');info.textContent=(backup?'USGS NAIP':f.imagery==='charlotte'?'Charlotte County 2026':'Esri World Imagery')+' · Estimated overlay · Center field up'};
 photo.onerror=()=>{
 if(!finish())return;photo.remove();
@@ -325,7 +332,7 @@ profile.setAttribute('aria-pressed','true');sat.setAttribute('aria-pressed','fal
 info.textContent='Imagery unavailable. Showing fence profile. Select Satellite to retry.'
 };
 svg.insertBefore(photo,svg.firstChild);
-photo.setAttribute('href',imageSource(f,backup)+'?bbox='+box+'&bboxSR=3857&imageSR=3857&size=1000,1000&format=jpg&f=image')
+photo.setAttribute('href',imageURL(f,backup,box))
 }
 load(false)
 }
@@ -635,12 +642,12 @@ $('hint').textContent=['Tap home plate to start.','Tap the wall or landing spot.
 $('copyLine').disabled=a.length!==2;$('scale').textContent='View width ≈ '+Math.round(span/.3048)+' ft';
 overlay.innerHTML=(showGuide&&!(olderSite(p.fields[0])&&$('layer').selectedIndex===1)?(focus?[focus]:p.fields).map(f=>overlayField(f,toXY,project,cos,span)).join(''):'')+(!focus&&span>=230&&!line.length&&!(olderSite(p.fields[0])&&$('layer').selectedIndex===1)?pins.map((v,i)=>{let [x,y]=toXY(v);return '<g transform="translate('+x+' '+y+')"><circle r="21" fill="#101e29" stroke="#dbff6b" stroke-width="4"/><text text-anchor="middle" y="8" fill="white" font-weight="bold" font-size="22">'+(p.labels?.[i]||String.fromCharCode(65+i))+'</text></g>'}).join(''):'')+(a.length===2?'<path d="M'+a[0]+'L'+a[1]+'" stroke="#081a20" stroke-width="10"/><path d="M'+a[0]+'L'+a[1]+'" stroke="#d5fe69" stroke-width="5"/>':'')+a.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="10" fill="'+(i?'#d5fe69':'white')+'" stroke="#081a20" stroke-width="4"/>').join('');
 }
-function loadMap(){let r=span/2/cos,box=[C[0]-r,C[1]-r,C[0]+r,C[1]+r].map(x=>x.toFixed(2)).join(','),alt=$('layer').selectedIndex===1;
+function loadMap(retry=true){let r=span/2/cos,box=[C[0]-r,C[1]-r,C[0]+r,C[1]+r].map(x=>x.toFixed(2)).join(','),alt=$('layer').selectedIndex===1;
 loading=true;$('loading').textContent='Loading aerial view…';img.style.opacity=0;overlay.style.visibility='hidden';
 $('credit').textContent=alt&&olderSite(p.fields[0])?'USDA NAIP · older site layout, overlay hidden':alt?'USGS · USDA NAIP':p.fields[0]?.imagery==='charlotte'?'Charlotte County · 2026':'Esri World Imagery · Maxar, Earthstar Geographics & GIS community';
 img.onload=()=>{loading=false;img.style.opacity=1;overlay.style.visibility='visible';$('loading').textContent='';render()};
-img.onerror=()=>{$('loading').textContent='Image unavailable. Try the other layer or zoom out.'};
-img.src=imageSource(p.fields[0],alt)+'?bbox='+box+'&bboxSR=3857&imageSR=3857&size=1000,1000&format=jpg&f=image';render()}
+img.onerror=()=>{if(retry===true&&!alt&&!olderSite(p.fields[0])&&$('layer').selectedIndex===0){$('layer').selectedIndex=1;loadMap(false);return}$('loading').textContent='Image unavailable. Try the other layer or zoom out.'};
+img.src=imageURL(p.fields[0],alt,box);render()}
 function pointAt(e){let b=photo.getBoundingClientRect();return [(e.clientX-b.left)*1000/b.width,(e.clientY-b.top)*1000/b.height]}
 photo.onpointerdown=e=>{if(!loading&&!drag){photo.setPointerCapture(e.pointerId);drag={v:pointAt(e),id:e.pointerId}}};
 photo.onpointermove=e=>{if(drag?.id===e.pointerId){let [x,y]=pointAt(e),t='translate('+(x-drag.v[0])/10+'%,'+(y-drag.v[1])/10+'%)';img.style.transform=overlay.style.transform=t}};
@@ -649,7 +656,7 @@ photo.onpointercancel=end;
 photo.onpointerup=e=>{if(drag?.id!==e.pointerId)return;let xy=pointAt(e),dx=xy[0]-drag.v[0],dy=xy[1]-drag.v[1];end();if(Math.hypot(dx,dy)>13){C=fromXY([500-dx,500-dy]);return loadMap()}
 if(!focus&&span>=230&&!line.length&&!(olderSite(p.fields[0])&&$('layer').selectedIndex===1)){let near=pins.map(v=>{let [x,y]=toXY(v);return [Math.hypot(x-xy[0],y-xy[1]),v]}).sort((a,b)=>a[0]-b[0])[0];if(near&&near[0]<32){let f=p.fields[pins.indexOf(near[1])];if(f?.ll){let d=Math.max(...f.curve.map(v=>v[1]))*.3048;C=[near[1][0]+Math.cos(f.bearing*rad)*d*.42/cos,near[1][1]-Math.sin(f.bearing*rad)*d*.42/cos];span=Math.max(115,d*1.8)}else{C=near[1].slice();span=215}return loadMap()}}
 line[line.length?1:0]=fromXY(xy);$('status').textContent='';render();if(!focus)history.replaceState(null,'',url())};
-$('layer').selectedIndex=params.get('layer')==='1'?1:0;$('layer').onchange=loadMap;
+$('layer').selectedIndex=params.get('layer')==='1'?1:0;$('layer').onchange=()=>loadMap(false);
 $('plus').onclick=()=>{span=Math.max(70,span/1.65);loadMap()};$('minus').onclick=()=>{span=Math.min(3800,span*1.65);loadMap()};
 $('overview').onclick=()=>{span=size;C=origin.slice();loadMap()};
 $('clearLine').onclick=()=>{line=[];$('status').textContent='';if(!focus)history.replaceState(null,'',url());render()};
