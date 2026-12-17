@@ -199,6 +199,687 @@
       },
       "source": "https://www.usssa.com/events/420635/whos-coming"
     },
+    "420856": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "8": [
+          "The IX"
+        ],
+        "9": [
+          "Braves Baseball Academy 9U",
+          "Five Tool Development 9u",
+          "Orangedale",
+          "Renegades",
+          "SB Hammerheads",
+          "SWF 9u",
+          "Texas Padres",
+          "Legacy Baseball Group 9u Black"
+        ],
+        "10": [
+          "212 Athlete",
+          "SoCal Aces Hodges",
+          "Trosky AZ 10U Gray",
+          "P3 Baseball Academy",
+          "Chino Hills Bolts Baseball 10u",
+          "La Costa Riptide 10U - DiNorscia",
+          "San Marcos Goats Baseball Club",
+          "ITZ Matadors 10u Flores",
+          "South Valley Players"
+        ],
+        "11": [
+          "AZ Venom BBA",
+          "Firebirds BBC",
+          "Heat Baseball Club",
+          "Hit Dogs Baseball Club",
+          "No Fear",
+          "South Bay Curve 11U",
+          "VVBC Nighthawks",
+          "Arsenal Elite Otero",
+          "Cave Creek Falcons 11U",
+          "GOAThletic Baseball Club 11u",
+          "ITZ Matadors 11u De Leon",
+          "JGB Arizona 11U",
+          "MMW Arizona 2034",
+          "Phoenix Aces 11u",
+          "rAZe Baseball",
+          "SWF 11U Black",
+          "Trosky AZ 11U Blue",
+          "SB Hammerheads 11U",
+          "Squires Baseball Saucedo",
+          "AZBC 2034 DF",
+          "Bombers",
+          "South Valley Players"
+        ],
+        "12": [
+          "Cave Creek Falcons",
+          "Free Agents Navy",
+          "Swarm 12U Silver",
+          "SWF 12U Teal",
+          "JGB Arizona 12U",
+          "Olive Hurricanes 12u- Rose",
+          "Trosky AZ 12U Blue",
+          "Havasu Vipers",
+          "Moonshots",
+          "Outlaws"
+        ],
+        "13": [
+          "Badguy Baseball 13u",
+          "Dirt Dawgs - Casas",
+          "Sidewinders Baseball 13u",
+          "South Bay Curve 13U East",
+          "SWF 13U Teal",
+          "Trosky AZ 13U White",
+          "951 Premier Baseball 13U Scout",
+          "ITZ Matadors 13u Fuller",
+          "MV Renegades",
+          "SW Futures 13U",
+          "Arizona Dragons 13u",
+          "South Bay Curve West",
+          "AZ Wildcatters 13U AAA - Bowden"
+        ],
+        "14": [
+          "14U AZ CLASH - Swanson",
+          "Coyotes",
+          "Full Count Baseball Academy - 14U",
+          "Trosky AZ 2031 Gray",
+          "Cave Creek Falcons",
+          "Diamond Kings",
+          "Marucci Athletics 14u Castrichini",
+          "The Players",
+          "Trosky AZ 2031 Blue",
+          "PXF Premier Baseball",
+          "AMDG Colts 14 U Nunez",
+          "SW Futures 14u"
+        ]
+      },
+      "source": "https://www.usssa.com/events/420856/whos-coming",
+      "registrations": [
+        [
+          8,
+          "The IX",
+          "8Op",
+          "Pending",
+          3366883
+        ],
+        [
+          9,
+          "Braves Baseball Academy 9U",
+          "9AA",
+          "Pending",
+          3384899
+        ],
+        [
+          9,
+          "Five Tool Development 9u",
+          "9AA",
+          "Pending",
+          3380172
+        ],
+        [
+          9,
+          "Orangedale",
+          "9AA",
+          "Pending",
+          3347749
+        ],
+        [
+          9,
+          "Renegades",
+          "9AA",
+          "Pending",
+          3375227
+        ],
+        [
+          9,
+          "SB Hammerheads",
+          "9AA",
+          "Pending",
+          3395553
+        ],
+        [
+          9,
+          "SWF 9u",
+          "9AA",
+          "Pending",
+          3405279
+        ],
+        [
+          9,
+          "Texas Padres",
+          "9AA",
+          "Pending",
+          3381023
+        ],
+        [
+          9,
+          "Legacy Baseball Group 9u Black",
+          "9AAA",
+          "Pending",
+          3382620
+        ],
+        [
+          10,
+          "212 Athlete",
+          "10AA",
+          "Pending",
+          3352290
+        ],
+        [
+          10,
+          "SoCal Aces Hodges",
+          "10AA",
+          "Pending",
+          3396267
+        ],
+        [
+          10,
+          "Trosky AZ 10U Gray",
+          "10AA",
+          "Approved",
+          3362986
+        ],
+        [
+          10,
+          "P3 Baseball Academy",
+          "10AA",
+          "Pending",
+          3360419
+        ],
+        [
+          10,
+          "Chino Hills Bolts Baseball 10u",
+          "10AAA",
+          "Pending",
+          3379538
+        ],
+        [
+          10,
+          "La Costa Riptide 10U - DiNorscia",
+          "10AAA",
+          "Pending",
+          3393835
+        ],
+        [
+          10,
+          "San Marcos Goats Baseball Club",
+          "10AAA",
+          "Pending",
+          3393944
+        ],
+        [
+          10,
+          "ITZ Matadors 10u Flores",
+          "10Maj",
+          "Pending",
+          3360576
+        ],
+        [
+          10,
+          "South Valley Players",
+          "10Maj",
+          "Pending",
+          3403137
+        ],
+        [
+          11,
+          "AZ Venom BBA",
+          "11AA",
+          "Approved",
+          3363790
+        ],
+        [
+          11,
+          "Firebirds BBC",
+          "11AA",
+          "Pending",
+          3371680
+        ],
+        [
+          11,
+          "Heat Baseball Club",
+          "11AA",
+          "Pending",
+          3374976
+        ],
+        [
+          11,
+          "Hit Dogs Baseball Club",
+          "11AA",
+          "Pending",
+          3395593
+        ],
+        [
+          11,
+          "No Fear",
+          "11AA",
+          "Pending",
+          3402825
+        ],
+        [
+          11,
+          "South Bay Curve 11U",
+          "11AA",
+          "Pending",
+          3373695
+        ],
+        [
+          11,
+          "VVBC Nighthawks",
+          "11AA",
+          "Approved",
+          3374491
+        ],
+        [
+          11,
+          "Firebirds BBC",
+          "11AA",
+          "Pending",
+          3371675
+        ],
+        [
+          11,
+          "Arsenal Elite Otero",
+          "11AAA",
+          "Pending",
+          3370974
+        ],
+        [
+          11,
+          "Cave Creek Falcons 11U",
+          "11AAA",
+          "Approved",
+          3352176
+        ],
+        [
+          11,
+          "GOAThletic Baseball Club 11u",
+          "11AAA",
+          "Approved",
+          3369892
+        ],
+        [
+          11,
+          "ITZ Matadors 11u De Leon",
+          "11AAA",
+          "Pending",
+          3361426
+        ],
+        [
+          11,
+          "JGB Arizona 11U",
+          "11AAA",
+          "Pending",
+          3363649
+        ],
+        [
+          11,
+          "MMW Arizona 2034",
+          "11AAA",
+          "Pending",
+          3375820
+        ],
+        [
+          11,
+          "Phoenix Aces 11u",
+          "11AAA",
+          "Pending",
+          3356405
+        ],
+        [
+          11,
+          "rAZe Baseball",
+          "11AAA",
+          "Pending",
+          3382748
+        ],
+        [
+          11,
+          "SWF 11U Black",
+          "11AAA",
+          "Pending",
+          3378123
+        ],
+        [
+          11,
+          "Trosky AZ 11U Blue",
+          "11AAA",
+          "Approved",
+          3362979
+        ],
+        [
+          11,
+          "SB Hammerheads 11U",
+          "11AAA",
+          "Pending",
+          3396716
+        ],
+        [
+          11,
+          "Squires Baseball Saucedo",
+          "11AAA",
+          "Pending",
+          3401807
+        ],
+        [
+          11,
+          "AZBC 2034 DF",
+          "11Maj",
+          "Pending",
+          3363492
+        ],
+        [
+          11,
+          "Bombers",
+          "11Maj",
+          "Pending",
+          3353777
+        ],
+        [
+          11,
+          "South Valley Players",
+          "11Maj",
+          "Pending",
+          3403135
+        ],
+        [
+          12,
+          "Cave Creek Falcons",
+          "12AA",
+          "Approved",
+          3354757
+        ],
+        [
+          12,
+          "Free Agents Navy",
+          "12AA",
+          "Pending",
+          3371558
+        ],
+        [
+          12,
+          "Swarm 12U Silver",
+          "12AA",
+          "Pending",
+          3353497
+        ],
+        [
+          12,
+          "SWF 12U Teal",
+          "12AA",
+          "Pending",
+          3378138
+        ],
+        [
+          12,
+          "JGB Arizona 12U",
+          "12AAA",
+          "Pending",
+          3363644
+        ],
+        [
+          12,
+          "Olive Hurricanes 12u- Rose",
+          "12AAA",
+          "Pending",
+          3391354
+        ],
+        [
+          12,
+          "Trosky AZ 12U Blue",
+          "12AAA",
+          "Approved",
+          3362936
+        ],
+        [
+          12,
+          "Havasu Vipers",
+          "12Maj",
+          "Pending",
+          3376626
+        ],
+        [
+          12,
+          "Moonshots",
+          "12Maj",
+          "Pending",
+          3356455
+        ],
+        [
+          12,
+          "Outlaws",
+          "12Maj",
+          "Pending",
+          3372781
+        ],
+        [
+          13,
+          "Badguy Baseball 13u",
+          "13AA",
+          "Pending",
+          3358387
+        ],
+        [
+          13,
+          "Dirt Dawgs - Casas",
+          "13AA",
+          "Pending",
+          3388466
+        ],
+        [
+          13,
+          "Sidewinders Baseball 13u",
+          "13AA",
+          "Pending",
+          3383150
+        ],
+        [
+          13,
+          "South Bay Curve 13U East",
+          "13AA",
+          "Pending",
+          3373666
+        ],
+        [
+          13,
+          "SWF 13U Teal",
+          "13AA",
+          "Pending",
+          3378143
+        ],
+        [
+          13,
+          "Trosky AZ 13U White",
+          "13AA",
+          "Approved",
+          3362935
+        ],
+        [
+          13,
+          "951 Premier Baseball 13U Scout",
+          "13AAA",
+          "Pending",
+          3378845
+        ],
+        [
+          13,
+          "ITZ Matadors 13u Fuller",
+          "13AAA",
+          "Pending",
+          3360611
+        ],
+        [
+          13,
+          "MV Renegades",
+          "13AAA",
+          "Pending",
+          3381713
+        ],
+        [
+          13,
+          "SW Futures 13U",
+          "13AAA",
+          "Pending",
+          3378140
+        ],
+        [
+          13,
+          "Arizona Dragons 13u",
+          "13Maj60/90",
+          "Pending",
+          3347400
+        ],
+        [
+          13,
+          "South Bay Curve West",
+          "13Maj60/90",
+          "Pending",
+          3370565
+        ],
+        [
+          13,
+          "AZ Wildcatters 13U AAA - Bowden",
+          "13Maj60/90",
+          "Pending",
+          3378177
+        ],
+        [
+          14,
+          "14U AZ CLASH - Swanson",
+          "14AA",
+          "Pending",
+          3363875
+        ],
+        [
+          14,
+          "Coyotes",
+          "14AA",
+          "Pending",
+          3362401
+        ],
+        [
+          14,
+          "Full Count Baseball Academy - 14U",
+          "14AA",
+          "Pending",
+          3365635
+        ],
+        [
+          14,
+          "Trosky AZ 2031 Gray",
+          "14AA",
+          "Approved",
+          3362926
+        ],
+        [
+          14,
+          "Cave Creek Falcons",
+          "14AAA",
+          "Approved",
+          3354760
+        ],
+        [
+          14,
+          "Diamond Kings",
+          "14AAA",
+          "Pending",
+          3348771
+        ],
+        [
+          14,
+          "Marucci Athletics 14u Castrichini",
+          "14AAA",
+          "Pending",
+          3376764
+        ],
+        [
+          14,
+          "The Players",
+          "14AAA",
+          "Approved",
+          3356401
+        ],
+        [
+          14,
+          "Trosky AZ 2031 Blue",
+          "14AAA",
+          "Approved",
+          3362923
+        ],
+        [
+          14,
+          "PXF Premier Baseball",
+          "14AAA",
+          "Pending",
+          3374450
+        ],
+        [
+          14,
+          "AMDG Colts 14 U Nunez",
+          "14Maj",
+          "Pending",
+          3372441
+        ],
+        [
+          14,
+          "SW Futures 14u",
+          "14Maj",
+          "Pending",
+          3378145
+        ]
+      ],
+      "venueClasses": {
+        "Cactus Yards": [
+          "12Maj",
+          "11Maj",
+          "10AAA",
+          "9Op",
+          "10Maj",
+          "9AAA",
+          "9Maj"
+        ],
+        "Gene Autry Park": [
+          "14AAA",
+          "13Maj60/90",
+          "14AA",
+          "14Maj"
+        ],
+        "Pioneer Community Park": [
+          "12AAA",
+          "12AA"
+        ],
+        "Red Mountain Baseball Complex": [
+          "14AAA",
+          "13Maj60/90",
+          "14AA",
+          "14Maj"
+        ],
+        "Rio Vista Sports Complex Phase I": [
+          "11AAA",
+          "11AA"
+        ],
+        "Snedigar Sports Complex": [
+          "13Maj60/90",
+          "10AAA",
+          "9Op",
+          "14AA",
+          "10Maj",
+          "9AAA",
+          "9Maj"
+        ],
+        "Victory Lane": [
+          "13AAA",
+          "13AA"
+        ],
+        "Rio Vista Sports Complex Phase II": [
+          "10AA",
+          "9AA",
+          "8Op",
+          "7Op"
+        ],
+        "Paloma Community Park": []
+      }
+    },
     "421889": {
       "date": "2026-12-17",
       "state": "ok",
