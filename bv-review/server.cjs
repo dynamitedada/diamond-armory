@@ -50,19 +50,31 @@ res.json({token:value})
 })
 app.post('/logout',member,async(req,res)=>{await query('delete from sessions where key=$1',[digest(token(req))]);res.json({ok:true})})
 app.post('/delete',member,json,async(req,res)=>{if(req.body?.confirm!==true)return res.sendStatus(400);await query('delete from members where id=$1',[req.uid]);res.json({ok:true})})
+app.post('/preferences',writeLimit,member,json,async(req,res)=>{
+const {nickname,team,age,radius}=req.body||{}
+if(typeof nickname!=='string'||nickname.length>40||typeof team!=='string'||team.length>90||!Number.isInteger(age)||age!==0&&(age<5||age>19)||![5,10,25,50,100,250].includes(radius))return res.sendStatus(400)
+await query("update members set prefs=$1 where id=$2",[JSON.stringify({nickname:nickname.trim(),team:team.trim(),age,radius}),req.uid])
+res.json({ok:true})
+})
+app.get('/myphoto/:id',member,async(req,res)=>{
+if(!/^\d{1,9}$/.test(req.params.id))return res.sendStatus(400)
+let [p]=await query('select photo from evidence where uid=$1 and id=$2',[req.uid,+req.params.id])
+if(!p?.photo)return res.sendStatus(404)
+res.type('jpeg').send(p.photo)
+})
 app.get('/me',member,async(req,res)=>{
-let [user]=await query('select * from ratings where uid=$1',[req.uid])
-let items=await query('select id,field,spot,feet,status,photo is not null as attached from evidence where uid=$1 order by id desc limit 50',[req.uid])
+let [user]=await query('select r.*,m.prefs from ratings r join members m on m.id=r.uid where r.uid=$1',[req.uid])
+let items=await query('select id,field,spot,feet,status,method,observed,note,config,photo is not null as attached from evidence where uid=$1 order by id desc',[req.uid])
 res.json({user,items})
 })
 app.get('/profiles',async(req,res)=>{
-res.json(await query("select e.id,e.uid,field,spot,feet,weight from evidence e join ratings r using(uid) where status='approved' and config='Permanent' and method in (1,2,3) and feet>0 order by e.id"))
+res.json(await query("select e.id,e.uid,field,spot,feet,weight from evidence e join ratings r using(uid) where status='approved' and config='Permanent' and method in (1,2,3,6) and feet>0 order by e.id"))
 })
 const fields=new Set(require('./fields.json'))
 app.post('/submit',writeLimit,member,express.json({limit:'1250kb'}),async(req,res)=>{
 let {field,spot,feet,method,config,observed,note,image}=req.body||{}
 let [min,max]=spot==='pitch'?[30,65]:spot==='base'?[40,95]:[60,600]
-if(!fields.has(field)||!['-45','-22.5','0','22.5','45','pitch','base'].includes(spot)||!['Unknown','Temporary','Permanent'].includes(config)||![0,1,2,3,4,5].includes(method)||typeof feet!=='number'||!Number.isInteger(feet*2)||(feet===0?![0,5].includes(method):feet<min||feet>max)||typeof note!=='string'||note.length>1000||(!image&&note.trim().length<10)||typeof observed!=='string'||!/^\d{4}-\d\d-\d\d$/.test(observed)||!Number.isFinite(Date.parse(observed))||Date.parse(observed)>Date.now()+86400000||new Date(observed).toISOString().slice(0,10)!==observed)return res.sendStatus(400)
+if(!fields.has(field)||!['-45','-22.5','0','22.5','45','pitch','base'].includes(spot)||!['Unknown','Temporary','Permanent'].includes(config)||![0,1,2,3,4,5,6].includes(method)||typeof feet!=='number'||!Number.isInteger(feet*2)||(feet===0?![0,5,6].includes(method):feet<min||feet>max)||typeof note!=='string'||note.length>1000||(!image&&note.trim().length<10)||typeof observed!=='string'||!/^\d{4}-\d\d-\d\d$/.test(observed)||!Number.isFinite(Date.parse(observed))||Date.parse(observed)>Date.now()+86400000||new Date(observed).toISOString().slice(0,10)!==observed)return res.sendStatus(400)
 let photo=null
 if(image){
 if(typeof image!=='string'||!image.startsWith('data:image/jpeg;base64,')||image.length>1200000)return res.sendStatus(400)
@@ -92,4 +104,4 @@ await query("update evidence set status=$1, photo=case when $1='rejected' then n
 })
 app.use((err,req,res,next)=>{res.sendStatus(err.status===413?413:err.status===400?400:500)})
 pool.on('error',()=>console.warn('Database connection interrupted'))
-query("CREATE TABLE IF NOT EXISTS members(id serial primary key, username text unique not null,salt text not null,hash bytea not null); CREATE TABLE IF NOT EXISTS sessions(key bytea primary key, uid int references members on delete cascade,expires timestamptz default now()+interval '7 days'); CREATE TABLE IF NOT EXISTS evidence(id serial primary key,uid int references members on delete cascade,field text,spot text,feet real,method int,config text,observed date,note text,photo bytea,status text default 'pending'); CREATE OR REPLACE VIEW ratings AS WITH t AS (select m.id uid,username,count(e.id) filter(where status='approved')::int accepted,count(e.id) filter(where status<>'pending')::int reviewed,count(distinct field) filter(where status='approved' and field not like '%-other') diamonds from members m left join evidence e on m.id=e.uid group by m.id) select *,case when diamonds>=3 and accepted>=.8*reviewed then 2 else 1 end weight from t").then(()=>app.listen(process.env.PORT||3000,'0.0.0.0')).catch(e=>{console.error('Database initialization failed',e.code);process.exit(1)})
+query("CREATE TABLE IF NOT EXISTS members(id serial primary key, username text unique not null,salt text not null,hash bytea not null); ALTER TABLE members ADD COLUMN IF NOT EXISTS prefs jsonb NOT NULL DEFAULT '{}'::jsonb; CREATE TABLE IF NOT EXISTS sessions(key bytea primary key, uid int references members on delete cascade,expires timestamptz default now()+interval '7 days'); CREATE TABLE IF NOT EXISTS evidence(id serial primary key,uid int references members on delete cascade,field text,spot text,feet real,method int,config text,observed date,note text,photo bytea,status text default 'pending'); CREATE OR REPLACE VIEW ratings AS WITH t AS (select m.id uid,username,count(e.id) filter(where status='approved')::int accepted,count(e.id) filter(where status<>'pending')::int reviewed,count(distinct field) filter(where status='approved' and field not like '%-other') diamonds from members m left join evidence e on m.id=e.uid group by m.id) select *,case when diamonds>=3 and accepted>=.8*reviewed then 2 else 1 end weight from t").then(()=>app.listen(process.env.PORT||3000,'0.0.0.0')).catch(e=>{console.error('Database initialization failed',e.code);process.exit(1)})
