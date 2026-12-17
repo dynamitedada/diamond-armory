@@ -1,0 +1,22 @@
+databases:
+  - name: baseballvision-evidence
+    plan: free
+    region: oregon
+    ipAllowList: []
+services:
+  - type: web
+    name: baseballvision-review
+    runtime: node
+    plan: free
+    region: oregon
+    rootDir: bv-review
+    buildCommand: npm install --no-save --prefix . express@5 pg@8 sharp@0.34 express-rate-limit@8
+    startCommand: node server.cjs
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: baseballvision-evidence
+          property: connectionString
+      - key: REVIEW_KEY
+        generateValue: true
