@@ -1,0 +1,1374 @@
+{
+  "version": 1,
+  "checked": "2026-12-17",
+  "events": {
+    "418310": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "8": [
+          "FV Surge",
+          "La Mirada 8U",
+          "CM // BLACK 8U",
+          "Avengers 8U",
+          "Hit Factory Los Angeles 8U",
+          "Savior's Baseball 8u"
+        ],
+        "9": [
+          "Caliber Baseball",
+          "GBG South Bay Blue",
+          "IE ZT Bolt 9u",
+          "UBA 9u Navy"
+        ],
+        "10": [
+          "Five Tools 10U",
+          "Glendora Bulldogs Black 10U",
+          "MBC 10u",
+          "Murrieta Heat 10u Red",
+          "Savior's Baseball 10u",
+          "SoCal Baseball Academy 10U",
+          "SoCal Dirtbags",
+          "ZT LUA 10U",
+          "Rascals Baseball 9U Escobedo",
+          "SoCal Royals 9u",
+          "OC Crush 10U - Espinosa",
+          "ZT Walters 10u",
+          "So Cal Hawks",
+          "SoCal Grit",
+          "TMF",
+          "UBA Gonzales 10u",
+          "SoCal Royals 10u"
+        ],
+        "11": [
+          "Beach City Prospects Olivarez",
+          "California Stars",
+          "Falcons",
+          "GBC 11u Black",
+          "HOPE Prospects 11u",
+          "IE Warriors 11u",
+          "Juggernaut 11u Hernandez",
+          "MBC 11u",
+          "OC Crush Bennett 11U",
+          "RD2 11U - Ramirez",
+          "SoCal Baseball Academy 11u",
+          "Caballeros Baseball",
+          "MVP Hustle Luna 11u",
+          "P.R Hitmen",
+          "West Coast Elite 11u",
+          "GBG South Bay 11u Blue"
+        ],
+        "12": [
+          "Arsenal Menifee",
+          "Cali National - Lievanos 12u",
+          "CM//BASEBALL",
+          "Dirt Dawgs - Curiel",
+          "Factory Baseball",
+          "GBG IE 12u Navy",
+          "GBG SGV 12u",
+          "Juggernaut 12u Perez",
+          "LA Aztecs",
+          "OC Crush 12U - Akins",
+          "RD2 12U Red",
+          "RepRiv Espinoza",
+          "Savior's Baseball 12u",
+          "Sea Raiders 12u Pherrin",
+          "SoCal Dirtbags",
+          "SoCal Smoke Elite",
+          "UBA 12u Paz",
+          "Unrivaled Sports Academy",
+          "WC Blackdogs 12u Rodriguez",
+          "ZT CV Navy 12u",
+          "California Grizzlies",
+          "Empire 12u",
+          "MVP Hustle PA",
+          "West Coast Elite 12u",
+          "ZT Prospects OC Robinson",
+          "El Jefe Baseball",
+          "GBG South Bay Navy",
+          "Juggernauts 12u Dempsey/Ikari",
+          "KR Elite 12u",
+          "Los Caballeros",
+          "MVP Hustle PA Black",
+          "SC Vandals Chavez 12u",
+          "South Bay Warriors",
+          "Terra Baseball Vogel Red",
+          "UBA 12u Cagle",
+          "City of Champions 2033 Yosh",
+          "ZT Prospects IE Black",
+          "ZT SGV",
+          "MVP Hustle 11u Casillas"
+        ],
+        "13": [
+          "Cali National 13u Laird",
+          "Dirt Dawgs - Casas",
+          "G-Squad Panthers Select",
+          "HD Warriors",
+          "Lightning 13u",
+          "RD2 13U - Haley",
+          "SoCal Baseball Academy 13u",
+          "SoCal Birds 13u Orange",
+          "UBA 13u Burton",
+          "ZT SGV Columbia",
+          "Badguy Baseball 13u",
+          "CBC 13u Frazer",
+          "Elsinore Toritos",
+          "Game Speed Athletics",
+          "Lynwood Legends 13u",
+          "One Academy 13u",
+          "UBA 13u Bobbs",
+          "Bears Baseball Academy",
+          "Firehawks Baseball Academy",
+          "CBC 13u Douglas",
+          "GBG South Bay Carolina",
+          "Heart & Hustle 13u",
+          "Honey Badgers 13U",
+          "South Bay Squires 13u Shield",
+          "Southsidedawgs",
+          "West Coast Elite 13u",
+          "Terra Baseball Vogel",
+          "Combat Navy",
+          "Assault 13u Sanchez",
+          "KR Elite Melendrez",
+          "United Stars",
+          "Coyotes",
+          "ZT IE Bolt 13u",
+          "MVP/Hustle-Casillas"
+        ],
+        "14": [
+          "365 Shockers 14u American",
+          "Arenado Baseball 14u Fall",
+          "AV Spartans",
+          "Barons 14u",
+          "Downey Dirt Devils 14u",
+          "Friars Gold",
+          "GT Tribe 14u",
+          "IE Ballers",
+          "La Mirada Coyotes 14U",
+          "Lightning 14u",
+          "Monarchs",
+          "RD2 14u White Martinez",
+          "Riverside Rapids",
+          "SoCal Baseball Academy 14u",
+          "Thunder Baseball Academy 14u",
+          "Savior's Baseball 13u",
+          "MVP Hustle Black",
+          "ZT Coachella Estrada",
+          "California Aces - 14u",
+          "Fullerton Rough Riders",
+          "GBG South Bay Blue",
+          "IE Hawks 14u",
+          "Temecula Icon Baseball",
+          "UBA 14u Finfrock",
+          "LA Blue Sox 2031"
+        ],
+        "16": [
+          "Coyotes",
+          "IE Hawks 2030",
+          "JBA Elite",
+          "LB Warriors Baseball 16U",
+          "IE Warriors Red"
+        ]
+      },
+      "source": "https://www.usssa.com/events/418310/whos-coming"
+    },
+    "420635": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "11": [
+          "Canes West 11u",
+          "STONE BASEBALL 11U",
+          "Total Baseball Vipers 11u Black",
+          "ZT Prospects Brown",
+          "ZT Prospects OC Frank",
+          "Empire-Black",
+          "Glendora Bulldogs 11u Black",
+          "Total Baseball Vipers 11u Navy"
+        ],
+        "12": [
+          "Longball Academy- Palacios",
+          "MVP Hustle PA",
+          "TS Baseball",
+          "West Covina Assault",
+          "ZT Prospects 12u National",
+          "ZT Prospects-Kotkosky",
+          "Glendora Bulldogs 12U Black",
+          "SoCal Bombers 12u Black",
+          "ZT Prospects OC Frank"
+        ]
+      },
+      "source": "https://www.usssa.com/events/420635/whos-coming"
+    },
+    "421889": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "7": [
+          "T-City HITMEN",
+          "ZT Prospects 7u White",
+          "ZT Prospects OC Pizarro",
+          "So Cal Bruins",
+          "Toluca Titans 7U"
+        ],
+        "8": [
+          "GBG South Bay Boppers",
+          "Tier 1",
+          "AV Heat",
+          "Glendora Bulldogs 8U Sanchez",
+          "Pomona Baseball Club 8U White"
+        ],
+        "9": [
+          "Braves Baseball Academy 9U",
+          "CA Crush",
+          "Five Tool Development 9u",
+          "GBG South Bay Blue",
+          "Glendora Bulldogs 9U Black",
+          "Glendora Bulldogs 9U Sanchez",
+          "GOONIES",
+          "Heat 9u",
+          "Launchpad",
+          "OC Crush 9U - Espinosa",
+          "SoCal Royals 9u",
+          "ZT BOLT SFV 9u"
+        ],
+        "10": [
+          "ZT BOLT VC",
+          "Empire BC 10u",
+          "Five Tools 10U",
+          "Glendora Bulldogs Black 10U",
+          "Redlands Grove Baseball",
+          "SoCal Aces Mandich",
+          "SoCal Generales",
+          "SoCal Royals 10u",
+          "Toluca Titans",
+          "UBC10U"
+        ],
+        "11": [
+          "Beach City Prospects Olivarez",
+          "Five Tools 11U",
+          "MC Bombers 11u",
+          "SoCal Generales"
+        ],
+        "12": [
+          "Arsenal Menifee",
+          "Corona Avengers 12u Black",
+          "Dukes",
+          "GBG SGV 12u",
+          "Los Angeles Reds",
+          "MC Bombers 12U",
+          "Montebello Drillers 12U",
+          "Oxnard Mayhem",
+          "Royals 12U Olson",
+          "Stacked Baseball Club White",
+          "Team Clutch 12u",
+          "ZT SGV"
+        ],
+        "13": [
+          "CBC 13u Frazer",
+          "Dirt Dawgs - Casas",
+          "Five Tools 13U",
+          "Five Tools 13U Black",
+          "HD Warriors",
+          "MVP Huslte Griffith Gray 13U",
+          "Ranchers Gold",
+          "Rios Baseball",
+          "Sluggerz Baseball",
+          "SoCal Bombers 13u Red",
+          "ZT SGV Columbia"
+        ],
+        "14": [
+          "CBA Titans 14u",
+          "Downey Dirt Devils 14u",
+          "SCV Knights",
+          "SoCal Bombers 2031",
+          "Thunder Baseball Academy 14u"
+        ]
+      },
+      "source": "https://www.usssa.com/events/421889/whos-coming"
+    },
+    "422847": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "8": [
+          "Pomona Baseball Club 8U White"
+        ],
+        "9": [
+          "ZT Prospects BW",
+          "Braves Baseball Academy 9U",
+          "Caliber Baseball",
+          "Corona Avengers"
+        ],
+        "10": [
+          "Inland Empire Tribe",
+          "OC Crush 10U - Espinosa",
+          "Squires Baseball 10u"
+        ],
+        "11": [
+          "GBC 11u Black",
+          "GBG South Bay 11u Blue",
+          "RD2 11U - Ramirez"
+        ],
+        "12": [
+          "Terra Baseball 12u Wiseman",
+          "CBA Titans 12u",
+          "FIRE",
+          "RD2 12U Red",
+          "Royals 12U Olson",
+          "VBA"
+        ],
+        "13": [
+          "CBC 13u Douglas",
+          "GT Tribe 13u Red",
+          "OC Crush 13U Concolino",
+          "Ranchers Navy",
+          "Olive Hurricanes"
+        ],
+        "14": [
+          "GBG South Bay Blue",
+          "RD2 14u Red - Haley",
+          "Thunder Baseball Academy 14u",
+          "VBA",
+          "ZT Prospects 56ers 14u"
+        ]
+      },
+      "source": "https://www.usssa.com/events/422847/whos-coming"
+    },
+    "422859": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "8": [
+          "ZT Prospects 8u"
+        ],
+        "9": [
+          "SoCal Royals 9u"
+        ],
+        "10": [
+          "Inland Empire Tribe",
+          "OC Crush 10U - Espinosa",
+          "ZT Prospects Stars",
+          "Beach City Prospects",
+          "TMF",
+          "Citrus City Legends",
+          "Squires Baseball 10u"
+        ],
+        "11": [
+          "Caballeros Baseball",
+          "Sluggerz Baseball Gold 11u",
+          "Beach City Prospects - Becerra"
+        ],
+        "12": [
+          "Beach City Prospects",
+          "CBC 12u SGV",
+          "Garden Grove Cyclones",
+          "Glendora Bulldogs 12U Red",
+          "Juggernauts 12u Dempsey/Ikari",
+          "KR Elite 12u",
+          "U.S. Grit",
+          "City of Champions 2033 Yosh",
+          "Corona Avengers 12u",
+          "LB Thunder",
+          "MVP Huslte Griffith Gray 12U",
+          "RD2 11U - Lentz"
+        ],
+        "13": [
+          "Beach City Prospects - Lopez",
+          "PFA IE",
+          "ZT Prospects 13u Arteaga",
+          "ZT Prospects 13u Arteaga Black",
+          "MVP Hustle Griffith 13U Black",
+          "OC Crush 13U Concolino",
+          "GBG South Bay Carolina",
+          "Ranchers Navy",
+          "SoCal Bombers 13u Black",
+          "ZT BOLT VC",
+          "Avengers 13u Bear"
+        ],
+        "14": [
+          "Five Tools 14U",
+          "IE Hawks 14u",
+          "RCB Elite - Gruner",
+          "City of Champions 2031 - YOSH"
+        ]
+      },
+      "source": "https://www.usssa.com/events/422859/whos-coming"
+    },
+    "423980": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "7": [
+          "ZT Prospects 7u White"
+        ],
+        "8": [
+          "JG7 Sluggers"
+        ],
+        "9": [
+          "Insomniacs"
+        ],
+        "11": [
+          "Riverside Reign"
+        ],
+        "13": [
+          "CBA Coastal 13u Navy",
+          "CBA Coastal 13u Gold",
+          "San Diego Smoke 13U"
+        ],
+        "14": [
+          "JGB 14U"
+        ]
+      },
+      "source": "https://www.usssa.com/events/423980/whos-coming"
+    },
+    "424196": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "9": [
+          "FreeAgents 9u"
+        ],
+        "12": [
+          "Barons 12u Grey"
+        ],
+        "13": [
+          "Barons 13u Grey",
+          "G-Squad Panthers Select",
+          "JGB 13U CARRIZALES",
+          "Upland Baseball"
+        ],
+        "16": [
+          "Cañeros"
+        ]
+      },
+      "source": "https://www.usssa.com/events/424196/whos-coming"
+    },
+    "n14095": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "8": [
+          "Carlsbad Clash",
+          "Commerce Aces",
+          "FV Hype",
+          "San Diego STARS",
+          "USA Prime SD",
+          "ZT Prospects SD 8u"
+        ],
+        "10": [
+          "Birds Baseball",
+          "HD Vipers",
+          "OC Crush Holmes 10U",
+          "San Diego STARS - BLUE",
+          "San Diego STARS 10U Red"
+        ],
+        "11": [
+          "AV Sliders",
+          "Carlsbad Crew 11U Stanford",
+          "Encinitas Breakers",
+          "Futures Baseball 11U",
+          "VBA Taipans"
+        ],
+        "12": [
+          "5T Bombers",
+          "Cyclones Baseball Academy",
+          "No Fear",
+          "San Diego Crush",
+          "San Diego Smoke (26/27 12u)",
+          "VBA Taipans",
+          "VBA Taipans Blue"
+        ],
+        "13": [
+          "Arsenal",
+          "AV Sliders",
+          "East County Prime",
+          "ENG Elite",
+          "ENG Elite Black",
+          "Hensley Baseball 13U",
+          "MV Renegades",
+          "No Fear 13u",
+          "Ohana United Baseball Club",
+          "REDS BASEBALL CLUB",
+          "SD Cowboys - Black",
+          "SD Elevate 13U Columbia",
+          "Shorebreak 13U",
+          "VS Baseball 13U"
+        ],
+        "14": [
+          "Avengers",
+          "BR Baseball-Shanks",
+          "ENG Elite",
+          "Free Agents ‘31 HSP",
+          "Futures Baseball Smith"
+        ],
+        "16": [
+          "Base Hit 360",
+          "Encinitas Tritons 15U",
+          "ENG Elite Black 16u",
+          "FreeAgents Ybarra",
+          "Lions Baseball Club",
+          "Renegades",
+          "Storm National",
+          "Top Flight",
+          "USA Prime Yetis",
+          "whittier storm"
+        ]
+      },
+      "source": "https://playncs.com/baseball/Events/WhosComing/14095/2-day-christmas-classic-super-nit-toy-drive-2x-double-points-d3"
+    },
+    "n13572": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "9": [
+          "Assault RECON 9U",
+          "BPA EVOSHIELD 9U",
+          "Carlsbad Crew 9U",
+          "Costa Mesa Sox",
+          "Knights Knation WLA 9u",
+          "OC Crush 9U Espinosa",
+          "Prevail 9u Bynum",
+          "Toluca Titans 9U"
+        ],
+        "10": [
+          "BPA EVOSHIELD 10U",
+          "CBA Coastal-Rabago",
+          "CBA Coastal-Repetti",
+          "GBG South Bay Navy",
+          "Hit Factory Los Angeles Flask 10U",
+          "LA Rockstars",
+          "MVP Hustle Burgos",
+          "Newport Beach Wedge",
+          "Sixers Smith",
+          "SM Bulls 10u",
+          "SoCal Eagles"
+        ],
+        "11": [
+          "11U OC Crush-Perez",
+          "Boltz",
+          "BPA UNITED 11U",
+          "Cali National Baseball Academy",
+          "CALI RIZZ",
+          "CBA Coastal-Repetti",
+          "Costa Mesa Sox",
+          "HB Stingrays",
+          "Honey Badgers 11U",
+          "Knights Knation WLA - Green",
+          "La Mirada Dirtbags",
+          "LA Rockstars",
+          "LB Quakes Baseball 11U",
+          "LBJ Tritons",
+          "Saddleback Vigilantes - Cardinal",
+          "SoCal Gamers",
+          "Westchester Baseball Club - Immortals 11u",
+          "ZT Prospects OC Frank"
+        ],
+        "12": [
+          "Alliance Baseball Club",
+          "BOMB SQUAD",
+          "Bravos Baseball",
+          "Knights Knation WLA - Green 12u",
+          "LB Legends",
+          "LB Quakes Baseball 12U",
+          "LBC 2033 Black",
+          "Prevail 12u Gold",
+          "Prjkt Baseball",
+          "Saddleback Vigilantes - Cardinal",
+          "Sandcrabs Baseball Club",
+          "Santa Ana Storm",
+          "Stacked 12u Green",
+          "Surf City Dawgs 12u Navarro",
+          "Terra",
+          "Uptown LB Thunder",
+          "WC Blackdogs Miranda OC",
+          "ZT Prospects OC Frank"
+        ],
+        "13": [
+          "BPA Black",
+          "Cali National Baseball Academy",
+          "CBA Coastal-Repetti",
+          "CBA Coastal-Zalasky",
+          "GBG South Bay Blue",
+          "Glory Boys Murguia",
+          "Hot Shots",
+          "LB Quakes Baseball 13U",
+          "LB Quakes Baseball 13U - The Boys",
+          "LBC 2032 Black",
+          "OC Premier Gray",
+          "Quakes",
+          "San Diego Smoke 13u",
+          "South Bay Curve 13U East",
+          "South Bay Curve 13U West",
+          "Stacked 13u American",
+          "Stacked 13u Natty",
+          "Surf City Dawgs13u Gold"
+        ],
+        "14": [
+          "562 Baseball",
+          "6th Tool",
+          "Arenado 14U",
+          "CHOSEN 14U",
+          "Combat_garcia",
+          "FV Royals",
+          "G1 Cruz",
+          "GBG OC Elite",
+          "HFLA Hicks",
+          "LBC 2031 Black",
+          "PCH 14u",
+          "Prevail 14u Gold",
+          "RD2 14u-Martinez",
+          "Saddleback Vigilantes - Cardinal",
+          "South County Baseball Academy",
+          "Stacked 14u Black",
+          "TNT Mavericks",
+          "Wrecking Crew"
+        ]
+      },
+      "source": "https://playncs.com/baseball/Events/WhosComing/13572/xcs-christmas-classic"
+    },
+    "n15169": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "10": [
+          "CBA San Diego"
+        ],
+        "11": [
+          "CBA San Diego"
+        ],
+        "12": [
+          "CBA Baum San Diego",
+          "CBA Lizard San Diego"
+        ],
+        "13": [
+          "SD Elevate 13U Columbia"
+        ],
+        "14": [
+          "Crush Brambilla",
+          "SD Elevate 14U Columbia"
+        ],
+        "15": [
+          "Encinitas Tritons 15U"
+        ]
+      },
+      "source": "https://playncs.com/baseball/Events/WhosComing/15169/2-day-mlk-warmup"
+    },
+    "n14786": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "10": [
+          "CBA Coastal-Repetti",
+          "HB Total Baseball Scrappers 10U",
+          "Phantom Nation Baseball",
+          "SC Heat"
+        ],
+        "11": [
+          "Beach City Prospects - Becerra",
+          "Beach City Prospects - Olivarez",
+          "BOLA Blaze 11U",
+          "CBA Coastal-Repetti",
+          "Oilers Baseball Youth"
+        ],
+        "12": [
+          "OC Premier 12u Brea",
+          "Sandcrabs Baseball Club",
+          "SBA WEST-ABINANTI",
+          "SC Heat"
+        ],
+        "13": [
+          "Cheviot Baseball",
+          "TNT Mavericks"
+        ],
+        "14": [
+          "Orange County Dukes Navy",
+          "TNT Mavericks"
+        ]
+      },
+      "source": "https://playncs.com/baseball/Events/WhosComing/14786/xcs-frozen-ropes-double-rings-nit"
+    },
+    "n14787": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "10": [
+          "HB Stingrays",
+          "OC Crush 10U - Wing",
+          "Phantom Nation Baseball",
+          "SoCal Eagles",
+          "SoCal Smoke",
+          "Stacked 10U Black",
+          "VBA Taipans"
+        ],
+        "11": [
+          "HFLA Duarte 11U",
+          "OC Premier 11u"
+        ],
+        "12": [
+          "Canes West Nation",
+          "CBO Cooperstown 2027",
+          "DBG",
+          "Sandcrabs Baseball Club"
+        ],
+        "13": [
+          "CBO 13U Fall 26",
+          "Orange County Dukes",
+          "TNT Mavericks",
+          "VBA Taipans"
+        ],
+        "14": [
+          "CBO 14U",
+          "OC Premier 14u Navy",
+          "TNT Mavericks"
+        ]
+      },
+      "source": "https://playncs.com/baseball/Events/WhosComing/14787/xcs-mlk-winter-super-belts-nit"
+    },
+    "n13908": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "9": [
+          "Carlsbad Clash 9U",
+          "La Costa Riptide - Cathers",
+          "VC Squirrels"
+        ],
+        "10": [
+          "OC Crush Holmes 10U",
+          "Rattlers Alvarez 10U",
+          "VC Squirrels"
+        ],
+        "11": [
+          "San Diego Saints",
+          "VC Squirrels"
+        ],
+        "12": [
+          "5 STAR 12U",
+          "Jackhammers 12u",
+          "Prime12u X",
+          "Stacked Baseball 12 U Gold",
+          "VC Squirrels"
+        ],
+        "13": [
+          "RepRiv 13U",
+          "SD Cowboys - Black",
+          "VC Squirrels"
+        ],
+        "14": [
+          "5 STAR 14U",
+          "SD Elevate 14U Columbia",
+          "ZT Prospects Baez"
+        ]
+      },
+      "source": "https://playncs.com/baseball/Events/WhosComing/13908/7th-annual-sd-mlk-classic-king-of-the-city-championship-belts-to-gold-champions-d3"
+    },
+    "n15255": {
+      "date": "2026-12-17",
+      "state": "empty",
+      "groups": {},
+      "source": "https://playncs.com/baseball/Events/WhosComing/15255/2-day-winter-championships"
+    },
+    "n13909": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "8": [
+          "San Diego Hawks"
+        ],
+        "9": [
+          "La Costa Riptide - Cathers",
+          "San Diego Crush",
+          "San Diego Hawks (Gold)",
+          "SD Elevate 9U",
+          "Westchester Pilots 9U"
+        ],
+        "10": [
+          "10u Crew - Carlsbad",
+          "Cardiff Kooks",
+          "Carlsbad Clash 10U Purple",
+          "Green Hills Rhinos Green",
+          "Murrieta Heat 10u Red",
+          "OC Flyers",
+          "San Diego Crush",
+          "San Diego Hawks (Gold)",
+          "San Diego Hawks (Select)",
+          "SD Natives 10u",
+          "SM Goats Baseball Club"
+        ],
+        "11": [
+          "99ers",
+          "Bullpen Academy",
+          "DB9 Redbirds 11u",
+          "Del Mar Powerhouse (Rosa)",
+          "Green Hills Rhinos Blue",
+          "Monterey Bay Warbirds",
+          "POWERHOUSE 11U (Rivera)",
+          "San Diego Crush",
+          "San Diego Hawks (Grant)",
+          "San Diego Hawks (PRoe)",
+          "SD Wolves",
+          "Team Arrieta 11U Black",
+          "Westchester Pilots"
+        ],
+        "12": [
+          "5T Bombers",
+          "Jackhammers 12u",
+          "San Diego Barrels 12U",
+          "San Diego Crush",
+          "San Diego Hawks",
+          "San Diego Longhorns 12u Orange",
+          "San Diego Saints White",
+          "SD Elevate 12U"
+        ],
+        "13": [
+          "AV Sliders",
+          "B7 Baseball",
+          "Baseball 365",
+          "DB9 Redbirds 13u",
+          "NC Mavericks Green",
+          "North County Mavericks Blue",
+          "San Diego Crush",
+          "San Diego Hawks",
+          "SD Elevate 13U Columbia"
+        ],
+        "14": [
+          "Bakersfield Bandits",
+          "DB9 Redbirds 14u",
+          "San Diego Crush",
+          "San Diego Hawks",
+          "SD Elevate 14U Columbia"
+        ]
+      },
+      "source": "https://playncs.com/baseball/Events/WhosComing/13909/2026-san-diego-winter-classic-d3"
+    },
+    "n14788": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "10": [
+          "Ladera Coyotes 10u"
+        ],
+        "11": [
+          "HB Stingrays",
+          "Lake Forest Bomb Squad"
+        ],
+        "12": [
+          "ASD Bulldogs 12u",
+          "Sandcrabs Baseball Club"
+        ],
+        "13": [
+          "Base Bros.",
+          "CBA Coastal-Repetti",
+          "CBA Coastal-Zalasky",
+          "Knights Knation Valley Green 13u",
+          "SCV Elite 13U Black",
+          "Uptown LB Thunder 13u"
+        ],
+        "14": [
+          "TNT Mavericks",
+          "Xtreme"
+        ]
+      },
+      "source": "https://playncs.com/baseball/Events/WhosComing/14788/xcs-winter-challenege"
+    },
+    "n14302": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "8": [
+          "IE Outlawz"
+        ],
+        "11": [
+          "San Diego Smoke 11u"
+        ],
+        "12": [
+          "5T Bombers"
+        ],
+        "13": [
+          "DB9 Redbirds 13u",
+          "SD Cowboys - Black"
+        ],
+        "14": [
+          "DB9 Redbirds 14u"
+        ]
+      },
+      "source": "https://playncs.com/baseball/Events/WhosComing/14302/2026-san-diego-winter-classic-d1-open-session-2-eastlake"
+    },
+    "n14475": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "8": [
+          "Trinity Elite Baseball"
+        ],
+        "9": [
+          "Beach City Prospects",
+          "Riverside Rebels",
+          "Trademark Baseball Club"
+        ],
+        "10": [
+          "Bakersfield Bulldogs",
+          "SC Heat",
+          "SoCal Eagles"
+        ],
+        "11": [
+          "Beach City Prospects - Becerra",
+          "OC Premier 11u"
+        ],
+        "12": [
+          "PCH",
+          "Sandcrabs Baseball Club",
+          "Uptown LB Thunder"
+        ],
+        "13": [
+          "CBO 13U Fall 26",
+          "PCH",
+          "TNT Mavericks"
+        ],
+        "14": [
+          "Beach City Prospects - Woods",
+          "CBO 14U",
+          "OC Premier 14u Navy"
+        ]
+      },
+      "source": "https://playncs.com/baseball/Events/WhosComing/14475/xcs-pacific-coast-games-super-nit-hb-irvine"
+    },
+    "n15256": {
+      "date": "2026-12-17",
+      "state": "empty",
+      "groups": {},
+      "source": "https://playncs.com/baseball/Events/WhosComing/15256/2-day-presidents-day-warmup-d3-only"
+    },
+    "n14789": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "10": [
+          "Assault RECON 9U"
+        ],
+        "11": [
+          "Naturals Baseball Club"
+        ],
+        "12": [
+          "12u Scorpions",
+          "Royals 12U Olson",
+          "Sandcrabs Baseball Club"
+        ],
+        "13": [
+          "Base Bros.",
+          "RoughRiders Baseball Club"
+        ],
+        "14": [
+          "RoughRiders Baseball Club - Navy",
+          "RoughRiders Baseball Club - White"
+        ]
+      },
+      "source": "https://playncs.com/baseball/Events/WhosComing/14789/xcs-long-ball-nit"
+    },
+    "n15257": {
+      "date": "2026-12-17",
+      "state": "empty",
+      "groups": {},
+      "source": "https://playncs.com/baseball/Events/WhosComing/15257/1-day-superbowl-saturday"
+    },
+    "n13883": {
+      "date": "2026-12-17",
+      "state": "empty",
+      "groups": {},
+      "source": "https://playncs.com/baseball/Events/WhosComing/13883/big-recruits-san-diego-superbowl-blitz-open"
+    },
+    "n14920": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "8": [
+          "AV Heat"
+        ],
+        "11": [
+          "SCV Spikes"
+        ],
+        "12": [
+          "Straw Hats Baseball",
+          "Tehachapi Oaks"
+        ]
+      },
+      "source": "https://playncs.com/baseball/Events/WhosComing/14920/super-bowl-bash"
+    },
+    "n15004": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "9": [
+          "Golden Spikes Bears"
+        ],
+        "10": [
+          "Elite Baseball Club EBC 10u Cordell",
+          "GT Athletics"
+        ],
+        "12": [
+          "BBT 12u Coe",
+          "Tunnel Vision Prospects"
+        ]
+      },
+      "source": "https://playncs.com/baseball/Events/WhosComing/15004/norcal-super-regionals"
+    },
+    "n14791": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "12": [
+          "12u Scorpions"
+        ],
+        "13": [
+          "CBA Coastal-Repetti",
+          "CBA Coastal-Zalasky",
+          "Surf City Dawgs13u Gold"
+        ]
+      },
+      "source": "https://playncs.com/baseball/Events/WhosComing/14791/xcs-all-city-double-rings-nit"
+    },
+    "n14869": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "11": [
+          "San Diego Hawks (PRoe)"
+        ],
+        "12": [
+          "SC Heat"
+        ],
+        "13": [
+          "Friars"
+        ]
+      },
+      "source": "https://playncs.com/baseball/Events/WhosComing/14869/february-fury-invitational"
+    },
+    "n14921": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "9": [
+          "California Crush"
+        ],
+        "11": [
+          "661 chaos-Allen",
+          "Bakersfield Platinum 11u",
+          "TENACITY 11U"
+        ],
+        "12": [
+          "Straw Hats Baseball",
+          "Tehachapi Oaks"
+        ]
+      },
+      "source": "https://playncs.com/baseball/Events/WhosComing/14921/winter-showdown-battle-for-the-belt"
+    },
+    "n14792": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "10": [
+          "Stacked 10U Black"
+        ],
+        "11": [
+          "CBA Coastal-Repetti",
+          "GBG South Bay Navy",
+          "HB Stingrays",
+          "OC Dirtdogs"
+        ],
+        "12": [
+          "12u Scorpions",
+          "OC Dirtdogs"
+        ],
+        "13": [
+          "Base Bros.",
+          "OC Dirtdogs",
+          "RoughRiders Baseball Club"
+        ],
+        "14": [
+          "CALIFORNIA PROSPECTS 14U",
+          "RoughRiders Baseball Club - White",
+          "SBA WEST-ABINANTI 14U"
+        ]
+      },
+      "source": "https://playncs.com/baseball/Events/WhosComing/14792/xcs-surf-cities-super-belts-nit-hb-irvine"
+    },
+    "n15083": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "6": [
+          "The Clubhouse Phillies 6U"
+        ],
+        "9": [
+          "FS Baseball Academy",
+          "Miami Beach Primetime"
+        ],
+        "10": [
+          "IAM 10u"
+        ],
+        "11": [
+          "Prospects Elite Navy"
+        ],
+        "12": [
+          "Florida Prodigy Baseball"
+        ],
+        "13": [
+          "Thunderbirds Baseball 13u",
+          "TSS Academy"
+        ],
+        "14": [
+          "YLP Baseball Travel 14U"
+        ],
+        "16": [
+          "Metropolitanos",
+          "YLP Baseball Travel 16U"
+        ],
+        "17": [
+          "YLP Baseball Travel 17U"
+        ],
+        "18": [
+          "Bananas Blue",
+          "Bananas Yellow"
+        ]
+      },
+      "source": "https://playncs.com/baseball/Events/WhosComing/15083/ncs-wood-bat-winterfest"
+    },
+    "n14353": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "7": [
+          "Okeeheelee Braves 7u",
+          "Okeeheelee Warriors",
+          "West Boca 7u Panthers Orange",
+          "West Boynton Cobras"
+        ],
+        "8": [
+          "Baby Dawgpound",
+          "Boca Pirates 8U",
+          "Okeeheelee Savages",
+          "Pro Ball Baseball 8U",
+          "SF ANGLERS 8U"
+        ],
+        "9": [
+          "AF ANGLERS 9UKP 2026",
+          "Boca Pirates KB",
+          "East Boynton Blaze",
+          "PBG STORM 9U",
+          "West Boynton Cobras 9U Blue",
+          "West Boynton Cobras 9U White",
+          "XLB Wave"
+        ],
+        "10": [
+          "Boynton Blaze",
+          "Palm Beach Aliens",
+          "PBG STorm 10U",
+          "SF ANGLERS 10U 2026"
+        ],
+        "11": [
+          "CL Baseball Academy Mustangs",
+          "PBG Riptide 11U",
+          "VIPERS BASEBALL CLUB",
+          "WBT Cobras",
+          "XLB Wave"
+        ],
+        "12": [
+          "FL Elite 12u",
+          "Gators 12u",
+          "Okeeheelee Braves",
+          "So Flo Knights",
+          "Sweat Equity Mambas",
+          "VIPERS BASEBALL CLUB",
+          "West Boynton Cobras White"
+        ],
+        "13": [
+          "CL Baseball Select",
+          "Okeeheelee Warriors",
+          "Sweat Equity Mambas 13u Teal",
+          "VIPERS BASEBALL CLUB"
+        ],
+        "14": [
+          "Elite Squad Legacy",
+          "Jupiter Select 14U",
+          "PBC PAL 14U",
+          "PBG Surge 14U",
+          "West Boynton Cobras",
+          "Why Not Kings"
+        ]
+      },
+      "source": "https://playncs.com/baseball/Events/WhosComing/14353/ncs-palm-beach-presidents-day-bash-tournament"
+    },
+    "n15084": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "11": [
+          "Howard Palmetto Aces"
+        ]
+      },
+      "source": "https://playncs.com/baseball/Events/WhosComing/15084/ncs-valentines-classic"
+    },
+    "n15092": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "11": [
+          "Bulverde Dodgers"
+        ]
+      },
+      "source": "https://playncs.com/baseball/Events/WhosComing/15092/ceb-first-pitch-classic"
+    },
+    "n15093": {
+      "date": "2026-12-17",
+      "state": "empty",
+      "groups": {},
+      "source": "https://playncs.com/baseball/Events/WhosComing/15093/ceb-january-shootout"
+    },
+    "n15094": {
+      "date": "2026-12-17",
+      "state": "empty",
+      "groups": {},
+      "source": "https://playncs.com/baseball/Events/WhosComing/15094/ceb-february-grand-slam"
+    },
+    "n15095": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "10": [
+          "Seguin Stros"
+        ]
+      },
+      "source": "https://playncs.com/baseball/Events/WhosComing/15095/ceb-valentines-day-bash"
+    },
+    "n15096": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "10": [
+          "Seguin Stros"
+        ]
+      },
+      "source": "https://playncs.com/baseball/Events/WhosComing/15096/ceb-february-classic"
+    },
+    "n15098": {
+      "date": "2026-12-17",
+      "state": "empty",
+      "groups": {},
+      "source": "https://playncs.com/baseball/Events/WhosComing/15098/ceb-february-shootout"
+    },
+    "n15097": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "13": [
+          "Stros"
+        ]
+      },
+      "source": "https://playncs.com/baseball/Events/WhosComing/15097/ceb-swing-for-the-fences"
+    },
+    "n14444": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "8": [
+          "MVP 8U Pena",
+          "TX Legends"
+        ],
+        "9": [
+          "Marauders 9u",
+          "Melissa Express Baseball Club"
+        ],
+        "10": [
+          "Texas Goats",
+          "Osuna storm",
+          "TX Legends",
+          "TXH Baseball Club 10U- Hardin",
+          "TXH Baseball Club 10U- Mentzel"
+        ],
+        "11": [
+          "Kennedale Baseball Club",
+          "LBC DFW 11u Chavez",
+          "Melissa Express",
+          "MVP 11u Hook",
+          "TXH Baseball Club 10u- Mendoza",
+          "TXH Baseball Club 11U- Thomas",
+          "LBC DFW 11u Hoffman"
+        ],
+        "12": [
+          "NTX Cubs",
+          "Parker County Patriots 12U-Garcia",
+          "Waco Warriors 12U Christian",
+          "LBC DFW 12u Spencer",
+          "TX Legends",
+          "817 Soldiers - Veterans"
+        ],
+        "13": [
+          "Bandidos NTX",
+          "Parker County Patriots 13U-Coffman",
+          "MVP 13U Hook",
+          "Texas Ghost Cardenas",
+          "TXH Baseball Club 12U- Mendoza"
+        ],
+        "14": [
+          "Reserves AFB",
+          "LBC DFW 14u Castleberry",
+          "LBC DFW 14u Rudy",
+          "LBC DFW 14u Smith",
+          "MVP 14U Garza",
+          "MVP 14U Lewis",
+          "TX Legends"
+        ]
+      },
+      "source": "https://playncs.com/baseball/Events/WhosComing/14444/thaw-it-out"
+    },
+    "n14906": {
+      "date": "2026-12-17",
+      "state": "empty",
+      "groups": {},
+      "source": "https://playncs.com/baseball/Events/WhosComing/14906/turf-wars"
+    },
+    "p177376": {
+      "date": "2026-12-17",
+      "state": "empty",
+      "groups": {},
+      "source": "https://www.perfectgame.org/Events/TournamentTeams.aspx?event=177376"
+    },
+    "p180269": {
+      "date": "2026-12-17",
+      "state": "empty",
+      "groups": {},
+      "source": "https://www.perfectgame.org/Events/TournamentTeams.aspx?event=180269"
+    },
+    "p180275": {
+      "date": "2026-12-17",
+      "state": "empty",
+      "groups": {},
+      "source": "https://www.perfectgame.org/Events/TournamentTeams.aspx?event=180275"
+    },
+    "p174356": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "13": [
+          "Blizzard 507",
+          "Elev8",
+          "FB Braves 13U - Bruno",
+          "Phantom Arsenal Athletic Club",
+          "TKO Baseball"
+        ]
+      },
+      "source": "https://www.perfectgame.org/Events/TournamentTeams.aspx?event=174356"
+    },
+    "p174359": {
+      "date": "2026-12-17",
+      "state": "ok",
+      "groups": {
+        "16": [
+          "Circa Las Vegas - Wilson 16u",
+          "Rawlings Tigers 16U National Team"
+        ]
+      },
+      "source": "https://www.perfectgame.org/Events/TournamentTeams.aspx?event=174359"
+    }
+  }
+}
