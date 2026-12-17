@@ -93,16 +93,17 @@ const collectUSSSA=(()=>{
 // mere presence in this list, since some tournament directors leave status blank.
 function readRows() {
   const rows = [];
-  let division = 0;
+  let division = 0, code = '';
   for (const item of document.querySelectorAll('#main-content h4, #main-content li a[href^="/teams/"]')) {
     if (item.tagName === 'H4') {
+      code = item.textContent.trim().toLowerCase().replace(/\s*&\s*under\s*|\s*u\s+/,'').replace('major','Maj').replace('open','Op').replace(/[-\s]/g,'').replace(/a+$/,t=>t.toUpperCase());
       division = Number(item.textContent.match(/^\s*(\d{1,2})\s*(?:&\s*Under|U\b)/i)?.[1] || 0);
       continue;
     }
     if (!/^\/teams\/\d+\/?$/.test(item.getAttribute('href')) || !item.getClientRects().length) continue;
     const fields = item.closest('li').innerText.split('\n');
     const age = division || Number(fields[0].match(/^\s*(\d{1,2})\s*U/i)?.[1] || 0);
-    rows.push([age, item.innerText.trim(), fields[3]]);
+    rows.push([age, item.innerText.trim(), fields[3],code,Number(item.getAttribute('href').split('/')[2])]);
   }
   return rows;
 }
@@ -121,19 +122,27 @@ function entryCount(html, key) {
   return [...totals.values()].reduce((sum, n) => sum + n, 0);
 }
 
-function normalizeRows(rows, expected, source) {
-  if (rows.length !== expected) throw new Error('Incomplete USSSA team listing');
+function normalizeRows(rows, expected, source, track) {
+  // Some events display pending entries but advertise only their approved total.
+  const pending=track?rows.filter(r=>r[2]==='Pending').length:0;
+  const approved=rows.filter(r=>r[2]==='Approved').length;
+  const registrations=[];
+  if (rows.length !== expected && !(pending && approved===expected && approved+pending===rows.length)) throw new Error('Incomplete USSSA team listing');
   const groups = {};
-  for (const [age, name, status] of rows) {
+  for (const [age, name, status, code, teamId] of rows) {
     if (/\b(?:withdrawn|removed|declined|cancelled|canceled|rejected|waitlisted|wait list)\b/i.test(status || '')) continue;
     if (!Number.isInteger(age) || age < 4 || age > 19 || !name || name.length > 120 || /[<>|\r\n]/.test(name)) {
       throw new Error('Unrecognized USSSA team or age');
+    }
+    if(track){
+      if(!/^\d{1,2}(?:Maj(?:60\/90)?|A{1,3}|Op)$/.test(code)||!Number.isSafeInteger(teamId))throw Error('Invalid USSSA division');
+      registrations.push([age,name,code,['Pending','Approved'].includes(status)?status:'Listed',teamId]);
     }
     const names = groups[age] ||= [];
     if (!names.includes(name)) names.push(name);
   }
   if (!Object.keys(groups).length && expected) throw new Error('No eligible USSSA listings');
-  return expected ? {groups, source} : {groups, source, empty:true};
+  return rows.length ? {groups, source,...(track?{registrations}:{})} : {groups, source, empty:true};
 }
 
 return  async function collectUSSSA(key, event, sharedBrowser) {
@@ -150,16 +159,36 @@ return  async function collectUSSSA(key, event, sharedBrowser) {
     }
     const expected = entryCount(await response.text(), key);
     await page.locator('#main-content h3').filter({hasText:/Who.s Coming/i}).first().waitFor({state:'visible', timeout:25000});
-    if (expected) {
+    if (expected || event.trackClasses) {
       await page.waitForFunction(
-        n => document.querySelectorAll('#main-content li a[href^="/teams/"]').length >= n,
+        n => document.querySelectorAll('#main-content li a[href^="/teams/"]').length >= Math.max(n,1),
         expected, {timeout:25000}
       );
     } else {
       await page.locator('#main-content').getByText(/no teams (?:have |are )?(?:registered|entered|listed|available|signed up)/i)
         .first().waitFor({state:'visible', timeout:12000});
     }
-    return normalizeRows(await page.evaluate(readRows), expected, source);
+    const result=normalizeRows(await page.evaluate(readRows), expected, source, event.trackClasses);
+    if(event.trackClasses){
+      try{
+        const venueURL=source.replace('/whos-coming','/venues');
+        const vr=await page.goto(venueURL,{waitUntil:'domcontentloaded',timeout:35000});
+        if(!vr?.ok()||page.url()!==venueURL)throw Error('Venue page unavailable');
+        await page.locator('#main-content li h3').first().waitFor({state:'visible',timeout:20000});
+        const list=await page.evaluate(()=>Array.from(document.querySelectorAll('#main-content li h3')).map(el=>[
+          el.textContent.trim(),Array.from(el.closest('li').querySelectorAll('li'),li=>li.textContent.trim())
+        ]));
+        const codes={};
+        for(const [name,tags] of list){
+          const known=Object.keys(event.venueClasses).find(n=>n.toLowerCase()===name.toLowerCase());
+          if(!known||tags.some(t=>!/^\d{1,2}[A-Za-z0-9/]{1,12}$/.test(t)))throw Error('Review USSSA venue changes');
+          codes[known]=tags;
+        }
+        if(Object.keys(codes).length!==Object.keys(event.venueClasses).length||!Object.values(codes).flat().length)throw Error('Incomplete venue list');
+        result.venueClasses=codes;
+      }catch{result.venueReview=true;console.warn('::warning::Check venue assignments for '+key)}
+    }
+    return result;
   } finally {
     if (context) await context.close().catch(() => {});
     if (!sharedBrowser) await browser.close();
@@ -252,13 +281,16 @@ async function refresh({events,parks},old,collect,schedules,day=Pacific()){
   async function check([key,e]){
     const previous=old.events?.[key];
     try{
-      const {groups,source,empty}=await collect(key,e);
+      const {groups,source,empty,registrations,venueClasses,venueReview}=await collect(key,e);
       const count=Object.values(groups).flat().length;
       if(!count&&!empty)throw Error('Unverified empty list');
       for(const [age,list] of Object.entries(groups)){
         if(!/^\d{1,2}$/.test(age)||!Array.isArray(list)||list.some(s=>typeof s!=='string'||!s.trim()||s.length>140||/[<>|\r\n]/.test(s)))throw Error('Invalid age or team name');
       }
       const row={date:day,state:count?'ok':'empty',groups,source};
+      if(registrations)row.registrations=registrations;
+      if(venueClasses)row.venueClasses=venueClasses;
+      if(venueReview)row.venueReview=true;
       if(e.org==='NCS'&&count&&dates(e).start<=today+10*86400000){
         try{const matches=await schedules(key,e,groups,parks);if(matches.length)row.assignments=matches}
         catch{row.scheduleUnavailable=true;console.warn('::warning::Schedule unavailable for '+key)}
@@ -267,7 +299,7 @@ async function refresh({events,parks},old,collect,schedules,day=Pacific()){
       report.push([key,e.org,count,row.state]);
     }catch(err){
       // Keep only last-known groups with their original date. Never carry over a stale game assignment.
-      data.events[key]={date:previous?.date||null,state:'unavailable',groups:previous?.groups||{},source:previous?.source||null};
+      data.events[key]={date:previous?.date||null,state:'unavailable',groups:previous?.groups||{},source:previous?.source||null,...(previous?.registrations?{registrations:previous.registrations,venueReview:true}:{})};
       report.push([key,e.org,0,'unavailable']);
       console.warn('::warning::Team listing unavailable for '+key+' ('+e.org+'). Retained prior data.');
     }
