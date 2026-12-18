@@ -37,6 +37,25 @@ main,nav,footer{width:min(1120px,92%);margin:auto}nav,header,.row,.split,.tabs{d
 .mapNumbers summary{cursor:pointer;color:var(--lime)}.mapNumbers table{width:100%;font-variant-numeric:tabular-nums}
 .mapNumbers :is(td,th){padding:4px;text-align:right}.mapNumbers th:first-child{text-align:left}
 #gameLog .logSite span a{font-size:13px;color:#d0ebeb;font-weight:600}
+
+#atlas .tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+#atlas .tools button{min-height:44px;min-width:44px}
+#atlas #mapHome{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-color:var(--lime);color:var(--lime)}
+#atlas #mapHome[aria-pressed=true]{color:#081a20}
+#atlas #mapHome:before{content:"";width:14px;height:14px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 53%,50% 100%,0 53%)}
+#atlas #platePick{display:block;width:100%;margin-bottom:8px;background:#10282f;color-scheme:dark;text-overflow:ellipsis}
+#atlas #minus{margin-left:auto}
+#atlas :is(#plus,#minus){font-size:22px;line-height:1;padding:6px}
+#atlas #hint{font-size:14px;color:#d5fe69;margin:0 0 8px}
+#atlas #aerial{transform-origin:0 0}
+#atlas #loading:not(:empty){background:#0b2028ad}
+#atlas #photo[data-moving=true]{cursor:grabbing}
+@media(max-width:440px),(min-width:761px) and (max-width:875px){
+ #atlas .tools{gap:4px}
+ #atlas .tools button{font-size:13px;padding:8px 7px}
+ #atlas :is(#plus,#minus){min-width:39px}
+}
+
 </style></head><body><nav><a class="plain" href="?"><strong class="logo"><span>◇</span> Field<span>Vision</span></strong></a><small>Field directory &nbsp; / &nbsp; 2026–27</small><a href="?account=1" id="memberLink">Sign in / Join</a></nav><main id="app"></main>
 <footer><section id="verify"><div class="split"><div><small class="lime">COMMUNITY REVIEW</small><h3>Know this field?</h3></div><a href="#submit" id="contribute">Submit a photo or measurement ↗</a></div><p>* Needs verification. A clear fence marker, field plan or plate-to-wall measurement helps correct the drawing.</p><button id="accounts">Sign in / Create account</button> <span id="sync" role="status"></span></section>
 <dialog id="submit"><div class="split"><h3>Field evidence</h3><button type="button" onclick="this.closest('dialog').close()">Close ×</button></div>
@@ -780,65 +799,243 @@ $('reset').onclick=()=>{chosenTeam=null;historyChoice='';$('teamQuery').value=''
 }
 function sources(p){return '<div class="info"><small class="lime">Field notes & sources</small><p>'+p.note+'</p>'+Object.entries(p.refs).map(([k,v])=>ext(v,k)).join('')+'</div>'}
 function maps(p,f){return ext(f?.ll?'https://www.google.com/maps/@'+f.ll.join(',')+',19z/data=!3m1!1e3':'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.addr+', '+p.city+', '+state(p)),f?.ll?'Satellite view':'Park location')}
-function aerial(p){
-return '<section id="atlas"><div class="split"><h3>Measure on the map</h3><select id="layer" aria-label="Aerial imagery"><option>'+(p.fields[0]?.imagery==='charlotte'?'Charlotte County 2026':'Esri World Imagery')+'</option><option>USGS NAIP</option></select></div><div class="cols"><div><div id="photo"><img id="aerial" alt="North-up aerial view"><svg id="overlay" viewBox="0 0 1000 1000"></svg><div id="loading" aria-live="polite"></div></div><div class="split credit"><span id="credit"></span><span>↑ N</span></div></div><div class="panel"><small class="lime">Straight-line ground distance</small><output id="feet" aria-live="polite">— ft</output><p id="hint"></p><div class="row"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="overview">Overview</button><button id="clearLine">Reset line</button></div><p id="scale"></p><button class="hot" id="copyLine" disabled>Copy measurement link</button><p id="status"></p><p>'+(p.pins.length?'Tap a plate marker on the park overview to center the diamond. Dashed lines show provisional profiles. The orange dot and white base markers use assumed spacing. Hide the overlay to check the imagery. Markers are approximate guides to visible diamonds and may include adjacent fields. Verify the plate before measuring.':'Address only. Diamond positions have not been confirmed. Check the park location before measuring.')+'</p><p>Drag to pan. Compare both layers for changes. Trees, shadows and older images can obscure the wall. A temporary fence may be closer.</p></div></div></section>'
+function aerial(p,focus){
+const mapped=!p.schematic&&p.fields.some(f=>f.ll);
+const picker=!focus&&mapped&&p.fields.length>1?'<select id="platePick" aria-label="Diamond for home plate">'+p.fields.map((f,i)=>f.ll?'<option value="'+i+'">'+esc(p.labels?.[i]||String.fromCharCode(65+i))+' · '+esc(f.name)+'</option>':'').join('')+'</select>':'';
+return '<section id="atlas"><div class="split"><h3>Measure on the map</h3><select id="layer" aria-label="Aerial imagery"><option>'+(p.fields[0]?.imagery==='charlotte'?'Charlotte County 2026':'Esri World Imagery')+'</option><option>USGS NAIP</option></select></div><div class="cols"><div>'+
+picker+'<div class="tools">'+(mapped?'<button type="button" id="mapHome" title="Start a measurement at home plate" aria-pressed="false">Home</button>':'')+
+'<button id="clearLine">Reset line</button><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="overview">Overview</button></div>'+
+'<p id="hint" role="status"></p><div id="photo"><img id="aerial" alt="North-up aerial view"><svg id="overlay" viewBox="0 0 1000 1000"></svg><svg id="ruler" viewBox="0 0 1000 1000" aria-hidden="true"></svg><div id="loading" aria-live="polite"></div></div><div class="split credit"><span id="credit"></span><span>↑ N</span></div></div>'+
+'<div class="panel"><small class="lime">Straight-line ground distance</small><output id="feet" aria-live="polite">— ft</output><p id="scale"></p><p>Scroll or pinch to zoom. Drag to pan.</p><button class="hot" id="copyLine" disabled>Copy measurement link</button><p id="status"></p><p>'+
+(mapped?'Home starts at the mapped plate. Check the white dot against the photo. To set your own starting point, reset the line and tap the map.':'No mapped home plate yet. Check the park location and tap the starting point yourself.')+
+'</p>'+(mapped?'<p>'+(focus?'':'Tap a letter on the overview to select a diamond. ')+'Dashed lines show estimated profiles. The orange dot and white bases use assumed spacing.</p>':'')+'<p>Compare both layers for changes. Trees, shadows and older images can obscure the wall. A temporary fence may be closer.</p></div></div></section>'
 }
 function bindMap(p,focus){
-let R=6378137,project=([lat,lon])=>[lon*rad*R,R*Math.asinh(Math.tan(lat*rad))],ll=([x,y])=>[Math.atan(Math.sinh(y/R))/rad,x/R/rad],pins=p.pins.map(project),origin=project(p.center),C=origin.slice(),cos=Math.cos(p.center[0]*rad);
-let size=Math.max(pins.length?290:680,...pins.flatMap(v=>v.map((a,i)=>Math.abs(a-C[i])*cos*2+310))),span=size,line=[],drag,loading=true;
-const photo=$('photo'),overlay=$('overlay'),img=$('aerial'),toXY=v=>[500+(v[0]-C[0])*cos*1000/span,500-(v[1]-C[1])*cos*1000/span],fromXY=([x,y])=>[C[0]+(x-500)*span/1000/cos,C[1]-(y-500)*span/1000/cos];
-if(focus){
-let h=project(focus.ll),d=Math.max(...focus.curve.map(v=>v[1]))*.3048;
-C=[h[0]+Math.cos(focus.bearing*rad)*d*.42/cos,h[1]-Math.sin(focus.bearing*rad)*d*.42/cos];span=Math.max(125,d*1.8)
+const R=6378137,project=([lat,lon])=>[lon*rad*R,R*Math.asinh(Math.tan(lat*rad))],ll=([x,y])=>[Math.atan(Math.sinh(y/R))/rad,x/R/rad],pins=p.pins.map(project),origin=project(p.center),cos=Math.cos(p.center[0]*rad);
+const size=Math.max(pins.length?290:680,...pins.flatMap(v=>v.map((a,i)=>Math.abs(a-origin[i])*cos*2+310)));
+let C=origin.slice(),span=size,line=[],homeStart=false,showGuide=true;
+const photo=$('photo'),overlay=$('overlay'),ruler=$('ruler'),layer=$('layer'),homeBtn=$('mapHome'),picker=$('platePick'),loading=$('loading');
+const toXY=v=>[500+(v[0]-C[0])*cos*1000/span,500-(v[1]-C[1])*cos*1000/span],fromXY=([x,y])=>[C[0]+(x-500)*span/1000/cos,C[1]-(y-500)*span/1000/cos];
+const diamond=()=>focus||p.fields[Number(picker?.value||0)],outdated=()=>layer.selectedIndex===1&&olderSite(p.fields[0]);
+const markers=()=>!focus&&span>=230&&!line.length&&!outdated();
+function frameField(f){
+ const h=project(f.ll),d=Math.max(...f.curve.map(v=>v[1]))*.3048;
+ C=[h[0]+Math.cos(f.bearing*rad)*d*.42/cos,h[1]-Math.sin(f.bearing*rad)*d*.42/cos];
+ span=Math.max(125,d*1.8)
 }
+if(focus)frameField(focus);
 let guide=document.createElement('button');guide.type='button';guide.textContent='Hide profile *';guide.hidden=p.schematic||!p.fields[0]?.ll;
-if(!guide.hidden)$('layer').before(guide);
+if(!guide.hidden)layer.before(guide);
+let inspect;
+function infieldMode(on){
+ if(!inspect)return;
+ inspect.textContent=on?'Whole diamond':'Inspect infield';inspect.setAttribute('aria-pressed',String(on));
+ params.set('infield',on?'1':'0')
+}
 if(focus){
-let inspect=document.createElement('button'),wide=C.slice(),wideSpan=span;
-inspect.id='inspect';inspect.textContent='Inspect infield';inspect.type='button';inspect.className='hot';$('layer').before(inspect);
-function zoomInfield(on){
-let h=project(focus.ll),d=focus.base*.3048/Math.SQRT2/cos;
-C=on?[h[0]+Math.cos(focus.bearing*rad)*d,h[1]-Math.sin(focus.bearing*rad)*d]:wide.slice();
-span=on?Math.max(45,focus.base*.3048*2.05):wideSpan;
-inspect.textContent=on?'Whole diamond':'Inspect infield';inspect.setAttribute('aria-pressed',String(on))
+ inspect=document.createElement('button');inspect.id='inspect';inspect.type='button';inspect.className='hot';layer.before(inspect);
+ function zoomInfield(on){
+  if(on){
+   let h=project(focus.ll),d=focus.base*.3048/Math.SQRT2/cos;
+   C=[h[0]+Math.cos(focus.bearing*rad)*d,h[1]-Math.sin(focus.bearing*rad)*d];
+   span=Math.max(45,focus.base*.3048*2.05)
+  }else frameField(focus);
+  infieldMode(on)
+ }
+ inspect.onclick=()=>{zoomInfield(inspect.getAttribute('aria-pressed')!=='true');refresh()};
+ zoomInfield(params.get('infield')==='1')
 }
-inspect.onclick=()=>{let on=inspect.getAttribute('aria-pressed')!=='true';zoomInfield(on);params.set('infield',on?'1':'0');loadMap()};
-if(params.get('infield')==='1')zoomInfield(true)
-}
-
-let showGuide=true;guide.onclick=()=>{showGuide=!showGuide;guide.textContent=showGuide?'Hide profile *':'Show profile *';render()};
+guide.onclick=()=>{showGuide=!showGuide;guide.textContent=showGuide?'Hide profile *':'Show profile *';render()};
+layer.selectedIndex=params.get('layer')==='1'?1:0;
 let saved=(params.get('line')||'').split(',').map(Number);
-if(saved.length===4&&saved.every(Number.isFinite)){let pair=[project(saved.slice(0,2)),project(saved.slice(2))];if(pair.every(v=>Math.hypot(v[0]-C[0],v[1]-C[1])*cos<4000)){line=pair;C=line[0].map((v,k)=>(v+line[1][k])/2);span=Math.max(170,Math.hypot(line[0][0]-line[1][0],line[0][1]-line[1][1])*cos*1.4)}}
-function url(){return '?park='+p.id+(line.length===2?'&line='+line.flatMap(ll).map(a=>a.toFixed(7)).join(',')+'&layer='+$('layer').selectedIndex+'#atlas':'')}
+if(saved.length===4&&saved.every(Number.isFinite)){
+ let pair=[project(saved.slice(0,2)),project(saved.slice(2))];
+ if(pair.every(v=>Math.hypot(v[0]-C[0],v[1]-C[1])*cos<4000)){
+  line=pair;C=line[0].map((v,k)=>(v+line[1][k])/2);
+  span=Math.max(170,Math.hypot(line[0][0]-line[1][0],line[0][1]-line[1][1])*cos*1.4);
+  if(picker&&pins.length)picker.value=String(nearest(line[0]).i)
+ }
+}
+function nearest(v){return pins.map((pt,i)=>({i,d:Math.hypot(pt[0]-v[0],pt[1]-v[1])*cos*1000/span})).sort((a,b)=>a.d-b.d)[0]}
+function url(){return '?park='+p.id+(line.length===2?'&line='+line.flatMap(ll).map(a=>a.toFixed(7)).join(',')+'&layer='+layer.selectedIndex+'#atlas':'')}
+function changed(){
+ $('status').textContent='';
+ if(!focus)history.replaceState(null,'',url())
+}
+function drawLine(cursor){
+ const a=line.map(toXY);
+ if(cursor)a.push(cursor);
+ let value='— ft',stroke='';
+ if(a.length===2){
+  let [y,x]=ll(line[0]),[v,u]=ll(cursor?fromXY(cursor):line[1]);
+  let dist=2*6371008.8*Math.asin(Math.sqrt(Math.sin((y-v)*rad/2)**2+Math.cos(y*rad)*Math.cos(v*rad)*Math.sin((x-u)*rad/2)**2))/.3048;
+  value='≈ '+Math.round(dist)+' ft';
+  stroke='<g fill="none" stroke-linecap="round"'+(cursor?' stroke-dasharray="12 14"':'')+'><path d="M'+a[0]+'L'+a[1]+'" stroke="#081a20" stroke-width="10"/><path d="M'+a[0]+'L'+a[1]+'" stroke="#d5fe69" stroke-width="5"/></g>'
+ }
+ if($('feet').textContent!==value)$('feet').textContent=value;
+ ruler.innerHTML=stroke+a.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(i?11:13)+'" fill="'+(i?'#d5fe69':'white')+'" stroke="#081a20" stroke-width="4"/>').join('')+
+ (line.length===1?'<circle cx="'+a[0][0]+'" cy="'+a[0][1]+'" r="21" fill="none" stroke="#d5fe69" stroke-width="4"/>':'');
+}
 function render(){
-let a=line.map(toXY),dist=0;if(line.length===2){let [[y,x],[v,u]]=line.map(ll);dist=2*6371008.8*Math.asin(Math.sqrt(Math.sin((y-v)*rad/2)**2+Math.cos(y*rad)*Math.cos(v*rad)*Math.sin((x-u)*rad/2)**2))/.3048}
-$('feet').textContent=a.length===2?'≈ '+Math.round(dist)+' ft':'— ft';
-$('hint').textContent=['Tap home plate to start.','Tap the wall or landing spot.','Tap another endpoint or reset to move home plate.'][a.length];
-$('copyLine').disabled=a.length!==2;$('scale').textContent='View width ≈ '+Math.round(span/.3048)+' ft';
-overlay.innerHTML=(showGuide&&!(olderSite(p.fields[0])&&$('layer').selectedIndex===1)?(focus?[focus]:p.fields).map(f=>overlayField(f,toXY,project,cos,span)).join(''):'')+(!focus&&span>=230&&!line.length&&!(olderSite(p.fields[0])&&$('layer').selectedIndex===1)?pins.map((v,i)=>{let [x,y]=toXY(v);return '<g transform="translate('+x+' '+y+')"><circle r="21" fill="#101e29" stroke="#dbff6b" stroke-width="4"/><text text-anchor="middle" y="8" fill="white" font-weight="bold" font-size="22">'+(p.labels?.[i]||String.fromCharCode(65+i))+'</text></g>'}).join(''):'')+(a.length===2?'<path d="M'+a[0]+'L'+a[1]+'" stroke="#081a20" stroke-width="10"/><path d="M'+a[0]+'L'+a[1]+'" stroke="#d5fe69" stroke-width="5"/>':'')+a.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="10" fill="'+(i?'#d5fe69':'white')+'" stroke="#081a20" stroke-width="4"/>').join('');
+ const available=homeBtn&&!outdated();
+ if(homeBtn){
+  homeBtn.disabled=!available;homeBtn.setAttribute('aria-pressed',String(homeStart));
+  homeBtn.title=available?'Start at home plate on '+diamond().name:'Switch to current imagery to use Home'
+ }
+ if(picker)picker.disabled=!!outdated();
+ guide.disabled=!!outdated();
+ let hint=line.length===2?'Tap to move the endpoint or reset the line.':line.length===1?(homeStart?'Home plate set. Tap your destination.':'Tap your destination.'):available?'Select Home or tap the map to start.':outdated()?'Older layout. Switch imagery to use Home or tap to start.':'Tap the map to start.';
+ if($('hint').textContent!==hint)$('hint').textContent=hint;
+ $('copyLine').disabled=line.length!==2;$('scale').textContent='View width ≈ '+Math.round(span/.3048)+' ft';
+ $('plus').disabled=span<=minSpan;$('minus').disabled=span>=maxSpan;
+ overlay.innerHTML=(showGuide&&!outdated()?(focus?[focus]:p.fields).map(f=>overlayField(f,toXY,project,cos,span)).join(''):'')+
+ (markers()?pins.map((v,i)=>{let [x,y]=toXY(v);return '<g transform="translate('+x+' '+y+')"><circle r="21" fill="#101e29" stroke="#dbff6b" stroke-width="4"/><text text-anchor="middle" y="8" fill="white" font-weight="bold" font-size="22">'+esc(p.labels?.[i]||String.fromCharCode(65+i))+'</text></g>'}).join(''):'');
+ drawLine()
 }
-function loadMap(retry=true){let r=span/2/cos,box=[C[0]-r,C[1]-r,C[0]+r,C[1]+r].map(x=>x.toFixed(2)).join(','),alt=$('layer').selectedIndex===1;
-loading=true;$('loading').textContent='Loading aerial view…';img.style.opacity=0;overlay.style.visibility='hidden';
-$('credit').textContent=alt&&olderSite(p.fields[0])?'USDA NAIP · older site layout, overlay hidden':alt?'USGS · USDA NAIP':p.fields[0]?.imagery==='charlotte'?'Charlotte County · 2026':'Esri World Imagery · Maxar, Earthstar Geographics & GIS community';
-img.onload=()=>{loading=false;img.style.opacity=1;overlay.style.visibility='visible';$('loading').textContent='';render()};
-img.onerror=()=>{if(retry===true&&!alt&&!olderSite(p.fields[0])&&$('layer').selectedIndex===0){$('layer').selectedIndex=1;loadMap(false);return}$('loading').textContent='Image unavailable. Try the other layer or zoom out.'};
-img.src=imageURL(p.fields[0],alt,box);render()}
-function pointAt(e){let b=photo.getBoundingClientRect();return [(e.clientX-b.left)*1000/b.width,(e.clientY-b.top)*1000/b.height]}
-photo.onpointerdown=e=>{if(!loading&&!drag){photo.setPointerCapture(e.pointerId);drag={v:pointAt(e),id:e.pointerId}}};
-photo.onpointermove=e=>{if(drag?.id===e.pointerId){let [x,y]=pointAt(e),t='translate('+(x-drag.v[0])/10+'%,'+(y-drag.v[1])/10+'%)';img.style.transform=overlay.style.transform=t}};
-function end(){drag=null;img.style.transform=overlay.style.transform=''}
-photo.onpointercancel=end;
-photo.onpointerup=e=>{if(drag?.id!==e.pointerId)return;let xy=pointAt(e),dx=xy[0]-drag.v[0],dy=xy[1]-drag.v[1];end();if(Math.hypot(dx,dy)>13){C=fromXY([500-dx,500-dy]);return loadMap()}
-if(!focus&&span>=230&&!line.length&&!(olderSite(p.fields[0])&&$('layer').selectedIndex===1)){let near=pins.map(v=>{let [x,y]=toXY(v);return [Math.hypot(x-xy[0],y-xy[1]),v]}).sort((a,b)=>a[0]-b[0])[0];if(near&&near[0]<32){let f=p.fields[pins.indexOf(near[1])];if(f?.ll){let d=Math.max(...f.curve.map(v=>v[1]))*.3048;C=[near[1][0]+Math.cos(f.bearing*rad)*d*.42/cos,near[1][1]-Math.sin(f.bearing*rad)*d*.42/cos];span=Math.max(115,d*1.8)}else{C=near[1].slice();span=215}return loadMap()}}
-line[line.length?1:0]=fromXY(xy);$('status').textContent='';render();if(!focus)history.replaceState(null,'',url())};
-$('layer').selectedIndex=params.get('layer')==='1'?1:0;$('layer').onchange=()=>loadMap(false);
-$('plus').onclick=()=>{span=Math.max(70,span/1.65);loadMap()};$('minus').onclick=()=>{span=Math.min(3800,span*1.65);loadMap()};
-$('overview').onclick=()=>{span=size;C=origin.slice();loadMap()};
-$('clearLine').onclick=()=>{line=[];$('status').textContent='';if(!focus)history.replaceState(null,'',url());render()};
+// The image and ruler share one ground coordinate system. Keep the last photo
+// aligned while moving, then fetch a new footprint once the gesture settles.
+const minSpan=12,maxSpan=Math.max(3800,size),touches=new Map();
+let img=$('aerial'),frame=null,timer,revision=0,gesture;
+function positionImage(){
+ if(!frame||frame.layer!==layer.selectedIndex){img.style.opacity=0;return}
+ const [x,y]=toXY(frame.center),scale=frame.width/span;
+ img.style.transform='translate('+(x/10-50*scale)+'%,'+(y/10-50*scale)+'%) scale('+scale+')';
+ img.style.opacity=1
+}
+function onPhoto(xy){
+ if(!frame||frame.layer!==layer.selectedIndex||xy.some(n=>n<0||n>1000))return false;
+ return fromXY(xy).every((v,i)=>Math.abs(v-frame.center[i])*cos<=frame.width/2)
+}
+function refresh(delay=0,retry=true){
+ clearTimeout(timer);
+ const token=++revision,alt=layer.selectedIndex===1;
+ const visible=frame&&frame.layer===layer.selectedIndex;
+ $('credit').textContent=outdated()?'USDA NAIP · older site layout, overlay hidden':alt?'USGS · USDA NAIP':p.fields[0]?.imagery==='charlotte'?'Charlotte County · 2026':'Esri World Imagery · Maxar, Earthstar Geographics & GIS community';
+ loading.textContent=visible?'':'Loading aerial view…';
+ overlay.style.visibility=ruler.style.visibility=visible?'visible':'hidden';
+ positionImage();render();
+ // Request enough ground for the imagery service even at maximum magnification.
+ const width=Math.max(span,45),r=width/2/cos,box=[C[0]-r,C[1]-r,C[0]+r,C[1]+r].map(x=>x.toFixed(2)).join(',');
+ const pending={center:C.slice(),width,layer:layer.selectedIndex,src:imageURL(p.fields[0],alt,box)};
+ if(visible&&(frame.src===pending.src||(frame.width<=45&&onPhoto([0,0])&&onPhoto([1000,1000]))))return;
+ function load(){
+  if(token!==revision||!photo.isConnected)return;
+  const next=new Image();next.alt=img.alt;
+  next.onload=()=>{
+   if(token!==revision||!photo.isConnected)return;
+   next.id='aerial';img.replaceWith(next);img=next;frame=pending;positionImage();
+   overlay.style.visibility=ruler.style.visibility='visible';loading.textContent=''
+  };
+  next.onerror=()=>{
+   if(token!==revision||!photo.isConnected)return;
+   if(retry&&!alt&&!olderSite(p.fields[0])&&!visible){layer.selectedIndex=1;changed();refresh(0,false);return}
+   if(visible&&onPhoto([0,0])&&onPhoto([1000,1000]))return;
+   loading.textContent='Image unavailable. Try the other layer or zoom out.'
+  };
+  next.src=pending.src
+ }
+ if(delay)timer=setTimeout(load,delay);else load()
+}
+function selectField(i){
+ if(picker)picker.value=String(i);
+ const f=p.fields[i];
+ if(f?.ll)frameField(f);
+ else{C=pins[i].slice();span=215}
+ if(homeStart){line=[project(f.ll)];changed()}
+ refresh()
+}
+if(picker)picker.onchange=()=>selectField(Number(picker.value));
+if(homeBtn)homeBtn.onclick=()=>{
+ const f=diamond();if(!f?.ll||outdated())return;
+ const plate=project(f.ll);
+ homeStart=true;line=[plate];changed();
+ if(span>=230||toXY(plate).some(n=>n<30||n>970)){
+  infieldMode(false);frameField(f);refresh()
+ }else render()
+};
+$('clearLine').onclick=()=>{homeStart=false;line=[];changed();render()};
+layer.onchange=()=>{
+ if(outdated()&&homeStart&&line.length===1){line=[];homeStart=false}
+ changed();refresh(0,false)
+};
+function tap(xy){
+ if(!onPhoto(xy))return;
+ const world=fromXY(xy);
+ if(markers()){
+  const hit=nearest(world);
+  if(hit&&hit.d<32)return selectField(hit.i)
+ }
+ line[line.length?1:0]=world;
+ changed();render()
+}
+function pointAt(e){
+ const b=photo.getBoundingClientRect();
+ return [(e.clientX-b.left)*1000/b.width,(e.clientY-b.top)*1000/b.height]
+}
+function moveView(anchor,xy,width){
+ span=Math.min(maxSpan,Math.max(minSpan,width));
+ C=[anchor[0]-(xy[0]-500)*span/1000/cos,anchor[1]+(xy[1]-500)*span/1000/cos];
+ refresh(180)
+}
+function zoom(factor,xy=[500,500]){
+ if(touches.size)return;
+ moveView(fromXY(xy),xy,span*factor)
+}
+$('plus').onclick=()=>zoom(1/1.65);
+$('minus').onclick=()=>zoom(1.65);
+$('overview').onclick=()=>{infieldMode(false);span=size;C=origin.slice();refresh()};
+photo.addEventListener('wheel',e=>{
+ if(!e.deltaY||!frame)return;
+ e.preventDefault();
+ const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?400:1);
+ zoom(Math.exp(Math.max(-.7,Math.min(.7,delta*(e.ctrlKey ? .009 : .0025)))),pointAt(e))
+},{passive:false});
+function contacts(){
+ const [a,b]=touches.values();
+ return b?{at:[(a[0]+b[0])/2,(a[1]+b[1])/2],gap:Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1]))}:{at:a,gap:1}
+}
+function begin(moving){
+ const {at,gap}=contacts();
+ gesture={at,gap,anchor:fromXY(at),span,moving};
+ photo.dataset.moving=String(moving)
+}
+photo.onpointerdown=e=>{
+ if(e.button!==0||!frame||touches.size>=2)return;
+ photo.setPointerCapture(e.pointerId);
+ touches.set(e.pointerId,pointAt(e));begin(touches.size>1);
+ if(line.length===1)drawLine()
+};
+function updatePointer(e){
+ touches.set(e.pointerId,pointAt(e));
+ const {at,gap}=contacts();
+ if(!gesture.moving){
+  const d=Math.hypot(at[0]-gesture.at[0],at[1]-gesture.at[1]);
+  if(d*photo.getBoundingClientRect().width/1000<5)return;
+  gesture.moving=true;photo.dataset.moving='true'
+ }
+ moveView(gesture.anchor,at,gesture.span*gesture.gap/gap)
+}
+photo.onpointermove=e=>{
+ if(touches.has(e.pointerId))return updatePointer(e);
+ if(e.pointerType==='mouse'&&!touches.size&&line.length===1){
+  const xy=pointAt(e);drawLine(onPhoto(xy)?xy:null)
+ }
+};
+photo.onpointerleave=()=>{if(!touches.size&&line.length===1)drawLine()};
+function release(e,cancel){
+ if(!touches.has(e.pointerId))return;
+ if(!cancel)updatePointer(e);
+ touches.delete(e.pointerId);
+ if(touches.size){begin(true);return}
+ photo.dataset.moving='false';
+ if(!cancel&&!gesture.moving)tap(pointAt(e));
+ gesture=null
+}
+photo.onpointerup=e=>release(e,false);
+photo.onpointercancel=photo.onlostpointercapture=e=>release(e,true);
 $('copyLine').onclick=async()=>{let link=location.origin+location.pathname+url();try{await navigator.clipboard.writeText(link);$('status').textContent='Measurement link copied.'}catch{$('status').textContent=link}};
-loadMap()
+refresh()
 }
-
 function park(p){
 document.title=p.name+' • '+p.city+' | FieldVision';
 app.innerHTML='<a class="back" href="?">← All parks</a><small class="cap lime">'+p.city+', '+state(p)+'</small><h2>'+p.name+'</h2><p>'+p.addr+' &nbsp; '+maps(p)+'</p>'+(future(p).length?'<a id="nextEvent" href="#schedule" class="announce"><small class="lime">Upcoming · '+stamp(future(p)[0])+'</small><br>'+events[future(p)[0]].org+' · '+events[future(p)[0]].name+' ↓</a>':'')+(p.guide?'<p>'+p.guide+'</p>':'')+(!p.fields.length?'':'<div class="cols"><div class="map">'+(p.schematic?'<small>Reference sketch *</small><p>No confirmed plate location or fence distances. A field photo or measurement can help.</p>'+parkmap(p):fieldMapPanel(p))+'</div><div><p class="legend">'+(p.schematic?'* Unmeasured':p.fields.every(f=>f.model==='published')?'Published':'* Provisional')+' distances in feet · left line / center / right line</p><div class="pick labels"><span>DIAMOND</span>LF <b>CF</b> RF</div>'+p.fields.map((f,i)=>'<a class="pick" href="'+link(f)+'"><span><i>'+String.fromCharCode(65+i)+'</i>'+f.name+star(f)+(sizeLabel(f)?'<br><small>'+sizeLabel(f)+'</small>':'')+(f.roadReview||f.flag?'<br><small>Check boundary</small>':'')+(f.model==='shared'?'<br><small>Guide only</small>':f.model==='open'?'<br><small>Boundary unclear</small>':'')+(f.candidate?'<br><small>Possible '+f.candidate+'</small>':f.inferred?'<br><small>Inferred name · check location</small>':'')+'</span>'+[-45,0,45].map(a=>'<b>'+(p.schematic||f.model==='shared'?'—':value(f,a))+'</b>').join('')+'</a>').join('')+'</div></div>'+sources(p))+aerial(p)+(!p.fields.length&&(p.note||Object.keys(p.refs).length)?sources(p):'')+evidence(p,true)+evidence(p);bindMapOrientation(p);bindMap(p);bindEvents(p)
@@ -851,7 +1048,7 @@ const setup=f.ll?'<div class="bvSetup"><label>Game setup · bases / pitching <se
 
 document.title=f.name+' • '+p.city+' | FieldVision';
 const ix=p.fields.indexOf(original),extent=Math.max(...f.curve.map(([a,r])=>r))+39;
-app.innerHTML='<div class="split"><a class="back" href="?park='+p.id+'">← '+p.city+' diamonds</a><a href="?">Search parks</a></div><small class="cap lime">'+p.name+' / '+p.city+'</small><h2>'+String.fromCharCode(65+ix)+' · '+f.name+star(f)+'</h2><p class="lime">'+star(f)+' '+profileNotes[f.model]+(f.listed?' Blue dots mark published distances.':'')+'</p>'+(p.measureNote?'<p>'+p.measureNote+'</p>':'')+(f.roadReview?'<p>Boundary check · A mapped road or track is near this outline. Older map lines can predate a park. Check the actual fence.</p>':'')+sourceInfo(f)+(p.photoMarks?'<details class="sourceDetail"><summary>Field map markers</summary><p>LF / CF / RF on the park photo · '+p.photoMarks[ix].join(' / ')+' ft. These are separate from the profile estimates.</p></details>':'')+reviewNote(f)+setup+(f.candidate?'<p>Possible '+f.candidate+' match based on wall shape. Confirm the diamond location.</p>':f.inferred?'<p>This name is an aerial match. Check your game assignment.</p>':'')+'<div class="cols" id="calc"><div class="map"><div class="switchField"><button id="calcPrev" aria-label="Previous diamond">←</button><b>'+esc(f.name)+' · '+(ix+1)+' of '+p.fields.length+'</b><button id="calcNext" aria-label="Next diamond">→</button></div>'+fieldSwitch()+'<svg id="field" class="chart" aria-label="Home plate to outfield wall" viewBox="'+[-extent*.83,-extent,extent*1.66,extent+30].join(' ')+'"><path class="fieldGrass" d="M0 0L'+wall(f)+'Z" fill="#205f50" stroke="#ecf3db" stroke-width="2"/><g class="fieldInk">'+[100,150,200,250,300,350,400].filter(r=>r<Math.min(...f.curve.map(v=>v[1]))).map(r=>'<path d="M'+point(-45,r)+'A'+r+' '+r+' 0 0 1 '+point(45,r)+'" fill="none" stroke="#97c4ae" stroke-dasharray="5 6" opacity=".5"/>').join('')+''+infield(f)+'</g>'+chartMarks(f)+'<g fill="white" font-weight="bold" text-anchor="middle" font-size="'+extent*.046+'">'+[-45,0,45].map(a=>{let [x,y]=point(a,dist(f,a));return '<text x="'+(x+Math.sign(a)*11)+'" y="'+(y-13)+'">'+(p.schematic?'?':shared?'':value(f,a)+(exactAt(f,a)?'':' *'))+'</text>'}).join('')+'<text y="22">HOME</text></g><path id="ray" stroke="#d5fe69" stroke-width="4"/><circle id="dot" r="7" fill="#d5fe69"/><circle r="5" fill="white"/></svg></div><div class="panel"><small id="kind"></small><div class="split"><output id="result" aria-live="polite"></output><b id="direction"></b></div><input type="range" id="angle" min="-45" max="45" step="0.5" aria-label="Angle from center field"><div class="tabs" id="spots">'+['LF','LC','CF','RC','RF'].map(t=>'<button>'+t+'</button>').join('')+'</div><p>'+(shared?'Use the guide for comparison. Measure a known landing spot on the aerial below.':'Tap the field or move the slider to where the ball crossed the fence.')+'</p><button class="hot" id="share">Share hit ↗</button><div id="message" role="status"></div><div class="metric">'+maps(p,f)+'</div><p>'+'Infield guide only · '+f.base+' ft bases / '+f.pitch+' ft pitching distance. White squares show bases. The tan circle marks the projected mound. Verify both for your division. Fence distance does not include carry beyond the wall.</p></div></div>'+(f.ll?aerial(p):'')+sources(p);if(f.ll)bindMap(p,f);
+app.innerHTML='<div class="split"><a class="back" href="?park='+p.id+'">← '+p.city+' diamonds</a><a href="?">Search parks</a></div><small class="cap lime">'+p.name+' / '+p.city+'</small><h2>'+String.fromCharCode(65+ix)+' · '+f.name+star(f)+'</h2><p class="lime">'+star(f)+' '+profileNotes[f.model]+(f.listed?' Blue dots mark published distances.':'')+'</p>'+(p.measureNote?'<p>'+p.measureNote+'</p>':'')+(f.roadReview?'<p>Boundary check · A mapped road or track is near this outline. Older map lines can predate a park. Check the actual fence.</p>':'')+sourceInfo(f)+(p.photoMarks?'<details class="sourceDetail"><summary>Field map markers</summary><p>LF / CF / RF on the park photo · '+p.photoMarks[ix].join(' / ')+' ft. These are separate from the profile estimates.</p></details>':'')+reviewNote(f)+setup+(f.candidate?'<p>Possible '+f.candidate+' match based on wall shape. Confirm the diamond location.</p>':f.inferred?'<p>This name is an aerial match. Check your game assignment.</p>':'')+'<div class="cols" id="calc"><div class="map"><div class="switchField"><button id="calcPrev" aria-label="Previous diamond">←</button><b>'+esc(f.name)+' · '+(ix+1)+' of '+p.fields.length+'</b><button id="calcNext" aria-label="Next diamond">→</button></div>'+fieldSwitch()+'<svg id="field" class="chart" aria-label="Home plate to outfield wall" viewBox="'+[-extent*.83,-extent,extent*1.66,extent+30].join(' ')+'"><path class="fieldGrass" d="M0 0L'+wall(f)+'Z" fill="#205f50" stroke="#ecf3db" stroke-width="2"/><g class="fieldInk">'+[100,150,200,250,300,350,400].filter(r=>r<Math.min(...f.curve.map(v=>v[1]))).map(r=>'<path d="M'+point(-45,r)+'A'+r+' '+r+' 0 0 1 '+point(45,r)+'" fill="none" stroke="#97c4ae" stroke-dasharray="5 6" opacity=".5"/>').join('')+''+infield(f)+'</g>'+chartMarks(f)+'<g fill="white" font-weight="bold" text-anchor="middle" font-size="'+extent*.046+'">'+[-45,0,45].map(a=>{let [x,y]=point(a,dist(f,a));return '<text x="'+(x+Math.sign(a)*11)+'" y="'+(y-13)+'">'+(p.schematic?'?':shared?'':value(f,a)+(exactAt(f,a)?'':' *'))+'</text>'}).join('')+'<text y="22">HOME</text></g><path id="ray" stroke="#d5fe69" stroke-width="4"/><circle id="dot" r="7" fill="#d5fe69"/><circle r="5" fill="white"/></svg></div><div class="panel"><small id="kind"></small><div class="split"><output id="result" aria-live="polite"></output><b id="direction"></b></div><input type="range" id="angle" min="-45" max="45" step="0.5" aria-label="Angle from center field"><div class="tabs" id="spots">'+['LF','LC','CF','RC','RF'].map(t=>'<button>'+t+'</button>').join('')+'</div><p>'+(shared?'Use the guide for comparison. Measure a known landing spot on the aerial below.':'Tap the field or move the slider to where the ball crossed the fence.')+'</p><button class="hot" id="share">Share hit ↗</button><div id="message" role="status"></div><div class="metric">'+maps(p,f)+'</div><p>'+'Infield guide only · '+f.base+' ft bases / '+f.pitch+' ft pitching distance. White squares show bases. The tan circle marks the projected mound. Verify both for your division. Fence distance does not include carry beyond the wall.</p></div></div>'+(f.ll?aerial(p,f):'')+sources(p);if(f.ll)bindMap(p,f);
 const slider=$('angle'),field=$('field');function draw(){
 let a=+slider.value,[x,y]=point(a,dist(f,a)),pub=exactAt(f,a);
 $('ray').setAttribute('d','M0 0L'+x+' '+y);$('dot').setAttribute('cx',x);$('dot').setAttribute('cy',y);
