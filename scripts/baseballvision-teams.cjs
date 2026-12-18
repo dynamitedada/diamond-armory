@@ -253,7 +253,7 @@ return async function(key,event,groups,parks){
 })();
 
 // Run from the root of diamond-armory with Node 22+ and Playwright.
-// Only import public team names, age divisions and published site labels.
+// Import public team lists, divisions, site labels and completed game scores.
 // Do not publish registration contacts, individual players or organizer pages.
 const fs=require('node:fs');
 const folder='public/baseballvision/';
@@ -328,7 +328,10 @@ async function main(){
       return collectUSSSA(k,e,browser);
     };
     const next=await refresh(input,previous,run,collectSchedules);
-    fs.writeFileSync(target,JSON.stringify(next,null,2)+'\n');
+    const {refreshHistory,readers}=require('./baseballvision-history.cjs');
+    next.history=await refreshHistory(input,previous.history,next.checked,dates,readers);
+    console.log('Published scores',Object.values(next.history).reduce((n,b)=>n+b.rows.length,0));
+    fs.writeFileSync(target,JSON.stringify(next)+'\n');
   }finally{if(browser)await browser.close()}
 }
 if(require.main===module)main().catch(e=>{console.error(e.message);process.exitCode=1});
