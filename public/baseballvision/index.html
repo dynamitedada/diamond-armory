@@ -49,6 +49,8 @@ main,nav,footer{width:min(1120px,92%);margin:auto}nav,header,.row,.split,.tabs{d
 #atlas #hint{font-size:14px;color:#d5fe69;margin:0 0 8px}
 #atlas #aerial{transform-origin:0 0}
 #atlas #loading:not(:empty){background:#0b2028ad}
+#atlas #photo[data-grab=true]{cursor:grab}
+#atlas #dragFeet{inset:auto;width:max-content;height:auto;transform:translate(-50%,-50%);background:#081a20f5;border:1px solid var(--lime);color:var(--lime);font:bold 16px/1.2 system-ui;font-variant-numeric:tabular-nums;padding:6px 10px;border-radius:4px;box-shadow:0 2px 8px #0006}
 #atlas #photo[data-moving=true]{cursor:grabbing}
 @media(max-width:440px),(min-width:761px) and (max-width:875px){
  #atlas .tools{gap:4px}
@@ -805,9 +807,9 @@ const picker=!focus&&mapped&&p.fields.length>1?'<select id="platePick" aria-labe
 return '<section id="atlas"><div class="split"><h3>Measure on the map</h3><select id="layer" aria-label="Aerial imagery"><option>'+(p.fields[0]?.imagery==='charlotte'?'Charlotte County 2026':'Esri World Imagery')+'</option><option>USGS NAIP</option></select></div><div class="cols"><div>'+
 picker+'<div class="tools">'+(mapped?'<button type="button" id="mapHome" title="Start a measurement at home plate" aria-pressed="false">Home</button>':'')+
 '<button id="clearLine">Reset line</button><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="overview">Overview</button></div>'+
-'<p id="hint" role="status"></p><div id="photo"><img id="aerial" alt="North-up aerial view"><svg id="overlay" viewBox="0 0 1000 1000"></svg><svg id="ruler" viewBox="0 0 1000 1000" aria-hidden="true"></svg><div id="loading" aria-live="polite"></div></div><div class="split credit"><span id="credit"></span><span>↑ N</span></div></div>'+
-'<div class="panel"><small class="lime">Straight-line ground distance</small><output id="feet" aria-live="polite">— ft</output><p id="scale"></p><p>Scroll or pinch to zoom. Drag to pan.</p><button class="hot" id="copyLine" disabled>Copy measurement link</button><p id="status"></p><p>'+
-(mapped?'Home starts at the mapped plate. Check the white dot against the photo. To set your own starting point, reset the line and tap the map.':'No mapped home plate yet. Check the park location and tap the starting point yourself.')+
+'<p id="hint" role="status"></p><div id="photo"><img id="aerial" alt="North-up aerial view"><svg id="overlay" viewBox="0 0 1000 1000"></svg><svg id="ruler" viewBox="0 0 1000 1000" aria-hidden="true"></svg><span id="dragFeet" aria-hidden="true" hidden></span><div id="loading" aria-live="polite"></div></div><div class="split credit"><span id="credit"></span><span>↑ N</span></div></div>'+
+'<div class="panel"><small class="lime">Straight-line ground distance</small><output id="feet" aria-live="polite">— ft</output><p id="scale"></p><p>Drag either dot to adjust the line. Drag the map to pan. Scroll or pinch to zoom.</p><button class="hot" id="copyLine" disabled>Copy measurement link</button><p id="status"></p><p>'+
+(mapped?'Home starts at the mapped plate. Move the white dot to home plate and the green dot to the landing spot. Adjustments apply only to this measurement.':'No mapped home plate yet. Check the park location and tap the starting point yourself.')+
 '</p>'+(mapped?'<p>'+(focus?'':'Tap a letter on the overview to select a diamond. ')+'Dashed lines show estimated profiles. The orange dot and white bases use assumed spacing.</p>':'')+'<p>Compare both layers for changes. Trees, shadows and older images can obscure the wall. A temporary fence may be closer.</p></div></div></section>'
 }
 function bindMap(p,focus){
@@ -862,6 +864,8 @@ function changed(){
  $('status').textContent='';
  if(!focus)history.replaceState(null,'',url())
 }
+const dragFeet=$('dragFeet');
+let edit=null;
 function drawLine(cursor){
  const a=line.map(toXY);
  if(cursor)a.push(cursor);
@@ -873,10 +877,25 @@ function drawLine(cursor){
   stroke='<g fill="none" stroke-linecap="round"'+(cursor?' stroke-dasharray="12 14"':'')+'><path d="M'+a[0]+'L'+a[1]+'" stroke="#081a20" stroke-width="10"/><path d="M'+a[0]+'L'+a[1]+'" stroke="#d5fe69" stroke-width="5"/></g>'
  }
  if($('feet').textContent!==value)$('feet').textContent=value;
- ruler.innerHTML=stroke+a.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(i?11:13)+'" fill="'+(i?'#d5fe69':'white')+'" stroke="#081a20" stroke-width="4"/>').join('')+
+ dragFeet.hidden=!edit;
+ if(edit){
+  const [x,y]=a[edit.index];
+  dragFeet.textContent=value;
+  dragFeet.style.left='clamp(61px,'+x/10+'%,calc(100% - 61px))';
+  dragFeet.style.top='clamp(20px,calc('+y/10+'% '+(y<260?'+':'-')+' 58px),calc(100% - 20px))'
+ }
+ ruler.innerHTML=stroke+a.map(([x,y],i)=>{
+  const color=i?'#d5fe69':'white',active=edit?.index===i;
+  const dot='<circle cx="'+x+'" cy="'+y+'" r="'+(active?5:i?11:13)+'" fill="'+color+'" stroke="#081a20" stroke-width="'+(active?2:4)+'"/>';
+  if(line.length!==2)return dot;
+  const ring='<circle cx="'+x+'" cy="'+y+'" r="'+(active?27:20)+'" fill="none"';
+  return ring+' stroke="#081a20" stroke-width="6"/>'+ring+' stroke="'+color+'" stroke-width="3"/>'+dot
+ }).join('')+
  (line.length===1?'<circle cx="'+a[0][0]+'" cy="'+a[0][1]+'" r="21" fill="none" stroke="#d5fe69" stroke-width="4"/>':'');
 }
 function render(){
+ // Home or Reset can be pressed by another finger during an edit.
+ if(edit&&line.length!==2){edit=null;touches.clear();photo.dataset.moving='false'}
  const available=homeBtn&&!outdated();
  if(homeBtn){
   homeBtn.disabled=!available;homeBtn.setAttribute('aria-pressed',String(homeStart));
@@ -884,7 +903,7 @@ function render(){
  }
  if(picker)picker.disabled=!!outdated();
  guide.disabled=!!outdated();
- let hint=line.length===2?'Tap to move the endpoint or reset the line.':line.length===1?(homeStart?'Home plate set. Tap your destination.':'Tap your destination.'):available?'Select Home or tap the map to start.':outdated()?'Older layout. Switch imagery to use Home or tap to start.':'Tap the map to start.';
+ let hint=line.length===2?'Drag either dot to fine-tune the distance.':line.length===1?(homeStart?'Home plate set. Tap your destination.':'Tap your destination.'):available?'Select Home or tap the map to start.':outdated()?'Older layout. Switch imagery to use Home or tap to start.':'Tap the map to start.';
  if($('hint').textContent!==hint)$('hint').textContent=hint;
  $('copyLine').disabled=line.length!==2;$('scale').textContent='View width ≈ '+Math.round(span/.3048)+' ft';
  $('plus').disabled=span<=minSpan;$('minus').disabled=span>=maxSpan;
@@ -904,7 +923,7 @@ function positionImage(){
 }
 function onPhoto(xy){
  if(!frame||frame.layer!==layer.selectedIndex||xy.some(n=>n<0||n>1000))return false;
- return fromXY(xy).every((v,i)=>Math.abs(v-frame.center[i])*cos<=frame.width/2)
+ return fromXY(xy).every((v,i)=>Math.abs(v-frame.center[i])*cos<=frame.width/2+1e-7)
 }
 function refresh(delay=0,retry=true){
  clearTimeout(timer);
@@ -999,15 +1018,50 @@ function begin(moving){
  gesture={at,gap,anchor:fromXY(at),span,moving};
  photo.dataset.moving=String(moving)
 }
+// Pick the nearest visible end in screen pixels so touch targets survive zoom.
+function handleAt(xy,type){
+ if(line.length!==2||!onPhoto(xy))return -1;
+ let hit=-1,best=(type==='touch'?24:14)*1000/photo.getBoundingClientRect().width;
+ line.forEach((v,i)=>{
+  const pt=toXY(v),d=Math.hypot(pt[0]-xy[0],pt[1]-xy[1]);
+  if(d<=best&&onPhoto(pt)){hit=i;best=d}
+ });
+ return hit
+}
+function endEdit(commit){
+ const {index,original}=edit;
+ if(!commit)line[index]=original;
+ else if(line[index]!==original){
+  if(index===0)homeStart=false;
+  changed()
+ }
+ edit=null;render()
+}
 photo.onpointerdown=e=>{
  if(e.button!==0||!frame||touches.size>=2)return;
  photo.setPointerCapture(e.pointerId);
- touches.set(e.pointerId,pointAt(e));begin(touches.size>1);
- if(line.length===1)drawLine()
+ const xy=pointAt(e);
+ if(edit)endEdit(false); // A second contact switches to pinch without moving a dot.
+ touches.set(e.pointerId,xy);begin(touches.size>1);
+ const index=touches.size===1?handleAt(xy,e.pointerType):-1;
+ if(index!==-1){
+  edit={index,original:line[index],start:toXY(line[index])};
+  photo.dataset.moving='true';drawLine()
+ }else if(line.length===1)drawLine()
 };
 function updatePointer(e){
  touches.set(e.pointerId,pointAt(e));
  const {at,gap}=contacts();
+ if(edit){
+  // Keep the grab offset. Small motions should not pan the map or snap to a finger.
+  const delta=at.map((n,k)=>n-gesture.at[k]);
+  const xy=edit.start.map((n,k)=>Math.max(0,Math.min(1000,n+delta[k])));
+  if(!onPhoto(xy))return;
+  const moved=Math.hypot(...delta)>0;
+  line[edit.index]=moved?fromXY(xy):edit.original;
+  if(moved)$('status').textContent='';
+  drawLine();return
+ }
  if(!gesture.moving){
   const d=Math.hypot(at[0]-gesture.at[0],at[1]-gesture.at[1]);
   if(d*photo.getBoundingClientRect().width/1000<5)return;
@@ -1017,18 +1071,22 @@ function updatePointer(e){
 }
 photo.onpointermove=e=>{
  if(touches.has(e.pointerId))return updatePointer(e);
- if(e.pointerType==='mouse'&&!touches.size&&line.length===1){
-  const xy=pointAt(e);drawLine(onPhoto(xy)?xy:null)
+ if(e.pointerType!=='touch'&&!touches.size){
+  const xy=pointAt(e);
+  photo.dataset.grab=String(handleAt(xy,e.pointerType)!==-1);
+  if(line.length===1)drawLine(onPhoto(xy)?xy:null)
  }
 };
-photo.onpointerleave=()=>{if(!touches.size&&line.length===1)drawLine()};
+photo.onpointerleave=()=>{photo.dataset.grab='false';if(!touches.size&&line.length===1)drawLine()};
 function release(e,cancel){
  if(!touches.has(e.pointerId))return;
  if(!cancel)updatePointer(e);
  touches.delete(e.pointerId);
  if(touches.size){begin(true);return}
  photo.dataset.moving='false';
- if(!cancel&&!gesture.moving)tap(pointAt(e));
+ if(edit)endEdit(!cancel);
+ else if(!cancel&&!gesture.moving)tap(pointAt(e));
+ photo.dataset.grab=String(!cancel&&e.pointerType!=='touch'&&handleAt(pointAt(e),e.pointerType)!==-1);
  gesture=null
 }
 photo.onpointerup=e=>release(e,false);
