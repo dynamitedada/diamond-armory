@@ -104,9 +104,12 @@ export function playFrames(video,{signal,frame,onProgress=()=>{},timeout}={}) {
       try{
         const t=meta.mediaTime;
         if(Number.isFinite(t)&&t>last+1e-6){
-          if(Number.isFinite(presented)&&Number.isFinite(meta.presentedFrames))
-            skipped+=Math.max(0,meta.presentedFrames-presented-1);
-          presented=meta.presentedFrames;last=t;sampled++;frame(t,meta);
+          // A compositor count jump is evidence of omitted callbacks, not a
+          // source timestamp or proof about what was in those frames.
+          const k=Number.isSafeInteger(meta.presentedFrames)&&meta.presentedFrames>0?meta.presentedFrames:null;
+          const omittedBefore=k!==null&&presented!==null?Math.max(0,k-presented-1):0;
+          skipped+=omittedBefore;
+          presented=k;last=t;sampled++;frame(t,meta,omittedBefore);
           if(now-reportedAt>125){reportedAt=now;onProgress(Math.min(.995,t/duration));}
         }
         handle=video.requestVideoFrameCallback(visit);
@@ -130,9 +133,9 @@ export async function analyzeVideo({video,mode,signal,onProgress,createBallTrack
   const ctx=canvas.getContext('2d',{willReadFrequently:true,alpha:false});
   if(!ctx)throw Error('This browser could not allocate a video frame buffer.');
   const tracker=createBallTracker({...size,mode});
-  const scan=await playFrames(video,{signal,onProgress,frame:t=>{
+  const scan=await playFrames(video,{signal,onProgress,frame:(t,_,omittedBefore)=>{
     ctx.drawImage(video,0,0,size.width,size.height);
-    tracker.addFrame(ctx.getImageData(0,0,size.width,size.height).data,t);
+    tracker.addFrame(ctx.getImageData(0,0,size.width,size.height).data,t,{omittedBefore});
   }});
   pending(signal);
   if(scan.sampled<6)throw Error('Too few distinct frames reached the analyzer.');

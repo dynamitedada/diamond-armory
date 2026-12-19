@@ -1,6 +1,7 @@
 /* Dependency-free image-space candidate tracker for local video review.
  * No camera-depth, speed, distance, contact, possession or scoring inference.
  * Input is packed RGBA at strictly increasing presentation times (seconds).
+ * A caller can flag omitted presentation frames before the current observation.
  */
 const MODES=new Set(['auto','offense','defense']);
 const MIN_POINTS=7,MAX_FRAME_COUNT=3600,MAX_PIXELS=600000;
@@ -207,11 +208,17 @@ function materialize(samples,frames,w,h){
     obs.push(current);
     if(k+1===samples.length)break;
     const b=samples[k+1],dt=b.t-a.t,frameGap=b.i-a.i;
-    if(frameGap===1&&dt<=.095&&a.seq===b.seq){
-      segments.push({from:current,to:norm(b.t,b.x,b.y,'observed'),support:'observed'});
+    if(frameGap>LOOKBACK||dt>MAX_GAP_SECONDS||a.seq!==b.seq){gaps++;continue;}
+    let unpresented=false;
+    for(let i=a.i+1;i<=b.i;i++)if(frames[i].omittedBefore){unpresented=true;break;}
+    // Missing presentation callbacks are a hole in the input, not an image
+    // where the ball was seen to become occluded. There is no frame to estimate.
+    if(unpresented){gaps++;continue;}
+    if(frameGap===1){
+      if(dt<=.095)segments.push({from:current,to:norm(b.t,b.x,b.y,'observed'),support:'observed'});
+      else gaps++;
       continue;
     }
-    if(frameGap>LOOKBACK||dt>MAX_GAP_SECONDS||a.seq!==b.seq){gaps++;continue;}
     const p=samples[k-1],n=samples[k+2];
     if(!p||!n||a.i-p.i!==1||n.i-b.i!==1||p.seq!==b.seq||n.seq!==a.seq){gaps++;continue;}
     const vx=(b.wx-a.wx)/dt,vy=(b.wy-a.wy)/dt,s=hyp(vx,vy);
@@ -247,10 +254,11 @@ export function createBallTracker({width,height,mode='auto'}={}){
   let sx=0,sy=0,seq=0,cameraBreaks=0,translated=0,crowded=0,last=-Infinity,finished=null;
   return {
     get analyzedFrames(){return frames.length;},
-    addFrame(rgba,t){
+    addFrame(rgba,t,{omittedBefore=0}={}){
       if(finished)throw new Error('Tracker is already finished.');
       if(!Number.isFinite(t)||t<0||t<=last)throw new RangeError('Frame presentation times must increase.');
       if(!ArrayBuffer.isView(rgba)||rgba.BYTES_PER_ELEMENT!==1||rgba.length!==framePixels*4)throw new TypeError('Expected packed RGBA bytes for one analysis frame.');
+      if(!Number.isSafeInteger(omittedBefore)||omittedBefore<0)throw new RangeError('Omitted frame count must be a nonnegative integer.');
       if(frames.length>=MAX_FRAME_COUNT)throw new RangeError('Clip exceeds the analysis frame budget.');
       for(let i=0,p=0;i<framePixels;i++,p+=4)cur[i]=(77*rgba[p]+150*rgba[p+1]+29*rgba[p+2])>>8;
       let colorTotal=0,colorShift=0;
@@ -275,7 +283,7 @@ export function createBallTracker({width,height,mode='auto'}={}){
         }
       }
       if(barrier){sx=sy=0;}
-      frames.push({t,sx,sy,seq,barrier,...data});
+      frames.push({t,sx,sy,seq,barrier,omittedBefore,...data});
       last=t;[cur,prev]=[prev,cur];
       return data.candidates.length;
     },
@@ -322,9 +330,9 @@ export function createBallTracker({width,height,mode='auto'}={}){
 export function analyzeRgbaFrames({frames,width,height,mode='auto',signal,onProgress}={}){
   if(!Array.isArray(frames))throw new TypeError('Expected an array of {t,data} frames.');
   const tracker=createBallTracker({width,height,mode});
-  frames.forEach(({t,data},i)=>{
+  frames.forEach(({t,data,omittedBefore},i)=>{
     if(signal?.aborted)throw new DOMException('Canceled','AbortError');
-    tracker.addFrame(data,t);
+    tracker.addFrame(data,t,{omittedBefore});
     if(i%15===0||i===frames.length-1)onProgress?.((i+1)/frames.length);
   });
   return tracker.finish();
