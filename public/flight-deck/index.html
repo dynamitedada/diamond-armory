@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Review a baseball clip in your browser. Track a candidate ball path and export an overlay without uploading your footage.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Flight Deck | DiamondTrace</title>
+<link rel="stylesheet" href="./flight.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#clip">Skip to clip controls</a>
+<header class="mast">
+  <a class="brand" href="./" aria-label="DiamondTrace Flight Deck home">
+    <svg viewBox="0 0 35 35" aria-hidden="true"><path d="M17.5 2 33 17.5 17.5 33 2 17.5Z M17.5 9 26 17.5 17.5 26 9 17.5Z M17.5 2v7m0 17v7M2 17.5h7m17 0h7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    <span>DIAMONDTRACE<span class="brand-name">FLIGHT DECK</span></span>
+  </a>
+  <div class="station"><span class="live-dot"></span> ON-DEVICE <span class="divider">/</span> <span>TRACKING PREVIEW</span></div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="title">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="line"></span> VIDEO REVIEW <b>01</b></p>
+      <h1 id="title">Read the<br>play<span>.</span></h1>
+      <p class="intro">Pick a baseball clip. Review the trace.<br class="desktop-only"> Take the overlay with you.</p>
+    </div>
+    <figure class="diagram" aria-hidden="true">
+      <svg viewBox="0 0 512 258" focusable="false">
+        <defs>
+          <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" fill="none" stroke="#272d21" stroke-width="1"/></pattern>
+          <radialGradient id="shade"><stop stop-color="#373622" stop-opacity=".8"/><stop offset="1" stop-color="#11150e" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="512" height="258" fill="url(#grid)"/><ellipse cx="262" cy="123" rx="243" ry="124" fill="url(#shade)"/>
+        <g fill="none" stroke="#756e44" stroke-width="1">
+          <path d="M251 229 94 72Q246-33 404 72L251 229Z"/>
+          <path d="M251 229 129 107Q250 26 367 108Z" opacity=".57"/>
+          <path d="M251 229 157 135Q244 76 344 136Z" opacity=".34"/>
+          <path d="M251 229 195 173 251 117 307 173Z"/>
+          <circle cx="251" cy="174" r="11"/><path d="M229 174h44m-22-22v44" stroke-dasharray="3 4" opacity=".7"/>
+          <path d="M251 229 175 44M251 229 333 44M251 229 251 29" stroke-dasharray="4 5" opacity=".6"/>
+        </g>
+        <path d="M251 229Q244 120 317 76" fill="none" stroke="#ffc85c" stroke-width="3"/>
+        <path d="M317 76Q350 58 375 57" fill="none" stroke="#ffc85c" stroke-width="2" stroke-dasharray="4 5"/>
+        <g fill="#ffc85c"><circle cx="317" cy="76" r="5"/><path d="m248 226 3-2 3 2v5h-6z"/></g>
+        <g fill="#b9ae8e" font-size="10" font-family="monospace" letter-spacing="1">
+          <text x="15" y="20">SCHEMATIC / 01</text><text x="390" y="238">NOT TO SCALE</text>
+        </g>
+      </svg>
+    </figure>
+  </section>
+  <section class="workbench" id="clip" aria-label="Video review">
+    <div class="work">
+      <div class="rail"><h2>Source clip</h2><span id="fileState">01 / PICK</span></div>
+        <input id="file" class="file-input" type="file" accept="video/*,.mp4,.mov,.m4v,.webm">
+      <div class="drop" id="dropZone">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 2h30l3 3v30l-3 3H5l-3-3V5z M20 12v16m-8-8h16" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <p>Drop a game clip here</p>
+        <label for="file" class="button primary picker">Choose video</label>
+        <small>MP4, MOV or WebM · up to 60 sec · 150 MB</small>
+        <button id="sample" class="text-button" type="button" hidden>Try a synthetic clip</button>
+      </div>
+      <div id="previewWrap" hidden>
+        <div class="preview-strip"><span id="filename"></span><label for="file" class="text-button">Replace clip</label></div>
+        <div class="viewport" id="viewport">
+          <video id="preview" controls playsinline preload="metadata" disablepictureinpicture aria-label="Original video with analysis overlay"></video>
+          <canvas id="overlay" class="annotation" width="640" height="360" aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </div>
+    <aside class="work options">
+      <div class="rail"><h2>Analyze</h2><span>02 / TRACE</span></div>
+      <div class="controls">
+        <fieldset class="mode">
+          <legend>Play focus</legend>
+          <div class="mode-options">
+            <input type="radio" id="focusAuto" name="mode" value="auto" checked><label for="focusAuto">Auto</label>
+            <input type="radio" id="focusHit" name="mode" value="offense"><label for="focusHit">Offense</label>
+            <input type="radio" id="focusThrow" name="mode" value="defense"><label for="focusThrow">Defense</label>
+          </div>
+        </fieldset>
+        <p class="hint" id="focusHint">No landmarks or taps needed. Focus is optional; it is not a call on the play.</p>
+        <details class="details" id="fieldDetails">
+          <summary>Optional field context</summary>
+          <label for="fieldHint">Field or city</label>
+          <input id="fieldHint" type="text" maxlength="100" placeholder="e.g. Ebbets Field, Chino Hills" autocomplete="off">
+          <label for="ageHint">Age group</label>
+          <input id="ageHint" type="number" min="5" max="18" step="1" inputmode="numeric" placeholder="e.g. 13">
+          <p id="contextNote">Clues from the filename appear here. No field information is required.</p>
+          <a id="fieldLink" hidden target="_blank" rel="noopener noreferrer">Open field reference ↗</a>
+        </details>
+        <button id="analyze" class="button primary wide" type="button" disabled>Analyze clip <span aria-hidden="true">→</span></button>
+        <div id="workStatus" class="work-status" role="status" hidden>
+          <span id="statusText"></span><progress id="progress" value="0" max="100"></progress>
+        </div>
+        <button type="button" id="cancel" class="text-button cancel" hidden>Cancel</button>
+        <p role="alert" id="error" class="error" hidden></p>
+        <p class="privacy"><span aria-hidden="true">◈</span> Your clip and results stay in this browser unless you download them.</p>
+      </div>
+    </aside>
+  </section>
+  <section class="work review" id="review" aria-labelledby="reviewHeading" hidden>
+    <div class="rail"><h2 id="reviewHeading">Play review</h2><span id="resultState">03 / REVIEW</span></div>
+    <div class="review-grid">
+      <div class="timeline">
+        <h3>Event timeline</h3>
+        <p id="reviewSummary" class="review-summary"></p>
+        <ul id="timeline" class="events"></ul>
+        <p id="soundCue" class="quiet audio-cue" hidden></p>
+        <p class="quiet">Candidate events are not official scoring. Unclear catches, bases, and outcomes stay unknown.</p>
+      </div>
+      <div class="export">
+        <h3>Overlay export</h3>
+        <p class="quiet"><span class="gold-mark"></span> Candidate observations <span class="dash-mark"></span> Estimated gaps</p>
+        <p class="quiet">Physical speed or distance is not shown without verified scale and depth.</p>
+        <div id="encodeSettings" class="encode">
+          <label class="check"><input type="checkbox" id="audio" checked> Include source audio if supported</label>
+          <button type="button" id="createExport" class="button primary wide" disabled>Create overlay video <span aria-hidden="true">→</span></button>
+          <button type="button" id="cancelExport" class="text-button" hidden>Cancel export</button>
+          <p class="quiet" id="formatHint">Export takes about the length of the clip. Keep this tab in view.</p>
+        </div>
+        <div id="downloadReady" hidden>
+          <a id="downloadVideo" class="button primary wide" download>Download overlay <span aria-hidden="true">↓</span></a>
+          <p id="fileInfo" class="quiet"></p>
+          <video id="encodedPreview" class="encoded-preview" controls playsinline preload="metadata" disablepictureinpicture aria-label="Encoded overlay video"></video>
+        </div>
+        <button type="button" id="saveLog" class="text-button">Download play log (JSON) ↓</button>
+        <p id="reviewError" class="error" role="alert" hidden></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><span><b>◇ DIAMONDTRACE</b> / FLIGHT DECK</span><span>BASEBALL TRACKING PREVIEW · NOTHING UPLOADED</span></footer>
+<noscript>This app processes video on your device and needs JavaScript to run.</noscript>
+</body>
+</html>
