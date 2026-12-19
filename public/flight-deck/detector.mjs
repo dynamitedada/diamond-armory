@@ -199,6 +199,41 @@ function choosePath(ranked,w,h){
   return {status:'candidate',samples,best};
 }
 
+function auditConcurrentEvidence(ranked,w,h,chosen){
+  if(chosen.status!=='candidate')return chosen;
+  const {samples,best}=chosen;
+  const known=new Map(samples.map(p=>[p.i,p]));
+  const separation=Math.max(5,hyp(w,h)*.014);
+  // Audit independently eligible tracks using their original observations.
+  // A shorter, concurrent trajectory does not become less real because the
+  // leading path is longer. Multiple prefixes of one path are not a rival.
+  // Like the first pass, keep a bounded shortlist. This is not exhaustive.
+  for(const candidate of ranked.slice(1,650)){
+    if(candidate===best||candidate.c.seq!==best.c.seq)continue;
+    const alt=unwrap(candidate);
+    let shared=0,far=0,firstFar=null,lastFar=null,nearby=0;
+    for(const p of alt){
+      const q=known.get(p.i);
+      if(!q||p.seq!==q.seq)continue;
+      shared++;
+      const delta=hyp(p.wx-q.wx,p.wy-q.wy);
+      if(delta>=separation){
+        far++;
+        if(firstFar===null)firstFar=p.t;
+        lastFar=p.t;
+      }else if(delta<=separation*.45)nearby++;
+    }
+    // Both paths must be directly observed together for a meaningful span.
+    // Predicted gaps, disjoint episodes, and two nearby fits do not qualify.
+    if(shared>=7&&far>=6&&far/shared>=.75&&far/alt.length>=.67&&
+        nearby<=1&&lastFar-firstFar>=.14){
+      return {status:'ambiguous',rivals:[samples,alt],reviewConflict:true};
+    }
+  }
+  return chosen;
+}
+
+
 function materialize(samples,frames,w,h){
   const obs=[],segments=[];
   const norm=(t,x,y,support)=>({t,x:clamp(x/w,0,1),y:clamp(y/h,0,1),support});
@@ -289,15 +324,20 @@ export function createBallTracker({width,height,mode='auto'}={}){
     },
     finish(){
       if(finished)return finished;
-      const ranked=rankPaths(frames,w,h),chosen=choosePath(ranked,w,h);
+      const ranked=rankPaths(frames,w,h),initial=choosePath(ranked,w,h),
+        chosen=auditConcurrentEvidence(ranked,w,h,initial);
       const shared={mode,status:chosen.status,confidence:'limited',observations:[],segments:[],events:[],
         metrics:{analyzedFrames:frames.length,trackedFrames:0,estimatedFrames:0,physical:null,cameraBreaks},
-        notes:[]};
+        notes:[],review:{method:'concurrent-evidence-v1',
+          state:chosen.status==='ambiguous'?'conflicting':chosen.status==='candidate'?'candidate_only':'unsupported',
+          ballIdentity:'unconfirmed',outcome:'unresolved'}};
       if(translated)shared.notes.push('Small camera shifts were aligned in image space; no camera depth was measured.');
       if(crowded)shared.notes.push('Heavy scene motion prevented usable detections on some frames.');
       if(cameraBreaks)shared.notes.push('Unexplained camera movement or a cut split the evidence. No trail crosses that boundary.');
       if(chosen.status==='ambiguous'){
-        shared.notes.push('Competing motion paths were similarly plausible. No ball trace or play outcome was selected.');
+        shared.notes.push(chosen.reviewConflict
+          ?'A shorter competing path was also seen at the same times. Review withheld the trail and play result.'
+          :'Competing motion paths were similarly plausible. No ball trace or play outcome was selected.');
         shared.events.push(event(chosen.rivals[0][0].t,'competing_paths','Competing ball-sized motion','unknown','Check the source clip. A second ball or another moving detail could produce these paths.'));
         return finished=shared;
       }
@@ -319,7 +359,7 @@ export function createBallTracker({width,height,mode='auto'}={}){
       if(estimated)shared.events.push(event(obs.find(p=>p.support==='predicted').t,'short_gap','Short gap estimated','candidate','Dashed portions interpolate between nearby observations. They are not detections.'));
       shared.events.push(event(end.t,'last_observation','Last candidate observation','candidate','Not a verified catch, landing, wall crossing, tag or out.'));
       shared.events.push(event(end.t,'outcome_unresolved','Play result unresolved','unknown','No score or safe/out decision was inferred.'));
-      shared.notes.push('Colored points are image observations belonging to a candidate, not a confirmed ball identity. Dashed links are estimates.');
+      shared.notes.push('Colored points belong to a motion candidate. An indistinguishable moving graphic can pass this check; ball identity is unconfirmed. Dashed links are estimates.');
       shared.notes.push('Speed, distance, launch angle and scoring are withheld because camera depth and the play outcome were not independently verified.');
       if(gaps)shared.notes.push('Unsupported gaps were not connected.');
       return finished=shared;

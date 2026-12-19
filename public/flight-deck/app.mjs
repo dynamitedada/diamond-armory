@@ -1,5 +1,6 @@
-import {createBallTracker} from './detector.mjs';
-import {inferContext} from './field-context.mjs';
+import {evidenceReport} from './play-evidence.mjs';
+import {createBallTracker} from './detector.mjs?v=20261218-replay';
+import {inferContext} from './field-context.mjs?v=20261218-replay';
 import {inspectClipSound} from './sound-cue.mjs';
 import {formatClock,validClip,loadMetadata,frameAPIAvailable,analyzeVideo,
         makeOverlay,drawOverlay,canRecord,exportVideo,makeSample} from './media.mjs';
@@ -12,6 +13,12 @@ let catalog=null, fileContext=null, contextError=false;
 let recentObject=null;
 const setupFocus=()=>document.querySelector('input[name=mode]:checked')?.value??'auto';
 $('sample').hidden=!canRecord();
+$('openFile').addEventListener('click',()=>$('file').click());
+$('replaceFile').addEventListener('click',()=>$('file').click());
+const stages=[...document.querySelectorAll('.sequence > li')];
+function stage(active){
+  stages.forEach((li,i)=>{if(i===active)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');});
+}
 video.setAttribute('controlsList','nofullscreen noremoteplayback nodownload');
 video.disableRemotePlayback=true;
 
@@ -57,6 +64,8 @@ video.addEventListener('emptied',clearOverlay);
 function controls(){
   const busy=Boolean(job), ready=Boolean(clip?.meta), browser=frameAPIAvailable(video);
   $('file').disabled=busy;$('sample').disabled=busy;
+  $('openFile').disabled=busy;$('replaceFile').disabled=busy;
+  stage(result&&job?.kind!=='analyze'?2:ready||job?.kind==='analyze'?1:0);
   $('analyze').disabled=busy||!ready||!browser;
   for(const el of document.querySelectorAll('input[name=mode], #fieldHint, #ageHint, #audio'))el.disabled=busy;
   $('cancel').hidden=!busy;
@@ -173,13 +182,12 @@ function displayReview(){
   const r=result.result, met=r.metrics??{}, quality=result.scan;
   plan=makeOverlay(r);$('resultState').textContent=r.status==='candidate'?'03 / CANDIDATE':r.status==='ambiguous'?'03 / AMBIGUOUS':'03 / UNRESOLVED';
   const summary=r.status==='candidate'
-    ? 'Candidate path: '+(Number(met.trackedFrames)||plan.points.filter(p=>p.support==='observed').length)+' supported frames. No verified physical telemetry.'
+    ? 'Candidate trail only: '+(Number(met.trackedFrames)||plan.points.filter(p=>p.support==='observed').length)+' supported frames. The play and physical stats are unverified.'
     : r.status==='ambiguous'
       ? 'Competing motion made the ball identity unclear. No tracking overlay is available.'
-      : 'Not enough consistent ball evidence. No tracking overlay is available.';
+      : 'Not enough evidence for a ball trail.';
   const skipped=quality.skipped?(' Browser skipped at least '+quality.skipped+' presented frame'+(quality.skipped===1?'':'s')+'.'):'';
-  const note=Array.isArray(r.notes)?r.notes.filter(x=>typeof x==='string').slice(0,2).map(x=>x.slice(0,180)).join(' '):'';
-  $('reviewSummary').textContent=summary+skipped+(note?' '+note:'');
+  $('reviewSummary').textContent=summary+skipped;
   const cue=$('soundCue');
   cue.hidden=!result.audioCue;
   cue.textContent=result.audioCue?'Audio-only cue at '+formatClock(result.audioCue.t)+'. This is a sharp sound, not verified contact or a synced video timestamp.':'';
@@ -207,7 +215,7 @@ $('analyze').addEventListener('click',async()=>{
   try{
     const next=await analyzeVideo({video,mode,signal:active.ac.signal,createBallTracker,onProgress:p=>status('Checking motion in source frames…',p*.91)});
     if(generation!==active.id||active.ac.signal.aborted)return;
-    status('Checking for an independent sound cue…',.94);
+    status('Cross-checking motion and sound…',.94);
     const audioCue=await inspectClipSound(clip.file,active.ac.signal);
     if(generation!==active.id||active.ac.signal.aborted)return;
     result={...next,mode,age:selectedAge(),context:fileContext?.matched??null,audioCue};
@@ -217,6 +225,7 @@ $('analyze').addEventListener('click',async()=>{
   finally{end(active,mute);}
   if(result&&generation===active.id){
     if(plan?.points.length)video.currentTime=Math.max(0,Math.min(result.source.duration-.01,plan.points[0].t));
+    $('reviewHeading').focus({preventScroll:true});
     $('review').scrollIntoView({block:'nearest'});
   }
 });
@@ -244,11 +253,7 @@ $('createExport').addEventListener('click',async()=>{
 
 $('saveLog').addEventListener('click',()=>{
   if(!result||job||!clip)return;
-  const {result:r,source,scan,mode,age,context}=result;
-  const data={schema:'diamondtrace-flight-review/v1',sourceName:clip.file.name,durationSeconds:source.duration,
-    playFocus:mode,ageHint:age,fieldContext:context?{name:context.name,city:context.city,url:context.url}:null,
-    status:r.status,metrics:r.metrics??null,frames:{sampled:scan.sampled,skipped:scan.skipped},
-    events:r.events??[],audioCue:result.audioCue??null,notes:r.notes??[],scorekeeping:'Unconfirmed. No official result or score is assigned.'};
+  const data=evidenceReport({result,sourceName:clip.file.name});
   const href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));
   const a=document.createElement('a');a.href=href;a.download=safeName(clip.file.name)+'-play-review.json';
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),2500);
@@ -256,3 +261,4 @@ $('saveLog').addEventListener('click',()=>{
 
 window.addEventListener('pagehide',()=>{loading?.abort();cancelJob();});
 controls();
+
