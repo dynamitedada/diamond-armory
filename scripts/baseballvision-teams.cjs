@@ -327,7 +327,23 @@ async function main(){
       browser ||=await require('playwright').chromium.launch({headless:true});
       return collectUSSSA(k,e,browser);
     };
-    const next=await refresh(input,previous,run,collectSchedules);
+    const {scheduledGames}=require('./baseballvision-history.cjs');
+    const next=await refresh(input,previous,run,async()=>[]);
+    // Check all upcoming events, including those with no published entry list.
+    await Promise.all(['NCS','USSSA','Perfect Game'].map(async org=>{
+      for(const [key,row] of Object.entries(next.events)){
+        const event=input.events[key];
+        if(event.org!==org)continue;
+        try{
+          const games=await scheduledGames(key,event,input.parks,next.checked,dates);
+          row.schedule=games;
+          console.log('Posted games',key,games.length);
+        }catch{
+          row.scheduleUnavailable=true;
+          console.warn('::warning::Schedule unavailable for '+key);
+        }
+      }
+    }));
     const {refreshHistory,readers}=require('./baseballvision-history.cjs');
     next.history=await refreshHistory(input,previous.history,next.checked,dates,readers);
     console.log('Published scores',Object.values(next.history).reduce((n,b)=>n+b.rows.length,0));

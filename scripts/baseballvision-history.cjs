@@ -45,7 +45,7 @@ const usssaHistory=(()=>{
 // bracket format, and the two schedule views supply the teams, field and clock.
 // Dates are already in local park time. Ignore unplayed slots, forfeits,
 // no-score, and coin-toss records just as the event's scorecards distinguish them.
-async function usssaHistory(key,event,parks) {
+async function usssaHistory(key,event,parks,scheduled=false) {
   if(!/^\d+$/.test(key) || event.org!=='USSSA') return [];
   const base='https://www.usssa.com/dotcom-api/events/'+key+'/';
   async function schedule(path,body) {
@@ -85,13 +85,15 @@ async function usssaHistory(key,event,parks) {
   }
   const seen=new Map();
   function add(g,d,stage) {
-    if(![1,5,8].includes(g.gameType)) return;
+    if(scheduled){
+      if(g.cancelled||g.canceled||g.isCancelled||g.isCanceled||g.forfeit||/cancel|postpon|forfeit|rainout/i.test(String(g.gameStatus)+' '+g.status))return;
+    }else if(![1,5,8].includes(g.gameType))return;
     const id=g.GameId??g.gameID;
     const a=clean(g.winningTeam??g.winningTeamName),b=clean(g.losingTeam??g.losingTeamName);
     const aId=g.winningTeamID,bId=g.losingTeamID,sa=g.winnersScore,sb=g.losersScore;
     const clock=g.the_datetime?.match(/^(\d{4}-\d{2}-\d{2})T([01]\d|2[0-3]):([0-5]\d)/);
     if(!clock || !a || !b || aId===bId || ![id,aId,bId].every(n=>Number.isSafeInteger(n)&&n>0)
-      || ![sa,sb].every(n=>Number.isInteger(n)&&n>=0)) return;
+      || !scheduled && ![sa,sb].every(n=>Number.isInteger(n)&&n>=0)) return;
     const [,date,hour,minute]=clock;
     const time=(+hour%12||12)+':'+minute+(+hour<12?' AM':' PM');
     const division=clean(d.age+'U '+d.Class).replace(/^(\d+U) (Major|AAA|AA|Open) \1 /i,'$1 $2 ');
@@ -109,13 +111,14 @@ async function usssaHistory(key,event,parks) {
     for(const o of d.options.filter(o=>o.bracketNotPool===0 && /^\d+$/.test(o.optionID))) {
       jobs.push(async()=>{
         const data=await schedule('game-center/schedule',{divisionID,bnp:String(o.bracketNotPool),bf:String(o.bracketFlight),option:o.optionID,isWinner:String(o.isWinner)});
-        if(data.released===false) return;
+        if(data.released===false||scheduled&&!Array.isArray(data.pools)) return;
         for(const pool of data.pools) for(const g of pool.schedules) add(g,d,'Pool play');
       });
     }
     const brackets=d.options.filter(o=>o.bracketNotPool===1);
     if(brackets.length) jobs.push(async()=>{
-      const {bracketGames}=await schedule('game-center/bracket-schedule?divisionId='+divisionID);
+      const {bracketGames,released}=await schedule('game-center/bracket-schedule?divisionId='+divisionID);
+      if(scheduled&&(released===false||!Array.isArray(bracketGames)))return;
       for(const g of bracketGames) if(String(g.divisionID)===divisionID) {
         const flight=brackets.find(o=>o.bracketFlight===g.newBracketNumber);
         add(g,d,round(flight,g));
@@ -140,7 +143,7 @@ function pgDate(raw) {
   const parts=raw?.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
   return parts ? parts[3]+'-'+parts[1].padStart(2,'0')+'-'+parts[2].padStart(2,'0') : '';
 }
-function pgCards(html,key,event,parks,url) {
+function pgCards(html,key,event,parks,url,scheduled) {
   const date=pgDate(html.match(/TS1_lblScheduleDate"[^>]*>([\d/]+)</)?.[1]);
   if (!date || date!==pgDate(new URL(url).searchParams.get('Date'))) return [];
   const local=parks.filter(p=>p.games?.[key]);
@@ -153,9 +156,9 @@ function pgCards(html,key,event,parks,url) {
     const status=read('lblGameStatusOut');
     // PG games without DiamondKast omit the live-status widget. Both score panels
     // below must still be final, never the in-progress EOS score panels.
-    if((status && !/^Final\b/i.test(status)) || /_lblGameStatusIn_|_lblDelayed_|forfeit|cancelled|canceled/i.test(card)) continue;
+    if((scheduled ? /cancel|postpon|delayed|forfeit/i.test(status) : status && !/^Final\b/i.test(status)) || /_lblGameStatusIn_|_lblDelayed_|forfeit|cancelled|canceled/i.test(card)) continue;
     const a=read('hlVisitorTeamName'), b=read('hlHomeTeam'), sa=read('pnlVisitorPGScore'), sb=read('pnlHomeScoreFinal');
-    if((sa==="0" && sb==="0") || !a || !b || a===b || !/^\d+$/.test(sa) || !/^\d+$/.test(sb) || [a,b].some(t=>/^(?:TBD|Winner of|Loser of)\b/i.test(t))) continue;
+    if(!a || !b || a===b || (!scheduled && ((sa==="0" && sb==="0") || !/^\d+$/.test(sa) || !/^\d+$/.test(sb))) || [a,b].some(t=>/^(?:TBD|Winner of|Loser of)\b/i.test(t))) continue;
     const venue=read('hlBallPark'),field=pgText(card.match(/<div>\s*([^<>]+?)\s*@\s*<a id="[^"]+_hlBallPark_\d+"/)?.[1]);
     let hits=local.filter(p=>norm(p.name)===norm(venue));
     if(!hits.length && venue) {
@@ -171,7 +174,7 @@ function pgCards(html,key,event,parks,url) {
   }
   return games;
 }
-async function pgHistory(key,event,parks) {
+async function pgHistory(key,event,parks,scheduled=false) {
   if(!/^p\d+$/.test(key) || event.org!=='Perfect Game') return [];
   const start=event.date.match(/^([A-Za-z]{3})\s+(\d{1,2})/);
   if(!start) return [];
@@ -191,7 +194,7 @@ async function pgHistory(key,event,parks) {
     for(const m of html.matchAll(/TS1_repDates_hfDate_\d+" value="([\d/]+)"/g)) {
       if(pgDate(m[1]) && dates.size<30) dates.add(m[1]);
     }
-    games.push(...pgCards(html,key,event,parks,url));
+    games.push(...pgCards(html,key,event,parks,url,scheduled));
   }
   return games.sort((a,b)=>a.date.localeCompare(b.date));
 }
@@ -240,7 +243,7 @@ function assignment(cell,sites){
   return {park:matches.length===1?matches[0].id:'',venue,field:/\b(tba|tbd|unknown)\b/i.test(field)?'':field};
 }
 
-function ncsRows(html,url,days,sites){
+function ncsRows(html,url,days,sites,scheduled){
   const src=new URL(url), division=src.searchParams.get('division');
   const bracket=src.pathname.includes('/Bracket/');
   const body=html.split('id="event-details-schedule-body"')[1]||'';
@@ -262,7 +265,7 @@ function ncsRows(html,url,days,sites){
       const cells=[...row.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map(m=>m[1]);
       if(cells.length!==6)continue;
       const score=plain(cells[4]).match(/^(\d{1,2})\s*-\s*(\d{1,2})$/);
-      if(!score||(+score[1]===0&&+score[2]===0))continue;
+      if(!scheduled&&(!score||(+score[1]===0&&+score[2]===0)))continue;
       const teams=[cells[3],cells[5]].map(c=>plain(c.match(/href="\/baseball\/Teams\/Details\/\d+\/[^"]*"[^>]*>([\s\S]*?)<\/a>/i)?.[1]||''));
       if(teams.some(t=>!t||t.length>140||/[<>|]/.test(t))||norm(teams[0])===norm(teams[1]))continue;
       const clock=plain(cells[1]).match(/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat)(?:\s+(\d{1,2})\/(\d{1,2}))?\s+((?:1[012]|0?[1-9]):[0-5]\d [AP]M)$/);
@@ -275,7 +278,7 @@ function ncsRows(html,url,days,sites){
       if(/will be on|rescheduled|moved to/i.test(location.venue))continue;
       if(/^(tba|tbd|unknown)$/i.test(location.venue))location.venue=location.field=location.park='';
       const date=dates[0].toISOString().slice(0,10),time=clock[4];
-      games.push({date,time,division,stage,...location,a:teams[0],b:teams[1],sa:+score[1],sb:+score[2],url});
+      games.push({date,time,division,stage,...location,a:teams[0],b:teams[1],sa:+score?.[1],sb:+score?.[2],url});
     }
   }
   return games;
@@ -287,12 +290,12 @@ async function page(url){
   return response.text();
 }
 
-async function ncsHistory(key,event,parks,load=page){
+async function ncsHistory(key,event,parks,load=page,scheduled=false){
   if(!/^n\d+$/.test(key)||event.org!=='NCS'||/cancell?ed/i.test(event.name))return [];
   const root=new URL(event.url);
   if(root.origin!==NCS_ORIGIN||!root.pathname.startsWith('/baseball/Events/Locations/'+key.slice(1)+'/'))return [];
   root.pathname=root.pathname.replace('/Locations/','/Schedule/');
-  const sites=parks.filter(p=>p.games?.[key]).map(p=>({id:p.id,names:[p.name,p.id.replace(/^[a-z]{2}-/,''),...String(p.aliases||'').split('·')].map(norm).filter(Boolean)}));
+  const sites=parks.filter(p=>p.games?.[key]).map(p=>({id:p.id,names:[p.name,p.name+" "+p.city,p.id.replace(/^[a-z]{2}-/,''),...String(p.aliases||'').split('·')].map(norm).filter(Boolean)}));
   const days=eventDays(event);
   if(!days.length)return [];
   function links(html,path){
@@ -307,9 +310,9 @@ async function ncsHistory(key,event,parks,load=page){
   const main=await load(root.href),games=[];
   for(const [division,url] of links(main,root.pathname)){
     const html=await load(url);
-    games.push(...ncsRows(html,url,days,sites));
+    games.push(...ncsRows(html,url,days,sites,scheduled));
     const bracket=links(html,root.pathname.replace('/Schedule/','/Bracket/')).get(division);
-    if(bracket)games.push(...ncsRows(await load(bracket),bracket,days,sites));
+    if(bracket)games.push(...ncsRows(await load(bracket),bracket,days,sites,scheduled));
   }
   function minutes(time){const [,h,m,ap]=time.match(/^(\d+):(\d+) (AM|PM)$/);return (+h%12+(ap==='PM'?12:0))*60 + +m}
   const unique=new Map(games.map(g=>[JSON.stringify([g.date,g.time,g.division,g.a,g.b,g.sa,g.sb]),g]));
@@ -333,3 +336,28 @@ return ncsHistory;
 
 const readers={USSSA:usssaHistory,'Perfect Game':pgHistory,NCS:ncsHistory};
 module.exports={packGames,refreshHistory,readers};
+
+// Schedules are independent of final scores and registration totals.
+async function scheduledGames(key,event,parks,day,dates){
+  const read=readers[event.org];
+  const games=await (event.org==='NCS'?read(key,event,parks,undefined,true):read(key,event,parks,true));
+  const {start,end}=dates(event),slots=new Map(),clashes=new Set(),out=new Map();
+  const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+  for(const {date,time,division,a,b,venue,field,park,url} of games){
+    const age=Number(division.match(/\b(\d{1,2})\s*(?:u\b|&\s*under)/i)?.[1]);
+    if(!age||age>19||!(Date.parse(date)>=Math.max(start,Date.parse(day))&&Date.parse(date)<=end))continue;
+    if(!/^(?:0?[1-9]|1[012]):[0-5]\d\s*[AP]M$/i.test(time)||!/^https:\/\/(?:www\.)?(?:usssa\.com|perfectgame\.org|playncs\.com)\//i.test(url))continue;
+    if(![a,b,venue,field].every(v=>v&&v.length<=140&&!/[<>@|\r\n]|\b(tbd|tba|unknown|bye|withdrawn|waitlisted|cancelled|winner of|loser of)\b/i.test(v))||norm(a)===norm(b))continue;
+    const clock=time.toUpperCase().replace(/\s*([AP]M)$/,' $1').replace(/^0/,'');
+    const id=JSON.stringify([date,clock,age,...[norm(a),norm(b)].sort(),venue,field]);
+    if(out.has(id))continue;
+    for(const team of [a,b]){
+      const slot=JSON.stringify([date,clock,age,norm(team)]);
+      if(slots.has(slot)){clashes.add(id);clashes.add(slots.get(slot))}
+      slots.set(slot,id);
+    }
+    out.set(id,{date,time:clock,age,a,b,venue,field,park,url});
+  }
+  return [...out].filter(([id])=>!clashes.has(id)).map(([,g])=>g);
+}
+module.exports.scheduledGames=scheduledGames;
