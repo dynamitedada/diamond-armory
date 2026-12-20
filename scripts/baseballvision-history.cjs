@@ -267,6 +267,14 @@ function ncsRows(html,url,days,sites,scheduled){
       const score=plain(cells[4]).match(/^(\d{1,2})\s*-\s*(\d{1,2})$/);
       if(!scheduled&&(!score||(+score[1]===0&&+score[2]===0)))continue;
       const teams=[cells[3],cells[5]].map(c=>plain(c.match(/href="\/baseball\/Teams\/Details\/\d+\/[^"]*"[^>]*>([\s\S]*?)<\/a>/i)?.[1]||''));
+      let pending='';
+      if(scheduled&&bracket&&teams.filter(Boolean).length===1){
+        const other=plain(cells[teams[0]?5:3]);
+        if(!/^(?:Winner|Loser) of Game #?\d+$/i.test(other))continue;
+        pending=other;
+        if(!teams[0])teams.reverse();
+        teams[1]=pending;
+      }
       if(teams.some(t=>!t||t.length>140||/[<>|]/.test(t))||norm(teams[0])===norm(teams[1]))continue;
       const clock=plain(cells[1]).match(/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat)(?:\s+(\d{1,2})\/(\d{1,2}))?\s+((?:1[012]|0?[1-9]):[0-5]\d [AP]M)$/);
       if(!clock)continue;
@@ -278,7 +286,7 @@ function ncsRows(html,url,days,sites,scheduled){
       if(/will be on|rescheduled|moved to/i.test(location.venue))continue;
       if(/^(tba|tbd|unknown)$/i.test(location.venue))location.venue=location.field=location.park='';
       const date=dates[0].toISOString().slice(0,10),time=clock[4];
-      games.push({date,time,division,stage,...location,a:teams[0],b:teams[1],sa:+score?.[1],sb:+score?.[2],url});
+      games.push({date,time,division,stage,pending,...location,a:teams[0],b:teams[1],sa:+score?.[1],sb:+score?.[2],url});
     }
   }
   return games;
@@ -321,7 +329,7 @@ async function ncsHistory(key,event,parks,load=page,scheduled=false){
   // results and fields in posted order, but suppress the conflicting times.
   const slots=new Map(),conflicting=new Set();
   for(const g of ordered){
-    for(const team of [g.a,g.b]){
+    for(const team of (g.pending?[g.a]:[g.a,g.b])){
       const slot=JSON.stringify([g.date,g.time,g.division,norm(team)]);
       if(slots.has(slot)){conflicting.add(slots.get(slot));conflicting.add(g)}
       slots.set(slot,g);
@@ -343,20 +351,20 @@ async function scheduledGames(key,event,parks,day,dates){
   const games=await (event.org==='NCS'?read(key,event,parks,undefined,true):read(key,event,parks,true));
   const {start,end}=dates(event),slots=new Map(),clashes=new Set(),out=new Map();
   const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
-  for(const {date,time,division,a,b,venue,field,park,url} of games){
+  for(const {date,time,division,a,b,venue,field,park,url,stage,pending} of games){
     const age=Number(division.match(/\b(\d{1,2})\s*(?:u\b|&\s*under)/i)?.[1]);
     if(!age||age>19||!(Date.parse(date)>=Math.max(start,Date.parse(day))&&Date.parse(date)<=end))continue;
     if(!/^(?:0?[1-9]|1[012]):[0-5]\d\s*[AP]M$/i.test(time)||!/^https:\/\/(?:www\.)?(?:usssa\.com|perfectgame\.org|playncs\.com)\//i.test(url))continue;
-    if(![a,b,venue,field].every(v=>v&&v.length<=140&&!/[<>@|\r\n]|\b(tbd|tba|unknown|bye|withdrawn|waitlisted|cancelled|winner of|loser of)\b/i.test(v))||norm(a)===norm(b))continue;
+    if(!(pending?[a,venue,field]:[a,b,venue,field]).every(v=>v&&v.length<=140&&!/[<>@|\r\n]|\b(tbd|tba|unknown|bye|withdrawn|waitlisted|cancelled|winner of|loser of)\b/i.test(v))||norm(a)===norm(b))continue;
     const clock=time.toUpperCase().replace(/\s*([AP]M)$/,' $1').replace(/^0/,'');
     const id=JSON.stringify([date,clock,age,...[norm(a),norm(b)].sort(),venue,field]);
     if(out.has(id))continue;
-    for(const team of [a,b]){
+    for(const team of (pending?[a]:[a,b])){
       const slot=JSON.stringify([date,clock,age,norm(team)]);
       if(slots.has(slot)){clashes.add(id);clashes.add(slots.get(slot))}
       slots.set(slot,id);
     }
-    out.set(id,{date,time:clock,age,a,b,venue,field,park,url});
+    out.set(id,{date,time:clock,age,a,b:pending?'':b,venue,field,park,url,...(pending?{opponentSlot:pending}:{}),...(/bracket|consolation/i.test(stage)||url.includes('/Bracket/')?{bracket:true}:{})});
   }
   return [...out].filter(([id])=>!clashes.has(id)).map(([,g])=>g);
 }

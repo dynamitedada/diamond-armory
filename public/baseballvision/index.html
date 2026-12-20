@@ -383,7 +383,7 @@ if(teamFeed[k]?.groups||entries[k])entryCounts.set(k,teamFeed[k]?.registrations?
 const known=new Set(teamRows.slice(prior).map(t=>t.age+':'+t.alias));
 for(const g of teamFeed[k]?.schedule||[]){
  if(Date.parse(g.date)<cut)continue;
- for(const name of [g.a,g.b]){
+ for(const name of [g.a,g.b].filter(Boolean)){
   const alias=clubKey(name),id=g.age+':'+alias;
   if(known.has(id))continue;
   known.add(id);teamRows.push({k,name,age:g.age,key:teamKey(name),alias,scheduledOnly:true})
@@ -417,12 +417,22 @@ if(rank&&rank>(found.get(t.k)?.rank||0))found.set(t.k,{...t,rank})
 }
 return [...found.values()].sort((a,b)=>b.rank-a.rank||day(a.k)-day(b.k))
 }
+function gameStart(g){
+ const p=parks.find(p=>p.id===g.park);
+ const zone=({AZ:'America/Phoenix',TX:'America/Chicago',FL:'America/New_York',CA:'America/Los_Angeles',NV:'America/Los_Angeles'})[p?.state];
+ if(!zone)return Infinity;
+ const noon=new Date(g.date+'T12:00:00Z');
+ const hour=Number(new Intl.DateTimeFormat('en-US',{timeZone:zone,hour:'numeric',hourCycle:'h23'}).format(noon));
+ return +noon+((parseInt(g.time)%12+(g.time.endsWith('PM')?12:0)-hour)*60+Number(g.time.split(':')[1].slice(0,2)))*60000
+}
 function scheduledFor(t){
  if(!t||!t.age||t.rank===1)return [];
  const minutes=s=>{let [,h,m,a]=s.match(/^(\d+):(\d+) ([AP])M$/);return (+h%12+(a==='P'?12:0))*60+ +m};
- return (teamFeed[t.k]?.schedule||[]).filter(g=>g.age===t.age&&Date.parse(g.date)>=cut&&
+ const rows=(teamFeed[t.k]?.schedule||[]).filter(g=>g.age===t.age&&Date.parse(g.date)>=cut&&
    [g.a,g.b].some(n=>clubKey(n)===clubKey(t.name))&&/^\d{1,2}:\d\d [AP]M$/.test(g.time))
    .sort((a,b)=>a.date.localeCompare(b.date)||minutes(a.time)-minutes(b.time));
+ const upcoming=rows.filter(g=>gameStart(g)>Date.now());
+ return upcoming.length?upcoming:rows;
 }
 function schedulePanel(matches){
  const games=matches.flatMap(t=>scheduledFor(t).map(g=>({g,t})));
@@ -433,9 +443,9 @@ function schedulePanel(matches){
  games.map(({g,t})=>{
   const park=parks.find(p=>p.id===g.park),f=scheduleField(park,g.field);
   const date=new Date(g.date+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});
-  const opponent=clubKey(g.a)===clubKey(t.name)?g.b:g.a;
+  const opponent=g.opponentSlot||(clubKey(g.a)===clubKey(t.name)?g.b:g.a);
   const title=esc(f?.name||label(g.field));
-  return '<article class="fixture"><div><small>'+esc(date)+'</small><strong>'+esc(g.time)+'</strong></div><div><b>'+(f?'<a href="'+link(f)+'">'+title+' →</a>':title)+'</b><span>'+esc(g.venue)+'</span></div><div><b>vs. '+esc(opponent)+'</b><span>'+esc(events[t.k].org+' · '+events[t.k].name)+'</span></div>'+ext(esc(g.url),'Schedule')+'</article>'
+  return '<article class="fixture"><div><small>'+esc(date)+'</small><strong>'+esc(g.time)+'</strong></div><div><b>'+(f?'<a href="'+link(f)+'">'+title+' →</a>':park?'<a href="?park='+esc(park.id)+'">'+title+' · Park →</a>':title)+'</b><span>'+esc(g.venue)+'</span></div><div><b>vs. '+esc(opponent)+'</b><span>'+esc(events[t.k].org+(g.bracket?' · Bracket':'')+' · '+events[t.k].name)+'</span></div>'+ext(esc(g.url),g.bracket?'Bracket':'Schedule')+'</article>'
  }).join('')+'</section>'
 }
 
@@ -658,7 +668,7 @@ let sig=[k,team?.name,choices.map(t=>t.f.id).join(',')].join('|');
 pool=choices;
 let chosen=fieldId?choices.find(t=>t.f.id===fieldId):manual&&sig===signature?choices.find(t=>t.f.id===pick.value):null;
 signature=sig;manual=!!chosen;
-let entry=entryFor(team);$('previewReason').textContent=scheduledFor(team).length?'Scheduled fields · '+team.name:entry?.locations.length&&!entry.stale?divisionName(entry.code)+' · Preview only · Confirm your diamond':team?'Projected for '+team.name:explicit&&k&&active?.k===k?'Selected tournament':k?(pos?'Trending nearby':'Trending tournament'):pos&&choices[0].mi<=radius?'Nearby field':'Example field · choose a location or expand your radius';
+let entry=entryFor(team);$('previewReason').textContent=scheduledFor(team).length?'Scheduled · '+label(scheduledFor(team)[0].field)+' · '+scheduledFor(team)[0].venue+' · '+scheduledFor(team)[0].time:entry?.locations.length&&!entry.stale?divisionName(entry.code)+' · Preview only · Confirm your diamond':team?'Projected for '+team.name:explicit&&k&&active?.k===k?'Selected tournament':k?(pos?'Trending nearby':'Trending tournament'):pos&&choices[0].mi<=radius?'Nearby field':'Example field · choose a location or expand your radius';
 $('previewEvent').innerHTML=k?'<a href="?event='+k+'">'+esc(events[k].name)+'</a> · '+stamp(k)+'<br>'+ (entry?'Preview diamond':'Estimated diamond')+' · '+ext(entry?divisionURL(k,entry.code):eventURL(k),'Check schedule'):'';
 pick.innerHTML=choices.map(({f,p})=>'<option value="'+f.id+'">'+esc(f.name+' · '+p.city+' · '+p.name)+'</option>').join('');
 pick.value=(chosen||choices[0]).f.id;
@@ -678,16 +688,19 @@ teamList.hidden=true;teamInput.setAttribute('aria-expanded','false');teamInput.r
 }
 function chooseTeam(t){
 ignoreDeepLink=true;historyChoice='';chosenTeam=t;teamInput.value=t?teamTitle(t):'';closeTeams();clearTeam.hidden=!t;
-if(t)league='All';resetPick();results()
+if(t)league='All';resetPick();results();
+if(t)loadTeams().then(()=>{if(chosenTeam===t)results()})
 }
 function teamOptions(){
 let input=teamInput.value;
 if(chosenTeam&&input===teamTitle(chosenTeam))input=chosenTeam.name;
 let allOptions=suggestTeams(input);
+const otherDivision=!allOptions.length&&/\b\d{1,2}\s*u\b/i.test(input)&&clubKey(input).length>=5;
+if(otherDivision)allOptions=suggestTeams(input.replace(/\b\d{1,2}\s*u\b/ig,'')).filter(t=>clubKey(t.name)===clubKey(input));
 choices=allOptions.slice(0,50);cursor=-1;
 clearTeam.hidden=!teamInput.value&&!chosenTeam;
 teamInput.removeAttribute('aria-activedescendant');
-teamList.innerHTML=choices.map((t,i)=>'<div role="option" aria-selected="false" id="club'+i+'" data-club="'+i+'"><b>'+esc(teamTitle(t))+'</b><small>'+(t.past?'Past · ':'')+esc(events[t.k].org)+' · '+stamp(t.k)+(t.keys.size>1?' · +'+(t.keys.size-1)+' more':'')+'</small></div>').join('')+'<div class="teamHint">'+(!choices.length?'No matching team found. Try a shorter name.':allOptions.length>choices.length?'First 50 matches · Keep typing to narrow them down.':'Listed teams · '+(teamThrough?'Checked '+teamThrough:'Saved list'))+'</div>';
+teamList.innerHTML=(otherDivision&&choices.length?'<div class="teamHint">No exact age match. Select a different division below.</div>':'')+choices.map((t,i)=>'<div role="option" aria-selected="false" id="club'+i+'" data-club="'+i+'"><b>'+esc(teamTitle(t))+'</b><small>'+(t.past?'Past · ':'')+esc(events[t.k].org)+' · '+stamp(t.k)+(t.keys.size>1?' · +'+(t.keys.size-1)+' more':'')+'</small></div>').join('')+'<div class="teamHint">'+(!choices.length?'No matching team found. Try a shorter name.':allOptions.length>choices.length?'First 50 matches · Keep typing to narrow them down.':'Listed teams · '+(teamThrough?'Checked '+teamThrough:'Saved list'))+'</div>';
 teamList.hidden=false;teamList.scrollTop=0;teamInput.setAttribute('aria-expanded','true')
 }
 teamInput.value=chosenTeam?teamTitle(chosenTeam):'';clearTeam.hidden=!chosenTeam;
@@ -700,7 +713,7 @@ teamList.onclick=e=>{let item=e.target.closest('[data-club]');if(item)chooseTeam
 teamInput.onkeydown=e=>{
 if(e.key==='Escape'){e.preventDefault();closeTeams();teamInput.value=chosenTeam?teamTitle(chosenTeam):'';clearTeam.hidden=!chosenTeam;return}
 if(e.key==='Enter'){
-e.preventDefault();if(!teamList.hidden&&choices.length)chooseTeam(choices[Math.max(cursor,0)]);return
+e.preventDefault();if(cursor<0&&teamList.firstElementChild?.classList.contains('teamHint'))return;if(!teamList.hidden&&choices.length)chooseTeam(choices[Math.max(cursor,0)]);return
 }
 if(!['ArrowDown','ArrowUp'].includes(e.key))return;
 e.preventDefault();if(teamList.hidden)teamOptions();if(!choices.length)return;
