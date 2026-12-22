@@ -371,7 +371,7 @@ function historyLink(url,text){
 function indexGames(data){
   gameLogs.clear();pastTeams=[];
   for(let [k,book] of Object.entries(data||{})){
-    if(!events[k]||up(k)||events[k].cancelled||!Array.isArray(book?.strings)||!Array.isArray(book?.rows))continue;
+    if(!events[k]||events[k].cancelled||!Array.isArray(book?.strings)||!Array.isArray(book?.rows))continue;
     const s=book.strings;
     for(let row of book.rows){
       if(!Array.isArray(row)||row.length<12||!Number.isInteger(row[9])||!Number.isInteger(row[10]))continue;
@@ -394,12 +394,13 @@ function indexGames(data){
   for(let club of gameLogs.values()){
     let logs=[...club.books.values()].sort((a,b)=>b.games.at(-1).date.localeCompare(a.games.at(-1).date));
     club.logs=logs;delete club.books;
-    pastTeams.push({name:club.name,key:club.key,age:club.age,k:logs[0].k,past:true})
+    const past=logs.find(x=>!up(x.k));
+    if(past)pastTeams.push({name:club.name,key:club.key,age:club.age,k:past.k,past:true})
   }
 }
-function previousGames(team,league){
+function previousGames(team,league,active=false){
   if(!team)return [];
-  const logs=gameLogs.get(historyKey(team.name,team.age))?.logs||[];
+  const logs=(gameLogs.get(historyKey(team.name,team.age))?.logs||[]).filter(x=>up(x.k)===active);
   const ids=new Set(logs.map(x=>x.teamId).filter(Boolean));
   if(!logs.length)return [];
   const registered=new Set(teamRows.filter(t=>historyKey(t.name,t.age)===historyKey(team.name,team.age)&&events[t.k].org==='USSSA').map(t=>entryFor(t)?.id).filter(Boolean).map(Number));
@@ -509,6 +510,12 @@ function scheduledFor(t){
    .sort((a,b)=>a.date.localeCompare(b.date)||minutes(a.time)-minutes(b.time));
  const upcoming=rows.filter(g=>gameStart(g)>Date.now());
  return upcoming.length?upcoming:rows;
+}
+function currentScores(team,league){
+ return previousGames(team,league,true).map(log=>
+   '<section class="fixturePanel" aria-label="Published scores"><div class="split"><h2>Published scores</h2><small>'+esc(events[log.k].name)+'</small></div>'+
+   log.games.map(g=>'<article class="fixture"><div>'+esc(g.date.slice(5).replace(/-/, "/"))+' · '+historyLink(g.url,g.stage||'Game')+'</div><b>vs. '+historyLink(g.opponentURL,g.opponent)+'</b><strong>'+ (g.us>g.them?'W':g.us<g.them?'L':'T')+' '+g.us+'–'+g.them+'</strong>'+historyLink(g.url,'Result ↗')+'</article>').join('')+'</section>'
+ ).join('')
 }
 function schedulePanel(matches){
  const games=matches.flatMap(t=>scheduledFor(t).map(g=>({g,t})));
@@ -877,7 +884,7 @@ $('eventTitle').textContent=forTeam?'Team events':pos?'Nearby events':'Upcoming 
 let rows=nearby(pos,league,matchMap,forTeam);
 let details=chosenTeam?(matches.length?matches.length+' upcoming tournament'+(matches.length===1?'':'s')+' · All distances':(league==='All'?'No upcoming list match.':'No team match for '+league+'.')+(last?'':' Showing regular listings.')):'';
 $('teamReport').innerHTML=chosenTeam?'<strong class="lime">'+esc(teamTitle(chosenTeam))+'</strong><span>'+esc(details)+'</span>'+(last?'<button type="button" id="openGames">Previous tournament ↓</button>':teamLoaded?'<span>No past results found'+(league==='All'?'':' for '+esc(league))+'.</span>':'')+'<button type="button" id="removeTeam">Clear team ×</button>':'';
-$("postedGames").innerHTML=chosenTeam?schedulePanel(matches):"";
+$("postedGames").innerHTML=chosenTeam?schedulePanel(matches)+currentScores(chosenTeam,league):"";
 if(chosenTeam)$('removeTeam').onclick=()=>chooseTeam(null);
 
 if(lastLeague!==league){selectedPark='';explicitEvent=false;selected='';lastLeague=league;track.scrollLeft=0}
