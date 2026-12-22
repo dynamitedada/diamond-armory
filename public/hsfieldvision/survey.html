@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HSFieldVision | Aerial field review</title>
+<style>*{box-sizing:border-box}body{background:#08181c;color:#eef9ef;font:14px system-ui;margin:0}main{display:flex;flex-wrap:wrap}section{position:relative;width:min(448px,100vw);aspect-ratio:1}canvas{width:100%;display:block;cursor:crosshair}span{position:absolute;top:0;left:0;pointer-events:none;background:#07191cd9;color:#cefa71;padding:3px 8px;font:12px monospace}footer{padding:12px}a{color:#cefa71}button,input{font:inherit;border-radius:6px;padding:9px;background:#24444a;color:white;border:0;margin:3px}button{cursor:pointer}</style>
+<main></main><footer><a href="./">← HSFieldVision</a> · Esri World Imagery, Maxar, Earthstar Geographics and the GIS User Community · North up
+<p>Tap a diamond to center and zoom. At level 19, tap home and then a target to measure. Tap again to start over. Use Back to return.</p>
+<form><input required type="number" min="-80" max="80" step="any" placeholder="Latitude" aria-label="Latitude"><input required type="number" min="-180" max="180" step="any" placeholder="Longitude" aria-label="Longitude"><button>Locate field</button></form></footer>
+<script>
+const main=document.querySelector('main'),rad=Math.PI/180
+document.querySelector('form').onsubmit=e=>{e.preventDefault();location.hash=e.target[0].value+','+e.target[1].value+',17'}
+function render(){main.replaceChildren()
+for(let raw of (location.hash.slice(1)||'33.822,-118.31698,18,Kendall;33.9211176,-118.4128417,18,Stevenson').split(';').slice(0,6)){
+let [lat,lon,z,id]=raw.split(',');lat=+lat;lon=+lon;z=+z||17;if(!(Math.abs(lat)<83&&Math.abs(lon)<=180&&[16,17,18,19].includes(z)))continue
+let S=256*2**z,X=(lon+180)/360*S-224,Y=(1-Math.asinh(Math.tan(lat*rad))/Math.PI)/2*S-224,unit=156543.033928*Math.cos(lat*rad)/2**z/.3048
+let box=document.createElement('section'),cv=document.createElement('canvas'),info=document.createElement('span');cv.width=cv.height=448;let c=cv.getContext('2d');box.append(cv,info);main.append(box);let title=(id||'Field')+' · z'+z+' · '+unit.toFixed(2)+' ft/px',tiles=[],pts=[]
+function paint(){c.clearRect(0,0,448,448);let missing=0;for(let [im,x,y] of tiles){if(im.naturalWidth)c.drawImage(im,x,y,256.4,256.4);else missing++}
+info.textContent=title+(missing?' · '+missing+' tiles pending':'');c.fillStyle='#08181ce0';c.fillRect(0,426,224,22);c.fillStyle='white';c.font='12px monospace';c.fillText(lat.toFixed(6)+', '+lon.toFixed(6),6,441)
+if(pts.length==2){c.beginPath();c.moveTo(...pts[0]);c.lineTo(...pts[1]);c.strokeStyle='#cefa71';c.lineWidth=2;c.stroke();info.textContent+=' · '+Math.round(Math.hypot(pts[0][0]-pts[1][0],pts[0][1]-pts[1][1])*unit)+' ft'}
+for(let p of pts){c.beginPath();c.arc(...p,5,0,7);c.fill()}}
+for(let i=Math.floor(X/256);i*256<X+448;i++)for(let j=Math.floor(Y/256);j*256<Y+448;j++){let im=new Image;tiles.push([im,i*256-X,j*256-Y]);im.onload=paint;im.src='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/'+z+'/'+j+'/'+i}paint()
+cv.onclick=e=>{let x=e.offsetX*448/cv.clientWidth,y=e.offsetY*448/cv.clientWidth;if(z<19){location.hash=[Math.atan(Math.sinh(Math.PI*(1-2*(Y+y)/S)))/rad,(X+x)/S*360-180,z+1,id].join(',')}else{if(pts.length==2)pts=[];pts.push([x,y]);paint()}}}}
+window.onhashchange=render;render()</script></html>
