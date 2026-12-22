@@ -10,7 +10,7 @@ for(let j=1;j<path.length;j++){let p=path[j-1],e=path[j].map((x,k)=>x-p[k]),t=cr
 profile.push(dist)}
 return {key,name,H,angle,bases,path,profile,type,note,url}
 }
-  const slug = x => x.u.split('/').slice(4,6).join('/')
+  const slug = x => x.id||x.u.split('/').slice(4,6).join('/')
   const teams = new Map(schools.map(x=>[slug(x),x]))
   const atlas = new Map(base.map(f=>[f.id,{...f}]))
   const reviews = new Map(), additions = [], errors = []
@@ -20,17 +20,19 @@ return {key,name,H,angle,bases,path,profile,type,note,url}
   const check = (key,fn)=>{try{fn()}catch(e){errors.push(key+' • '+e.message)}}
   must(db?.version===1 && date(db.asOf) && Array.isArray(db.extra) && db.traces && db.reviews,'Invalid survey file')
   for (let x of db.extra) check(x?.name,()=>{
-    must(/^https:\/\/www\.maxpreps\.com\/ca\/[a-z0-9-]+\/[a-z0-9-]+\/baseball\/$/.test(x.u) && x.name && x.city,'invalid school')
+    must(((x.id && /^[a-z0-9-]+\/[a-z0-9-]+$/.test(x.id) && safe(x.u))||(!x.id&&/^https:\/\/www\.maxpreps\.com\/ca\/[a-z0-9-]+\/[a-z0-9-]+\/baseball\/$/.test(x.u))) && x.name && x.city,'invalid school')
     const id=slug(x)
     must(!teams.has(id),'duplicate school')
     for(const list of [x.f||[],x.p||[]]) must(Array.isArray(list) && list.every(row=>Array.isArray(row)&&row.length===3&&row.every(t=>typeof t==='string')),'bad game rows')
-    const team={name:x.name,city:x.city,addr:x.addr||'',u:x.u,rec:false,f:x.f||[],p:x.p||[]}
+    const team={id:x.id,name:x.name,city:x.city,addr:x.addr||'',u:x.u,rec:false,f:x.f||[],p:x.p||[]}
     teams.set(id,team)
     additions.push(team)
   })
   for(const [id,row] of Object.entries(db.traces)) check(id,()=>{
     const [day,lat,lng,diamond,wall,type,note,url,venue,z=18] = row
-    const team=teams.get(id)
+    const [school,venueCode]=id.split("@")
+    const team=teams.get(school)
+    if(id!==school)must(/^[a-z0-9-]+$/.test(venueCode)&&venue&&id===school+"@"+venueCode,"secondary venue ID or name")
     must(team && date(day) && day<=db.asOf && typeof note==='string' && note.length && (!url||safe(url)),'school, date or source')
     must(Number.isFinite(lat)&&Number.isFinite(lng)&&lat>=32.4&&lat<=42.1&&lng>=-124.6&&lng<=-114&&[17,18,19].includes(z),'California location or zoom')
     must(Array.isArray(diamond)&&diamond.length===4&&Array.isArray(wall)&&wall.length%2===0&&wall.length<=600,'coordinate count')
@@ -58,7 +60,7 @@ return {key,name,H,angle,bases,path,profile,type,note,url}
   })
   for(const [id,r] of Object.entries(db.reviews)) check(id,()=>{
     const f=atlas.get(id)
-    must(teams.has(id) && date(r.date) && r.date<=db.asOf && safe(r.source) && (!r.other||safe(r.other)) && typeof r.note==='string' && r.note.length,'bad review')
+    must((teams.has(id)||atlas.has(id)) && date(r.date) && r.date<=db.asOf && safe(r.source) && (!r.other||safe(r.other)) && typeof r.note==='string' && r.note.length,'bad review')
     must(['open','conflict','published','confirmed','open-field'].includes(r.kind),'review status')
     if(r.kind==='published'||r.kind==='confirmed'){
       must(f && f.type==='fence' && (!f.day||f.day<=r.date),'check current trace first')
