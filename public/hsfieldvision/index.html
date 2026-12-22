@@ -37,9 +37,13 @@ $('status').textContent=label||'Venue unconfirmed';$('source').hidden=!url;$('so
 $('notes').innerHTML=esc(note||'')+(archive?' <a target="_blank" rel="noopener" href="'+archive+'">1985 report ↗</a>':'')+(!d?' Outfield distances unavailable. The diagram shows a standard infield and distance guides.':' * Estimated or historical. Blank positions have no reported distance.'.replace('* Estimated or historical. ',/Archive|Satellite/.test(label)?'* Estimated or historical. ':''))
 $('stats').innerHTML=['LF','LC','CF','RC','RF'].map((s,i)=>'<div><small>'+s+'</small><b>'+(d?.[i]?d[i]+(/Archive|Satellite/.test(label)?'*':''):'—')+'</b></div>').join('')
 draw();games()}
+const opponentNames={'El Segundo Eagles':'El Segundo','Monterey Trail Mustangs':'Monterey Trail','Birmingham Patriots':'Birmingham','Shasta Wolves':'Shasta','Eureka Loggers':'Eureka','Arcata Tigers':'Arcata','Capistrano Valley Cougars':'Capistrano Valley','Rolling Hills Prep Huskies':'Rolling Hills Prep','Coachella Valley Mighty Arabs':'Coachella Valley','Brawley Wildcats':'Brawley','Fallbrook Warriors':'Fallbrook','Trabuco Hills Mustangs':'Trabuco Hills','Upland Highlanders':'Upland','Glendale Nitros':'Glendale','Clayton Valley Charter Eagles':'Clayton Valley Charter','Fortuna Huskies':'Fortuna','McKinleyville Panthers':'McKinleyville','Beyer Patriots':'Beyer'}
+for(let x of schools)if(!x.f.length&&opponentNames[x.name]){
+for(let other of schools)if(!other.inferred)for(let [dt,op] of other.f)if(op.replace(/^(vs |@ )/,'')===opponentNames[x.name]){x.inferred=true;x.f.push([dt,(op.startsWith('@')?'vs ':'@ ')+other.name,'',other.u])}
+x.f.sort((a,b)=>Date.parse(a[0].split(' ')[0]+'/2027')-Date.parse(b[0].split(' ')[0]+'/2027'))}
 function games(){let x=selected,g=past?[...x.p].reverse():x.f;$('past').className=past?'on':'';$('next').className=past?'':'on'
-$('summary').textContent=g.length+' listed'+(past?' · '+['W','L','T'].map(k=>g.filter(a=>a[2][0]===k).length+k).join('  '):' · Varsity baseball')
-$('games').innerHTML=g.map(([dt,op,r])=>{let [day,time]=dt.split(' '),[m,d]=day.split('/');return '<div class="game"><time>'+('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[m-1])+' '+d+'</time><strong>'+esc(op)+'</strong><span class="'+(r[0]||'')+'">'+esc(r||(past?'—':time))+'</span></div>'}).join('')||'<p>No games indexed for this season. Check the team page for updates.</p>'
+$('summary').textContent=g.length+' listed'+(past?' · '+['W','L','T'].map(k=>g.filter(a=>a[2][0]===k).length+k).join('  '):x.inferred?' · From opponent schedules. Tap an opponent to verify.':' · Varsity baseball')
+$('games').innerHTML=g.map(([dt,op,r,link])=>{let [day,time]=dt.split(' '),[m,d]=day.split('/');return '<div class="game"><time>'+('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[m-1])+' '+d+'</time><strong>'+(link?'<a target="_blank" rel="noopener" href="'+link+'schedule/">'+esc(op)+' ↗</a>':esc(op))+'</strong><span class="'+(r[0]||'')+'">'+esc(r||(past?'—':time))+'</span></div>'}).join('')||'<p>No games indexed for this season. Check the team page for updates.</p>'
 $('games').scrollTop=0;$('schedule').href=x.u+(past?(x.rec?'':'25-26/schedule/'):'schedule/')}
 $('next').onclick=()=>{past=false;games()};$('past').onclick=()=>{past=true;games()}
 let satellite=false,scale=1,origin=[0,0],tiles={},movingHome=false
@@ -93,7 +97,7 @@ disc(0,-60.5,10,'#dba77a');line([[-3,-60.5],[3,-60.5]],'white',2)
 line([point(0,d?.[0]||400),[0,0],point(4,d?.[4]||400)],'#faf9df',1.5)
 for(let [x,y] of base){c.save();c.translate(x,y);c.rotate(Math.PI/4);c.fillStyle='white';c.fillRect(-4,-4,8,8);c.restore()}
 label('HOME',0,24)
-if(!full)for(let r of [200,300,400])label(r+' ft',0,-r+5,'#badcd4','13px monospace')
+if(!full)for(let r of (d?.[2]?[200]:[200,300,400]))label(r+' ft',0,-r+5,'#badcd4','13px monospace')
 if(d)d.forEach((r,i)=>{if(!r)return;let [x,y]=point(i,r);disc(x,y,5,lime);let [a,b]=point(i,r+31);label(['LF','LC','CF','RC','RF'][i]+' '+r,a,b+4,lime,'bold 17px monospace')})
 if(mark){line([[0,0],mark],'white',2,[6,3]);disc(...mark,8,'#fff');disc(...mark,5,'#f68142')}
 $('measure').textContent=mark?Math.round(Math.hypot(...mark))+' ft':''}
