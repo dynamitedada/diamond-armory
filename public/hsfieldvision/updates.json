@@ -1,0 +1,345 @@
+{
+  "teams": {
+    "torrance/north-saxons": {
+      "checked": "2026-12-22",
+      "games": [
+        {
+          "date": "2026-05-19",
+          "opponent": "vs Grace",
+          "time": "TBA",
+          "result": "W 7-0",
+          "source": "https://www.cifsshome.org/widget/bracket?id=715&year_id=164"
+        },
+        {
+          "date": "2026-05-22",
+          "opponent": "vs Carpinteria",
+          "time": "TBA",
+          "result": "W 10-0",
+          "source": "https://www.cifsshome.org/widget/bracket?id=715&year_id=164"
+        },
+        {
+          "date": "2026-05-26",
+          "opponent": "@ Santa Paula",
+          "time": "TBA",
+          "result": "W 9-3",
+          "source": "https://www.cifsshome.org/widget/bracket?id=715&year_id=164"
+        },
+        {
+          "date": "2027-02-10",
+          "opponent": "vs Bishop Montgomery",
+          "time": "3:15pm",
+          "result": "",
+          "source": "https://www.northhighathletics.com/schedule/"
+        },
+        {
+          "date": "2027-02-12",
+          "opponent": "vs Carson",
+          "time": "6:00pm",
+          "result": "",
+          "source": "https://www.northhighathletics.com/schedule/"
+        },
+        {
+          "date": "2027-02-20",
+          "opponent": "@ Bishop Montgomery",
+          "time": "11:00am",
+          "result": "",
+          "source": "https://www.northhighathletics.com/schedule/"
+        },
+        {
+          "date": "2027-02-24",
+          "opponent": "@ Windward",
+          "time": "3:15pm",
+          "result": "",
+          "source": "https://www.northhighathletics.com/schedule/"
+        },
+        {
+          "date": "2027-02-26",
+          "opponent": "@ Millikan",
+          "time": "3:15pm",
+          "result": "",
+          "source": "https://www.northhighathletics.com/schedule/"
+        },
+        {
+          "date": "2027-03-10",
+          "opponent": "@ Wiseburn- Da Vinci",
+          "time": "3:15pm",
+          "result": "",
+          "source": "https://www.northhighathletics.com/schedule/"
+        },
+        {
+          "date": "2027-03-19",
+          "opponent": "@ Peninsula",
+          "time": "3:15pm",
+          "result": "",
+          "source": "https://www.northhighathletics.com/schedule/"
+        },
+        {
+          "date": "2027-03-24",
+          "opponent": "@ South",
+          "time": "3:15pm",
+          "result": "",
+          "source": "https://www.northhighathletics.com/schedule/"
+        },
+        {
+          "date": "2027-03-25",
+          "opponent": "@ Culver City",
+          "time": "3:15pm",
+          "result": "",
+          "source": "https://www.northhighathletics.com/schedule/"
+        },
+        {
+          "date": "2027-03-31",
+          "opponent": "vs Wiseburn- Da Vinci",
+          "time": "3:15pm",
+          "result": "",
+          "source": "https://www.northhighathletics.com/schedule/"
+        },
+        {
+          "date": "2027-04-16",
+          "opponent": "@ Santa Monica",
+          "time": "3:15pm",
+          "result": "",
+          "source": "https://www.northhighathletics.com/schedule/"
+        },
+        {
+          "date": "2027-04-28",
+          "opponent": "@ Peninsula",
+          "time": "3:15pm",
+          "result": "",
+          "source": "https://www.northhighathletics.com/schedule/"
+        }
+      ]
+    },
+    "torrance/torrance-tartars": {
+      "checked": "2026-12-22",
+      "games": [
+        {
+          "date": "2027-04-26",
+          "opponent": "vs El Segundo",
+          "time": "3:30pm",
+          "result": "",
+          "source": "https://www.si.com/high-school/stats/california/baseball/games/6862570-el-segundo-vs-torrance",
+          "replaces": [
+            "2027-04-26",
+            "@ El Segundo",
+            "3:15pm"
+          ]
+        },
+        {
+          "date": "2027-04-28",
+          "opponent": "@ El Segundo",
+          "time": "3:15pm",
+          "result": "",
+          "source": "https://www.si.com/high-school/stats/california/baseball/games/6862572-torrance-vs-el-segundo",
+          "replaces": [
+            "2027-04-28",
+            "vs El Segundo",
+            "3:30pm"
+          ]
+        }
+      ]
+    },
+    "torrance/south-spartans": {
+      "checked": "2026-12-22",
+      "games": [
+        {
+          "date": "2027-03-10",
+          "opponent": "@ West",
+          "time": "3:30pm",
+          "result": "",
+          "source": "https://www.southhighathletics.com/varsity/baseball/schedule-results"
+        },
+        {
+          "date": "2027-03-12",
+          "opponent": "vs Peninsula",
+          "time": "3:15pm",
+          "result": "",
+          "source": "https://www.southhighathletics.com/varsity/baseball/schedule-results"
+        },
+        {
+          "date": "2027-03-16",
+          "opponent": "vs Bishop Montgomery",
+          "time": "3:15pm",
+          "result": "",
+          "source": "https://www.southhighathletics.com/varsity/baseball/schedule-results"
+        },
+        {
+          "date": "2027-03-19",
+          "opponent": "vs Wiseburn Da Vinci",
+          "time": "3:15pm",
+          "result": "",
+          "source": "https://www.southhighathletics.com/varsity/baseball/schedule-results"
+        },
+        {
+          "date": "2027-03-24",
+          "opponent": "vs North",
+          "time": "3:15pm",
+          "result": "",
+          "source": "https://www.southhighathletics.com/varsity/baseball/schedule-results"
+        },
+        {
+          "date": "2027-04-09",
+          "opponent": "@ West",
+          "time": "3:30pm",
+          "result": "",
+          "source": "https://www.southhighathletics.com/varsity/baseball/schedule-results"
+        },
+        {
+          "date": "2027-04-14",
+          "opponent": "@ Peninsula",
+          "time": "3:15pm",
+          "result": "",
+          "source": "https://www.southhighathletics.com/varsity/baseball/schedule-results"
+        },
+        {
+          "date": "2027-04-16",
+          "opponent": "vs Peninsula",
+          "time": "3:15pm",
+          "result": "",
+          "source": "https://www.southhighathletics.com/varsity/baseball/schedule-results"
+        },
+        {
+          "date": "2027-04-17",
+          "opponent": "@ Culver City",
+          "time": "11:00am",
+          "result": "",
+          "source": "https://www.southhighathletics.com/varsity/baseball/schedule-results"
+        },
+        {
+          "date": "2027-04-23",
+          "opponent": "vs Torrance",
+          "time": "TBA",
+          "result": "",
+          "source": "https://www.southhighathletics.com/varsity/baseball/schedule-results"
+        },
+        {
+          "date": "2027-03-05",
+          "opponent": "@ North",
+          "time": "TBA",
+          "result": "",
+          "source": "https://www.southhighathletics.com/varsity/baseball/schedule-results"
+        },
+        {
+          "date": "2027-03-26",
+          "opponent": "@ North",
+          "time": "TBA",
+          "result": "",
+          "source": "https://www.southhighathletics.com/varsity/baseball/schedule-results"
+        }
+      ]
+    },
+    "torrance/west-warriors": {
+      "checked": "2026-12-22",
+      "games": [
+        {
+          "date": "2027-03-17",
+          "opponent": "@ North",
+          "time": "3:15pm",
+          "result": "",
+          "source": "https://www.northhighathletics.com/schedule/"
+        },
+        {
+          "date": "2027-04-21",
+          "opponent": "vs North",
+          "time": "3:15pm",
+          "result": "",
+          "source": "https://www.northhighathletics.com/schedule/"
+        },
+        {
+          "date": "2027-04-23",
+          "opponent": "@ North",
+          "time": "3:15pm",
+          "result": "",
+          "source": "https://www.northhighathletics.com/schedule/"
+        },
+        {
+          "date": "2027-03-10",
+          "opponent": "vs South",
+          "time": "3:30pm",
+          "result": "",
+          "source": "https://www.southhighathletics.com/varsity/baseball/schedule-results"
+        },
+        {
+          "date": "2027-04-09",
+          "opponent": "vs South",
+          "time": "3:30pm",
+          "result": "",
+          "source": "https://www.southhighathletics.com/varsity/baseball/schedule-results"
+        },
+        {
+          "date": "2027-02-26",
+          "opponent": "@ Hawthorne",
+          "time": "5:30pm",
+          "result": "",
+          "source": "https://www.si.com/high-school/stats/california/baseball/games/6872830-west-torrance-vs-hawthorne"
+        },
+        {
+          "date": "2027-03-30",
+          "opponent": "@ Venice",
+          "time": "TBA",
+          "result": "",
+          "source": "https://www.si.com/high-school/stats/california/baseball/games/6928529-west-torrance-vs-venice"
+        },
+        {
+          "date": "2027-03-31",
+          "opponent": "@ Redondo Union",
+          "time": "6:00pm",
+          "result": "",
+          "source": "https://www.si.com/high-school/stats/california/baseball/games/7198802-west-torrance-vs-redondo-union"
+        },
+        {
+          "date": "2027-04-01",
+          "opponent": "@ Cerritos",
+          "time": "TBA",
+          "result": "",
+          "source": "https://www.si.com/high-school/stats/california/baseball/games/7198804-west-torrance-vs-cerritos"
+        },
+        {
+          "date": "2027-04-13",
+          "opponent": "@ Mira Costa",
+          "time": "3:15pm",
+          "result": "",
+          "source": "https://www.si.com/high-school/stats/california/baseball/games/7198817-west-torrance-vs-mira-costa"
+        },
+        {
+          "date": "2027-04-16",
+          "opponent": "@ Wiseburn Da Vinci",
+          "time": "3:15pm",
+          "result": "",
+          "source": "https://www.si.com/high-school/stats/california/baseball/games/6529887-west-torrance-vs-wiseburnda-vinci"
+        },
+        {
+          "date": "2027-04-29",
+          "opponent": "vs Palos Verdes",
+          "time": "3:15pm",
+          "result": "",
+          "source": "https://www.si.com/high-school/stats/california/baseball/games/7198847-palos-verdes-vs-west-torrance"
+        }
+      ]
+    },
+    "redondo-beach/redondo-union-sea-hawks": {
+      "checked": "2026-12-22",
+      "games": [
+        {
+          "date": "2027-02-13",
+          "opponent": "vs Walnut",
+          "time": "TBA",
+          "result": "",
+          "source": "https://www.si.com/high-school/stats/california/baseball/games/7014210-walnut-vs-redondo-union"
+        }
+      ]
+    },
+    "manhattan-beach/mira-costa-mustangs": {
+      "checked": "2026-12-22",
+      "games": [
+        {
+          "date": "2027-03-10",
+          "opponent": "vs Palisades",
+          "time": "TBA",
+          "result": "",
+          "source": "https://www.si.com/high-school/stats/california/baseball/games/7020881-palisades-vs-mira-costa"
+        }
+      ]
+    }
+  }
+}
