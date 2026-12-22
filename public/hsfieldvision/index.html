@@ -19,23 +19,58 @@
 #choice{font-size:13px;padding:7px 8px}
 #toggle{font-size:12px}#toggle[aria-pressed=true]{color:var(--lime)}
 @media(max-width:450px){#zoom button{padding:7px 9px}#tools{padding-inline:10px}#tools .switch button{padding-inline:7px}#games .game{font-size:13px}#measure{bottom:4%}#reset{bottom:4%}}
+
+#evidence{padding:10px 12px;margin-top:12px;background:#0a2025;border-left:2px solid var(--lime);font-size:13px;line-height:1.6}
+#evidence b{display:block;color:#d7f7a2}#evidence a{margin-left:6px}#evidence.warn{border-color:#ffd088}#evidence.warn b{color:#ffd088}
+#stats .published b{color:white}#stats .published small{color:#fff}
+#progress{display:grid;grid-template-columns:repeat(4,1fr);margin:12px 0;gap:8px}
+#progress button{background:#102b2e;text-align:left;color:#bccecc;font-size:13px;white-space:normal;padding:13px 16px;border:1px solid #284746}
+#progress button:hover{border-color:var(--lime)}
+#progress b{display:block;color:var(--lime);font:700 24px/1.3 system-ui,sans-serif}
+#territory{display:grid;grid-template-columns:1fr 1fr;gap:8px 30px;margin:14px 0}
+#territory div{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #294145}
+#territory i{background:#294145;height:4px;border-radius:4px;overflow:hidden}
+#territory i span{display:block;height:100%;background:var(--lime)}
+#territory b{color:#e7efe6}#territory small{font-size:12px}
+#coverage details{margin-top:12px}#coverage summary{cursor:pointer;color:var(--lime);font-weight:600}
+#coverage{scroll-margin-top:16px}#mappingStatus{line-height:1.6}
+@media(max-width:720px){#progress{grid-template-columns:repeat(2,1fr)}#territory{grid-template-columns:1fr}#progress button{padding:10px}}
 </style>
 <main><nav><b class="logo"><em>HS</em>FieldVision</b><span class="tag">Varsity baseball &nbsp; / &nbsp; California</span><a href="#coverage">Coverage ↓</a></nav>
-<div class="search"><input type="search" id="q" autocomplete="off" aria-label="Find a school" placeholder="Search school, city, field or ZIP"><select id="filter" aria-label="Filter schools"><option>All schools</option><option>Fence data</option><option>Named venues</option><option>Favorites</option><option>Satellite maps</option><option>Field boundaries</option></select><button id="browse">Browse</button><div id="list" hidden></div></div>
+<div class="search"><input type="search" id="q" autocomplete="off" aria-label="Find a school" placeholder="Search school, city, field or ZIP"><select id="filter" aria-label="Filter schools"><option>All schools</option><option>Fence data</option><option>Named venues</option><option>Favorites</option><option>Satellite maps</option><option>Field boundaries</option><option>Five fence estimates</option><option>Partial fences</option><option>Infields only</option><option>Published distances</option><option>Awaiting mapping</option><option>Reviewed fields</option></select><button id="browse">Browse</button><div id="list" hidden></div></div>
 <div id="quick" class="strip"></div>
 <header class="row"><div><div class="tag" id="city"></div><h1 id="title"></h1><small id="address"></small></div><button id="star" aria-label="Favorite school"></button></header>
 <div class="grid"><section><div class="pad row"><div id="venue"></div><a id="maplink" target="_blank" rel="noopener">Map ↗</a></div>
-<div id="tools" class="row pad" style="padding-top:0" hidden><div class="switch"><button id="profile">Profile</button><button id="sat">Satellite</button></div><div id="zoom"><button id="toggle" aria-pressed="true">Overlay</button><button aria-label="Zoom out" id="minus">−</button> <button aria-label="Zoom in" id="plus">+</button></div></div><div class="field"><canvas width="1360" height="940" aria-label="Scaled field diagram. Tap or drag to measure from home plate."></canvas><button id="reset">Reset</button><output id="measure" style="text-shadow:0 1px 4px black,0 1px 3px black"></output></div><div id="credit" class="note" style="padding:0 15px" hidden>Esri World Imagery · Esri, Maxar, Earthstar Geographics and the GIS User Community. Drag either endpoint to adjust.</div><div id="edgeNotice" class="tag" style="text-align:center;color:#ffd088;padding:10px 6px" hidden>Field boundary only · fence unknown</div><div class="stats" id="stats"></div><div class="pad"><div class="row"><b id="status" class="accent"></b><a id="source" target="_blank" rel="noopener">Field source ↗</a></div><div class="note" id="notes"></div><div id="mode" class="note"></div><small>Tap or drag to measure from home plate. Distances in feet.</small></div></section>
+<div id="otherFields" style="padding:0 18px 12px" hidden></div><div id="tools" class="row pad" style="padding-top:0" hidden><div class="switch"><button id="profile">Profile</button><button id="sat">Satellite</button></div><div id="zoom"><button id="toggle" aria-pressed="true">Overlay</button><button aria-label="Zoom out" id="minus">−</button> <button aria-label="Zoom in" id="plus">+</button></div></div><div class="field"><canvas width="1360" height="940" aria-label="Scaled field diagram. Tap or drag to measure from home plate."></canvas><button id="reset">Reset</button><output id="measure" style="text-shadow:0 1px 4px black,0 1px 3px black"></output></div><div id="credit" class="note" style="padding:0 15px" hidden>Esri World Imagery · Esri, Maxar, Earthstar Geographics and the GIS User Community. Drag either endpoint to adjust.</div><div id="edgeNotice" class="tag" style="text-align:center;color:#ffd088;padding:10px 6px" hidden>Field boundary only · fence unknown</div><div class="stats" id="stats"></div><div class="pad"><div class="row"><b id="status" class="accent"></b><a id="source" target="_blank" rel="noopener">Field source ↗</a></div><div class="note" id="notes"></div><div id="evidence" hidden></div><div id="mode" class="note"></div><small>Tap or drag to measure from home plate. Distances in feet.</small></div></section>
 <section class="pad"><div class="row"><h2>Games</h2><div class="switch"><select id="choice" aria-label="Season" hidden></select><button id="next">2027 schedule</button><button id="past">2026 results</button></div></div><div id="summary" class="note"></div><small id="updated"></small><div id="games"></div><div id="retry"><a id="schedule" target="_blank" rel="noopener">Check MaxPreps ↗</a></div><small>Partial schedules • Times local to the event. Confirm venue and start time before traveling.</small></section></div>
-<footer id="coverage"><b id="count"></b><p>Varsity baseball · California coverage in progress. Schedule baseline Dec 22, 2026. Morning and evening checks prioritize the South Bay and rotate through other schools. Source coverage varies. Schools without a known venue link to the campus. Archived distances may have changed. Satellite estimates use aerial imagery reviewed Dec 22, 2026. Home and bases are inferred from the infield layout, with 90 ft spacing used as a reference. Fence readings follow the foul lines, the two 22.5° gaps and straightaway center, rounded to 5 ft. Amber dashes indicate a boundary that may differ from the game fence.</p><details><summary>Coverage plan and sources</summary><p>Southern California → statewide California → Texas → Florida → remaining baseball markets by participation → softball. School and team publications, municipal directories, reported games and aerial measurements inform field profiles. The first favorite in the list opens by default on this device.</p></details><p><a href="survey.html">Aerial field review ↗</a></p></footer></main>
-<script src="schools.js"></script><script src="fields.js?v=685d05b9"></script><script>
+<footer id="coverage"><b id="count"></b><div id="progress"></div><div id="mappingStatus"></div>
+<details id="rosters"><summary>California section coverage</summary>
+<p>Maps linked to each working roster. Rankings can omit short seasons and new teams. A roster stays open until checked against current programs and game venues.</p>
+<div id="territory"></div><small id="rosterInfo"></small></details><p>Varsity baseball · California coverage in progress. Schedule baseline Dec 22, 2026. Morning and evening checks prioritize the South Bay and rotate through other schools. Source coverage varies. Schools without a known venue link to the campus. Archived distances may have changed. The first aerial review was Dec 22, 2026. Dates refer to review, not image capture. Home and bases are inferred from the infield layout, with 90 ft spacing used as a reference. White values on mapped fields come from published dimensions. Starred estimates follow the foul lines, the two 22.5° gaps and straightaway center, rounded to 5 ft. Amber dashes indicate a boundary that may differ from the game fence.</p><details><summary>Coverage plan and sources</summary><p>Southern California → statewide California → Texas → Florida → remaining baseball markets by participation → softball. School and team publications, municipal directories, reported games and aerial measurements inform field profiles. The first favorite in the list opens by default on this device.</p></details><p><a href="survey.html">Aerial field review ↗</a></p></footer></main>
+<script src="schools.js"></script><script src="fields.js?v=685d05b9"></script><script src="mapping.js?v=2"></script><script>
+async function boot(){
 const $=id=>document.getElementById(id),can=document.querySelector('canvas'),c=can.getContext('2d'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 let selected,mark=null,fav=[],recent=[],hits=[]
 try{[fav,recent]=JSON.parse(localStorage.hsField||'[[],[]]')}catch{}
-const slug=x=>x.u.split('/').slice(4,6).join('/'),lookup=id=>schools.find(x=>slug(x)===id)
+const slug=x=>x.id||x.u.split('/').slice(4,6).join('/'),lookup=id=>schools.find(x=>slug(x)===id)
 let overlay=true,view=1,loadStatus='Checking for updates…'
-for(const f of (typeof fieldAtlas==='undefined'?[]:fieldAtlas)){
-let x=lookup(f.id);if(!x)continue
+
+const baseMaps=typeof fieldAtlas==='undefined'?[]:fieldAtlas
+const readJSON=async name=>{
+  let r=await fetch(name+'?v='+Math.floor(Date.now()/900000),{cache:'no-store',...(typeof AbortSignal!=='undefined'&&AbortSignal.timeout?{signal:AbortSignal.timeout(8000)}:{})})
+  if(!r.ok)throw Error(name)
+  return r.json()
+}
+let batch={maps:baseMaps,reviews:new Map(),errors:[],asOf:''}
+try{
+  const result=compileAtlas(await readJSON('mapping.json'),schools,baseMaps)
+  schools.push(...result.additions)
+  batch=result
+}catch{batch.errors.push('Field updates could not be loaded')}
+for(const x of schools)x.review=batch.reviews.get(slug(x))
+for(const f of batch.maps){
+let x=lookup(f.id.split("@")[0]);if(!x)continue
+if(f.id.includes("@")){(x.otherMaps??=[]).push(f);continue}
 x.geo=f
 if(!x.addr)x.addr=({'west-warriors':'20401 Victor St, Torrance, CA 90503','south-spartans':'4801 Pacific Coast Hwy, Torrance, CA 90505','narbonne-gauchos':'24300 S Western Ave, Harbor City, CA 90710','leuzinger-olympians':'4118 W Rosecrans Ave, Lawndale, CA 90260'})[f.key]||''
 let a=f.angle*Math.PI/180
@@ -48,24 +83,45 @@ $('quick').innerHTML=[...new Set([...fav,...recent,'torrance/torrance-tartars','
 $('star').textContent=fav.includes(slug(selected))?'★':'☆';$('star').className=fav.includes(slug(selected))?'on':''}
 $('star').onclick=()=>{let id=slug(selected);fav=fav.includes(id)?fav.filter(i=>i!==id):[id,...fav];quick()}
 function search(){let s=$('q').value.toLowerCase().replace(/\bhigh school\b|\bhs\b/g,'').trim(),i=$('filter').selectedIndex
-hits=schools.filter(x=>[true,x.v?.[1]&&x.geo?.type!=="edge",x.v,fav.includes(slug(x)),x.geo,x.geo?.type==="edge"][i]&&s.split(/\s+/).every(w=>[x.name,x.city,x.addr,x.v?.[0],slug(x)].join(' ').toLowerCase().includes(w))).sort((a,b)=>a.name.localeCompare(b.name))
+hits=schools.filter(x=>[true,x.v?.[1]&&x.geo?.type!=="edge",x.v,fav.includes(slug(x)),x.geo,x.geo?.type==="edge",x.geo?.type==="fence",x.geo?.type==="partial",x.geo?.type==="shared",x.review?.feet,!x.geo,x.review][i]&&s.split(/\s+/).every(w=>[x.name,x.city,x.addr,x.v?.[0],slug(x)].join(' ').toLowerCase().includes(w))).sort((a,b)=>a.name.localeCompare(b.name))
 $('list').hidden=false;$('list').innerHTML=hits.map(x=>'<button data-id="'+slug(x)+'"><b>'+esc(x.name)+'</b> · '+esc(x.city)+'<br><small>'+esc(x.v?.[0]||'Venue pending')+(x.geo||x.v?.[1]?' · '+x.v[2]:'')+'</small></button>').join('')||'<div class="pad">No matching schools. Try All schools or a different city.</div>'}
 $('q').oninput=$('q').onfocus=$('filter').onchange=search;$('browse').onclick=()=>$('list').hidden?search():$('list').hidden=true
 $('q').onkeydown=e=>{if(e.key==='Enter'&&hits.length)select(hits[0]);if(e.key==='ArrowDown')$('list').querySelector('button')?.focus()}
 document.onkeydown=e=>{if(e.key==='Escape')$('list').hidden=true}
 document.onclick=e=>{let id=e.target.closest('[data-id]')?.dataset.id;if(id)select(lookup(id));if(!e.target.closest('.search'))$('list').hidden=true}
-function select(x){selected=x;mark=null;satellite=false;scale=1;origin=[0,0];overlay=true;$('toggle').setAttribute('aria-pressed','true');$('tools').hidden=!x.geo;let id=slug(x);recent=[id,...recent.filter(i=>i!==id)].slice(0,4);quick();history.replaceState(null,'','#'+id);$('list').hidden=true;$('q').value=''
+function select(x,alternate){selected=x;mark=null;satellite=false;scale=1;origin=[0,0];overlay=true;$('toggle').setAttribute('aria-pressed','true');$('tools').hidden=!x.geo;let id=slug(x);recent=[id,...recent.filter(i=>i!==id)].slice(0,4);quick();history.replaceState(null,'','#'+id);$('list').hidden=true;$('q').value=''
 $('title').textContent=x.name;$('city').textContent=x.city+', CA   /   Varsity baseball';$('address').textContent=x.addr?'Campus · '+x.addr:'California'
+$('otherFields').hidden=!x.otherMaps
+if(x.otherMaps){
+  x.primary??={geo:x.geo,v:x.v,review:x.review}
+  Object.assign(x,x.primary)
+  let venues=[x.primary.geo,...x.otherMaps]
+  if(alternate){
+    let f=alternate
+    x.geo=f;x.review=batch.reviews.get(f.id)
+    x.v=[f.name,f.path.length?f.profile:null,'Satellite · '+({fence:'estimated fence',edge:'boundary only',partial:'partial fence',shared:'infield only'}[f.type]),f.note,f.url,f.H]
+  }
+  $('otherFields').innerHTML=venues.map((f,i)=>'<button data-site="'+i+'" class="'+(f===x.geo?'on':'')+'">'+esc(f.name)+'</button>').join(' ')
+  $('otherFields').onclick=e=>{let n=e.target.dataset.site;if(n!=null)select(x,+n?venues[+n]:null)}
+}
 let [name,d,label,note,url,coord,archive]=x.v||[]
-let edge=x.geo?.type==='edge'
+let edge=x.geo?.type==='edge',r=x.review
+$('evidence').hidden=!r
+if(r){
+  const names={published:'Published distances',confirmed:'Independently confirmed','open-field':'No fixed fence confirmed',open:'Review open',conflict:'Conflicting distances'}
+  $('evidence').className=['open','conflict'].includes(r.kind)?'warn':''
+  $('evidence').innerHTML='<b>'+names[r.kind]+' · '+r.date+'</b>'+esc(r.note)+' <a href="'+r.source+'" rel="noopener" target="_blank">Source ↗</a>'+(r.other?' <a href="'+r.other+'" rel="noopener" target="_blank">Second source ↗</a>':'')
+  if(r.feet)label='Satellite · '+(r.kind==='confirmed'?'confirmed fence':'published + estimated')
+}
+
 $('stats').className='stats'+(edge?' edge':'');$('status').className=edge?'edge':'accent';$('edgeNotice').hidden=!edge
-$('mode').textContent=x.geo?'Home plate and base positions are estimated from the diamond. '+(edge?'Amber distances measure to the visible perimeter. The game fence is unverified.':d?'Fence estimates use five directions, rounded to 5 ft.':'No reliable fence line is visible.'):''
+$('mode').textContent=x.geo?'Home plate and base positions are estimated from the diamond. '+(edge?'Amber distances measure to the visible perimeter. The game fence is unverified.':d?(r?.feet?'Unstarred distances are published. Starred gaps are aerial estimates.':'Starred fence distances are rounded to 5 ft.'):'No reliable fence line is visible.')+' Imagery reviewed '+(x.geo.day||'2026-12-22')+'.':''
 $('venue').innerHTML='<h2>'+esc(name||'Home field pending')+'</h2><small>'+(edge?'Field boundary':d?'Fence profile':x.geo?'Infield only':'Reference diamond')+'</small>'
 $('maplink').textContent=coord?'Satellite ↗':name?'Map ↗':'Campus ↗'
 $('maplink').href='https://www.google.com/maps/'+(coord?'@?api=1&map_action=map&center='+coord+'&zoom=19&basemap=satellite':'search/?api=1&query='+encodeURIComponent(name?name+' baseball '+x.city+' CA':x.addr||x.name+' '+x.city+' CA'))
 $('status').textContent=label||'Venue unconfirmed';$('source').hidden=!url;$('source').href=url||'#'
-$('notes').innerHTML=esc(note||'')+(archive?' <a target="_blank" rel="noopener" href="'+archive+'">1985 report ↗</a>':'')+(x.geo?(d?' * Estimate.':''):!d?' Outfield distances unavailable. The diagram shows a standard infield and distance guides.':' * Estimated or historical. Blank positions have no reported distance.'.replace('* Estimated or historical. ',/Archive|Satellite/.test(label)?'* Estimated or historical. ':''))
-$('stats').innerHTML=['LF','LC','CF','RC','RF'].map((s,i)=>'<div><small>'+s+'</small><b>'+(d?.[i]?d[i]+(/Archive|Satellite/.test(label)?'*':''):'—')+'</b></div>').join('')
+$('notes').innerHTML=esc(note||'')+(archive?' <a target="_blank" rel="noopener" href="'+archive+'">1985 report ↗</a>':'')+(x.geo?(edge?' * Perimeter estimate.':''):!d?' Outfield distances unavailable. The diagram shows a standard infield and distance guides.':' * Estimated or historical. Blank positions have no reported distance.'.replace('* Estimated or historical. ',/Archive|Satellite/.test(label)?'* Estimated or historical. ':''))
+$('stats').innerHTML=['LF','LC','CF','RC','RF'].map((s,i)=>'<div'+(r?.feet?.[i]?' class="published"':'')+'><small>'+s+'</small><b>'+(d?.[i]?d[i]+(!r?.feet?.[i]&&/Archive|Satellite/.test(label)?'*':''):'—')+'</b></div>').join('')
 view=Math.min(1,377/Math.max(...(d||[375]),...(x.geo?.path||[]).map(p=>-p[1])));draw();games()}
 const opponentNames={'El Segundo Eagles':'El Segundo','Monterey Trail Mustangs':'Monterey Trail','Birmingham Patriots':'Birmingham','Shasta Wolves':'Shasta','Eureka Loggers':'Eureka','Arcata Tigers':'Arcata','Capistrano Valley Cougars':'Capistrano Valley','Rolling Hills Prep Huskies':'Rolling Hills Prep','Coachella Valley Mighty Arabs':'Coachella Valley','Brawley Wildcats':'Brawley','Fallbrook Warriors':'Fallbrook','Trabuco Hills Mustangs':'Trabuco Hills','Upland Highlanders':'Upland','Glendale Nitros':'Glendale','Clayton Valley Charter Eagles':'Clayton Valley Charter','Fortuna Huskies':'Fortuna','McKinleyville Panthers':'McKinleyville','Beyer Patriots':'Beyer'}
 const gameDate=dt=>{let [day,t]=dt.split(' '),[m,d]=day.split('/');return 100000*m+2000*d+((parseInt(t)%12||0)+(t.endsWith('pm')?12:0))*60+(parseInt(t.split(':')[1])||0)}
@@ -95,7 +151,7 @@ x.changed??={};x.changed[y]=/^\d{4}-\d\d-\d\d$/.test(data.checked)?data.checked:
 }
 function infer(){
 for(let x of schools)if((x.inferred||!x.f.length)&&opponentNames[x.name]){
-x.f.length=0;for(let other of schools)if(!other.inferred)for(let [dt,op,score,src] of other.f)if(op.replace(/^(vs |@ )/,'')===opponentNames[x.name]){x.inferred=true;x.f.push([dt,(op.startsWith('@')?'vs ':'@ ')+other.name,score&&src?score.replace(/^([WLT]) (\d+)-(\d+)/,(_,s,a,b)=>({L:'W',W:'L',T:'T'})[s]+' '+b+'-'+a):'',src||other.u+'schedule/'])}
+x.f.length=0;for(let other of schools)if(!other.inferred)for(let [dt,op,score,src] of other.f)if(op.replace(/^(vs |@ )/,'')===opponentNames[x.name]){x.inferred=true;x.f.push([dt,(op.startsWith('@')?'vs ':'@ ')+other.name,score&&src?score.replace(/^([WLT]) (\d+)-(\d+)/,(_,s,a,b)=>({L:'W',W:'L',T:'T'})[s]+' '+b+'-'+a):'',src||(other.id?other.u:other.u+'schedule/')])}
 x.f.sort((a,b)=>Date.parse(a[0].split(' ')[0]+'/2027')-Date.parse(b[0].split(' ')[0]+'/2027'))}
 
 }
@@ -116,7 +172,7 @@ let changed=x.changed?.[season]
 $('updated').textContent=changed?'Updates through '+changed+' · Tap a linked matchup for its source.':x.inferred&&season===2027?'Check the opponent links for the latest times.':loadStatus
 $('games').innerHTML=g.map(([dt,op,r,link])=>{let [day,time]=dt.split(' '),[m,d]=day.split('/'),post=/^(Postponed|Cancel)/.test(r)
 return '<div class="game"><time>'+('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[m-1])+' '+d+'</time><strong>'+(safeLink(link)?'<a target="_blank" rel="noopener" href="'+link+'">'+esc(op)+' ↗</a>':esc(op))+'</strong><span class="'+(post?'post':/^[WLT]/.test(r)?r[0]:'')+'">'+esc(r||(done?'—':time))+'</span></div>'}).join('')||'<p>No games indexed for this season. Check the team page for updates.</p>'
-$('games').scrollTop=0;$('schedule').href=x.u+(done?(x.rec?'':'25-26/schedule/'):'schedule/')}
+$('games').scrollTop=0;$('schedule').textContent=x.id?'School source ↗':'Check MaxPreps ↗';$('schedule').href=x.id?x.u:x.u+(done?(x.rec?'':'25-26/schedule/'):'schedule/')}
 $('next').onclick=()=>{season=2027;games()};$('past').onclick=()=>{season=2026;games()};$('choice').onchange=()=>{season=+$('choice').value;games()}
 let lastFeed='',lastTry=0
 async function refresh(){
@@ -142,7 +198,7 @@ trace(f.path,'#07181b99',5);trace(f.path,ink,2.2,f.type==='edge'?[6,5]:[])
 function tag(s,x,y,hue){
 let sz=15/size;c.font='bold '+sz+'px monospace';c.textAlign='center';c.textBaseline='middle'
 let w=c.measureText(s).width+10/size;c.fillStyle='#071b20dc';c.fillRect(x-w/2,y-11/size,w,22/size);c.fillStyle=hue;c.fillText(s,x,y)}
-if(isPhoto)f.profile.forEach((r,i)=>{if(!r)return;let a=(i-2)*Math.PI/8;tag(['LF','LC','CF','RC','RF'][i]+' '+r,Math.sin(a)*(r-22/size),-Math.cos(a)*(r-22/size),ink)})
+if(isPhoto)f.profile.forEach((r,i)=>{if(!r)return;let a=(i-2)*Math.PI/8;tag(['LF','LC','CF','RC','RF'][i]+' '+r+(selected.review?.feet?.[i]?'':'*'),Math.sin(a)*(r-22/size),-Math.cos(a)*(r-22/size),ink)})
 f.bases.forEach(([x,y],i)=>{if(isPhoto){c.save();c.translate(x,y);c.rotate(Math.PI/4);c.fillStyle='white';c.strokeStyle='#172a2b';c.lineWidth=1/size;c.fillRect(-5/size,-5/size,10/size,10/size);c.strokeRect(-5/size,-5/size,10/size,10/size);c.restore()}
 if(i)tag(i+'B',x+[0,24,0,-24][i]/size,y+(i===2?-19:0)/size,'white')})
 c.restore()}
@@ -201,14 +257,42 @@ line([point(0,d?.[0]||400),[0,0],point(4,d?.[4]||400)],'#faf9df',1.5)
 for(let [x,y] of base){c.save();c.translate(x,y);c.rotate(Math.PI/4);c.fillStyle='white';c.fillRect(-4,-4,8,8);c.restore()}
 label('HOME',0,24);if(f)plotGeo(f,false);if(f?.type==='shared')label('DISTANCE GUIDES ONLY',0,-335,'#cefa71')
 if(!full&&!d)for(let r of [200,300,400])label(r+' ft',0,-r+5,'#badcd4','13px monospace')
-if(d)d.forEach((r,i)=>{if(!r)return;let [x,y]=point(i,r);disc(x,y,5,lime);let [a,b]=point(i,r+31);label(['LF','LC','CF','RC','RF'][i]+' '+r,a,b+4,lime,'bold 17px monospace')})
+if(d)d.forEach((r,i)=>{if(!r)return;let [x,y]=point(i,r);disc(x,y,5,lime);let [a,b]=point(i,r+31);label(['LF','LC','CF','RC','RF'][i]+' '+r+(f&&!selected.review?.feet?.[i]?'*':''),a,b+4,selected.review?.feet?.[i]?'#fff':lime,'bold 17px monospace')})
 if(mark){line([[0,0],mark],'white',2,[6,3]);disc(...mark,8,'#fff');disc(...mark,5,'#f68142')}
 $('measure').textContent=mark?Math.round(Math.hypot(...mark))+' ft':''}
 function drag(e){let b=can.getBoundingClientRect();let p=[(e.clientX-b.left)*680/b.width-340,(e.clientY-b.top)*470/b.height-430];p=p.map(v=>v/view);if(satellite){p=[p[0]/scale,(p[1]+195/view)/scale-195/view];if(e.type==='pointerdown')movingHome=Math.hypot(p[0]-origin[0],p[1]-origin[1])*scale<18;if(movingHome)origin=p;else mark=p}else mark=p;draw()}
 can.onpointerdown=e=>{can.setPointerCapture(e.pointerId);drag(e)};can.onpointermove=e=>{if(can.hasPointerCapture(e.pointerId))drag(e)}
 $('reset').onclick=()=>{mark=null;origin=[0,0];scale=1;draw()}
 $('count').textContent=schools.length+' California programs · '+schools.filter(x=>x.geo).length+' satellite maps · '+schools.filter(x=>x.v?.[1]&&x.geo?.type!=='edge').length+' with fence data'
+let buckets=[['fence','Five directions'],['partial','Partial fences'],['edge','Boundaries only'],['shared','Infields only']]
+$('progress').innerHTML=buckets.map(([k,label],i)=>'<button type="button" data-filter="'+[6,7,5,8][i]+'"><b>'+schools.filter(x=>x.geo?.type===k).length+'</b>'+label+'</button>').join('')
+$('progress').onclick=e=>{
+  e.stopPropagation()
+  const item=e.target.closest('[data-filter]');if(!item)return
+  $('q').value='';$('filter').selectedIndex=Number(item.dataset.filter)
+  $('q').focus();search();$('q').scrollIntoView({block:'center'})
+}
+let confirmed=schools.filter(x=>x.review?.kind==='confirmed').length
+let supported=schools.reduce((a,x)=>a+(x.review?.feet?.filter(Boolean).length||0),0)
+$('mappingStatus').textContent=(batch.asOf?'Mapping through '+batch.asOf+' · ':'')+supported+' published distances · '+confirmed+' fully confirmed profiles · '+schools.filter(x=>!x.geo).length+' listed programs awaiting maps. '+(batch.errors.length?'Some map updates are unavailable. Showing valid records only.':'Select a count to browse fields.')
+$('rosters').ontoggle=async()=>{
+  if(!$('rosters').open||$('territory').innerHTML)return
+  $('rosterInfo').textContent='Checking section lists…'
+  try{
+    const inv=await readJSON('inventory.json')
+    let sections=Object.values(inv.sections),linked=0,all=0
+    $('territory').innerHTML=sections.map(s=>{
+      const n=s.entries.length
+      const done=s.entries.filter(([name,id])=>id&&lookup(id)?.geo).length
+      all+=n;linked+=s.entries.filter(([name,id])=>id&&lookup(id)).length
+      return '<div><b>'+esc(s.name)+'</b><i><span style="width:'+Math.round(done*100/(n||1))+'%"></span></i><small>'+(n?done+' / '+n+' mapped':'Roster pending')+'</small></div>'
+    }).join('')
+    $('rosterInfo').textContent=linked+' of '+all+' roster entries linked to directory listings. '+sections.filter(s=>s.reconciled).length+' of '+sections.length+' section rosters reconciled. Statewide totals are still being checked.'
+  }catch{$('rosterInfo').textContent='Section lists unavailable. Reopen to retry.'}
+}
 select(lookup(location.hash.slice(1))||lookup(fav[0])||schools[0]);refresh()
 function whenVisible(){if(!document.hidden&&Date.now()-lastTry>1800000)refresh()}
 if(document.addEventListener){window.addEventListener('hashchange',()=>{let x=lookup(location.hash.slice(1));if(x&&x!==selected)select(x)});document.addEventListener('visibilitychange',whenVisible);setInterval(whenVisible,60000)}
+}
+boot()
 </script></html>
