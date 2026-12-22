@@ -6,6 +6,13 @@ function packGames(games,event,parks,dates) {
   const {start,end}=dates(event),sites=new Set(parks.map(p=>p.id));
   const strings=[],map=new Map(),seen=new Set(),rows=[];
   function index(s=''){if(!map.has(s)){map.set(s,strings.length);strings.push(s)}return map.get(s)}
+  // Optional official team links indexed by division and name in this event's string table.
+  const profiles={};
+  function profile(division,name,path){
+    if(!path||!(/^(?:\/baseball\/Teams\/Details\/\d+\/[\w-]+|Tournaments\/Teams\/Default\.aspx\?team=\d+)$/i.test(path)))return;
+    const key=map.get(division)+':'+map.get(name);
+    profiles[key]=key in profiles&&profiles[key]!==path?null:path;
+  }
   const clock=s=>{const m=s.match(/^(\d{1,2}):(\d\d)\s*([AP])M$/i);return m?(+m[1]%12+(m[3].toUpperCase()==='P'?12:0))*60+Number(m[2]):1440};
   for(const g of games) {
     const {date,time,division,stage,park,venue,field,a,b,sa,sb,url}=g;
@@ -17,8 +24,10 @@ function packGames(games,event,parks,dates) {
     if(seen.has(id))continue;
     seen.add(id);
     rows.push([...[date,time,division,stage,sites.has(park)?park:'',venue,field,a,b].map(index),sa,sb,index(url),...(g.aId&&g.bId?[Number(g.aId),Number(g.bId)]:[])]);
+    profile(division,a,g.aPath);profile(division,b,g.bPath);
   }
-  return {strings,rows};
+  for(const key in profiles)if(!profiles[key])delete profiles[key];
+  return {strings,rows,...(Object.keys(profiles).length?{profiles}:{})};
 }
 async function refreshHistory({events,parks},previous,day,dates,readers){
   const history={...previous},today=Date.parse(day);
@@ -170,7 +179,8 @@ function pgCards(html,key,event,parks,url,scheduled) {
     const park=hits.length===1?hits[0].id:'';
     const round=read('lblPool'),stage=/^[A-Z]{1,3}\d?$/.test(round)?'Pool '+round:round;
     const time=read('lblGameTime').match(/\b\d{1,2}:\d{2}\s*[AP]M\b/i)?.[0]||'';
-    games.push({date,time,division,stage,park,venue,field,a,b,sa:+sa,sb:+sb,url});
+    const teamPath=id=>card.match(new RegExp('TS1_repSchedule_'+id+'_\\d+"[^>]*href="([^"]+)"','i'))?.[1];
+    games.push({aPath:teamPath('hlVisitorTeamName'),bPath:teamPath('hlHomeTeam'),date,time,division,stage,park,venue,field,a,b,sa:+sa,sb:+sb,url});
   }
   return games;
 }
@@ -286,7 +296,8 @@ function ncsRows(html,url,days,sites,scheduled){
       if(/will be on|rescheduled|moved to/i.test(location.venue))continue;
       if(/^(tba|tbd|unknown)$/i.test(location.venue))location.venue=location.field=location.park='';
       const date=dates[0].toISOString().slice(0,10),time=clock[4];
-      games.push({date,time,division,stage,pending,...location,a:teams[0],b:teams[1],sa:+score?.[1],sb:+score?.[2],url});
+      const teamPath=cell=>cell.match(/href="(\/baseball\/Teams\/Details\/\d+\/[^"]+)"/i)?.[1];
+      games.push({aPath:teamPath(cells[3]),bPath:teamPath(cells[5]),date,time,division,stage,pending,...location,a:teams[0],b:teams[1],sa:+score?.[1],sb:+score?.[2],url});
     }
   }
   return games;
