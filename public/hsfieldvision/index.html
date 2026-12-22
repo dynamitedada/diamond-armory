@@ -35,27 +35,126 @@
 #coverage details{margin-top:12px}#coverage summary{cursor:pointer;color:var(--lime);font-weight:600}
 #coverage{scroll-margin-top:16px}#mappingStatus{line-height:1.6}
 @media(max-width:720px){#progress{grid-template-columns:repeat(2,1fr)}#territory{grid-template-columns:1fr}#progress button{padding:10px}}
+nav{justify-content:flex-start;gap:18px}nav>a{margin-left:auto}
+#sports{background:#10282d;border:1px solid #345053}
+#sports button{min-height:34px;padding:6px 15px}
+#switchNote{margin:12px 0;color:#ffd088}
+#softPanel h2+small{display:block;margin-top:6px}
+#explore{border-top:1px solid var(--border);margin-top:20px;padding-top:16px}
+#peers button,#list a{display:flex;width:100%;background:transparent;border:0;border-bottom:1px solid var(--border);padding:12px 0;align-items:center;text-align:left;gap:12px;justify-content:space-between;border-radius:0}
+#peers button:hover,#list a:hover{background:#16393d}
+#peers small{display:block;margin-top:3px}
+#peers strong{font-size:12px;color:var(--lime);text-align:right;flex-shrink:0}
+#list a{padding:12px 13px;font-size:14px}
+#list a small{text-align:right}
+#softRosters a{display:inline-block;margin:4px 12px 4px 0}
+#states{margin:12px 0 2px;gap:6px}
+#states button{padding:5px 10px}
+#states button.on{background:var(--lime);color:#122414}
+#softPanel .note{margin:9px 0 0}
+#softPanel a{font-size:13px}
+#state{max-width:160px}
+#state,#filter{min-width:0}
+@media(max-width:560px){nav{gap:6px;justify-content:space-between}nav>a{display:none}b.logo{font-size:clamp(18px,5.9vw,24px);letter-spacing:-1px}#sports{gap:1px;padding:3px}#sports button{font-size:clamp(12px,3.3vw,14px);padding:5px 8px}.search #browse{flex:0 0 auto}.search select{padding-inline:5px}#state{flex:.82}}
+@media(max-width:345px){#sports button{padding-inline:5px}}
 </style>
-<main><nav><b class="logo"><em>HS</em>FieldVision</b><span class="tag">Varsity baseball &nbsp; / &nbsp; California</span><a href="#coverage">Coverage ↓</a></nav>
-<div class="search"><input type="search" id="q" autocomplete="off" aria-label="Find a school" placeholder="Search school, city, field or ZIP"><select id="filter" aria-label="Filter schools"><option>All schools</option><option>Fence data</option><option>Named venues</option><option>Favorites</option><option>Satellite maps</option><option>Field boundaries</option><option>Five directions</option><option>Partial fences</option><option>Infields only</option><option>Published distances</option><option>Awaiting mapping</option><option>Reviewed fields</option></select><button id="browse">Browse</button><div id="list" hidden></div></div>
+<main><nav><b class="logo"><em>HS</em>FieldVision</b><div id="sports" class="switch" role="group" aria-label="Varsity sport"><button id="baseball" aria-pressed="true" class="on">Baseball</button><button id="softball" aria-pressed="false">Softball</button></div><a href="#coverage">Coverage ↓</a></nav><div id="switchNote" role="status" hidden></div>
+<div class="search"><input type="search" id="q" autocomplete="off" aria-label="Find a school" placeholder="Search school, city, field or ZIP"><select id="state" aria-label="Filter by state" hidden><option value="">All states</option><option value="CA">California</option><option value="NV">Nevada</option><option value="AZ">Arizona</option><option value="TX">Texas</option><option value="FL">Florida</option></select><select id="filter" aria-label="Filter schools"><option>All schools</option><option>Fence data</option><option>Named venues</option><option>Favorites</option><option>Satellite maps</option><option>Field boundaries</option><option>Five directions</option><option>Partial fences</option><option>Infields only</option><option>Published distances</option><option>Awaiting mapping</option><option>Reviewed fields</option></select><button id="browse">Browse</button><div id="list" hidden></div></div>
 <div id="quick" class="strip"></div>
 <header class="row"><div><div class="tag" id="city"></div><h1 id="title"></h1><small id="address"></small></div><button id="star" aria-label="Favorite school"></button></header>
 <div class="grid"><section><div class="pad row"><div id="venue"></div><a id="maplink" target="_blank" rel="noopener">Map ↗</a></div>
 <div id="otherFields" style="padding:0 18px 12px" hidden></div><div id="tools" class="row pad" style="padding-top:0" hidden><div class="switch"><button id="profile">Profile</button><button id="sat">Satellite</button></div><div id="zoom"><button id="toggle" aria-pressed="true">Overlay</button><button aria-label="Zoom out" id="minus">−</button> <button aria-label="Zoom in" id="plus">+</button></div></div><div class="field"><canvas width="1360" height="940" aria-label="Scaled field diagram. Tap or drag to measure from home plate."></canvas><button id="reset">Reset</button><output id="measure" style="text-shadow:0 1px 4px black,0 1px 3px black"></output></div><div id="credit" class="note" style="padding:0 15px" hidden>Esri World Imagery · Esri, Maxar, Earthstar Geographics and the GIS User Community. Drag either endpoint to adjust.</div><div id="edgeNotice" class="tag" style="text-align:center;color:#ffd088;padding:10px 6px" hidden>Field boundary only · fence unknown</div><div class="stats" id="stats"></div><div class="pad"><div class="row"><b id="status" class="accent"></b><a id="source" target="_blank" rel="noopener">Field source ↗</a></div><div class="note" id="notes"></div><div id="evidence" hidden></div><div id="mode" class="note"></div><small>Tap or drag to measure from home plate. Distances in feet. <a id="closeup" target="_blank" rel="noopener" hidden>Inspect trace ↗</a></small></div></section>
-<section class="pad"><div class="row"><h2>Games</h2><div class="switch"><select id="choice" aria-label="Season" hidden></select><button id="next">2027 schedule</button><button id="past">2026 results</button></div></div><div id="summary" class="note"></div><small id="updated"></small><div id="games"></div><div id="retry"><a id="schedule" target="_blank" rel="noopener">Check MaxPreps ↗</a></div><small>Partial schedules • Times local to the event. Confirm venue and start time before traveling.</small></section></div>
+<section id="softPanel" class="pad" hidden>
+<div class="row"><h2>Field review</h2><a id="teamSite" target="_blank" rel="noopener" hidden>Team ↗</a></div>
+<div id="reviewSlot"></div><div class="note" id="reviewKey"></div>
+<div id="explore"><h2>Explore softball</h2><small id="totals"></small><div id="states" class="strip" role="group" aria-label="Browse softball by state"></div><div id="peers"></div><button id="showAll" style="margin-top:14px">Browse all fields</button></div>
+</section>
+<section id="gamePanel" class="pad"><div class="row"><h2>Games</h2><div class="switch"><select id="choice" aria-label="Season" hidden></select><button id="next">2027 schedule</button><button id="past">2026 results</button></div></div><div id="summary" class="note"></div><small id="updated"></small><div id="games"></div><div id="retry"><a id="schedule" target="_blank" rel="noopener">Check MaxPreps ↗</a></div><small>Partial schedules • Times local to the event. Confirm venue and start time before traveling.</small></section></div>
 <footer id="coverage"><b id="count"></b><div id="progress"></div><div id="mappingStatus"></div>
-<details id="rosters"><summary>California section coverage</summary>
+<div id="softAbout" hidden><p>Varsity softball coverage is in progress. An asterisk marks a satellite estimate rounded to 5 ft. Directional measurements use the foul lines, the 22.5° gaps and center. Amber traces show a perimeter only. Infield locations are inferred from imagery, with 60 ft base spacing and a 43 ft pitching distance as diagram references. Dates indicate when a field was reviewed. Seasonal fences and field assignments can change.</p><details><summary>Softball rosters and sources</summary><p>These lists guide research. A roster entry alone does not establish a home field. Search by school to find unassigned entries and their original lists.</p><div id="softRosters"></div></details></div><div id="baseAbout"><details id="rosters"><summary>California section coverage</summary>
 <p>Maps linked to each working roster. Rankings can omit short seasons and new teams. A roster stays open until checked against current programs and game venues.</p>
-<div id="territory"></div><small id="rosterInfo"></small></details><p>Varsity baseball · California coverage in progress. Schedule baseline Dec 22, 2026. Morning and evening checks prioritize the South Bay and rotate through other schools. Source coverage varies. Schools without a known venue link to the campus. Archived distances may have changed. The first aerial review was Dec 22, 2026. Dates refer to review, not image capture. Home and bases are inferred from the infield layout, with 90 ft spacing used as a reference. On mapped fields, unstarred distances come from published dimensions. Starred estimates follow the foul lines, the two 22.5° gaps and straightaway center, rounded to 5 ft. Amber dashes indicate a boundary that may differ from the game fence.</p><details><summary>Coverage plan and sources</summary><p>Southern California → statewide California → Texas → Florida → remaining baseball markets by participation → softball. School and team publications, municipal directories, reported games and aerial measurements inform field profiles. The first favorite in the list opens by default on this device.</p></details><p><a href="survey.html">Aerial field review ↗</a></p></footer></main>
+<div id="territory"></div><small id="rosterInfo"></small></details><p>Varsity baseball · California coverage in progress. Schedule baseline Dec 22, 2026. Morning and evening checks prioritize the South Bay and rotate through other schools. Source coverage varies. Schools without a known venue link to the campus. Archived distances may have changed. The first aerial review was Dec 22, 2026. Dates refer to review, not image capture. Home and bases are inferred from the infield layout, with 90 ft spacing used as a reference. On mapped fields, unstarred distances come from published dimensions. Starred estimates follow the foul lines, the two 22.5° gaps and straightaway center, rounded to 5 ft. Amber dashes indicate a boundary that may differ from the game fence.</p><details><summary>Coverage plan and sources</summary><p>Baseball mapping prioritizes Southern California, then the remaining California sections. Choose Softball above for its separate directory. School and team publications, municipal directories, reported games and aerial measurements inform field profiles. The first favorite in the list opens by default on this device.</p></details></div><p><a href="survey.html">Aerial field review ↗</a></p></footer></main>
 <script src="schools.js"></script><script src="fields.js?v=685d05b9"></script><script src="mapping.js?v=2"></script><script>
-async function boot(){
+function buildRegional(db,fast){
+  const measure=([key,name,lat,lng,z,base,wall,type,note,url])=>{
+let R=Math.PI/180,S=256*2**z,unit=156543.033928*Math.cos(lat*R)/2**z/.3048,[x,y]=base,phi=Math.atan2(base[4]-x,y-base[5]),angle=+(phi/R).toFixed(2)
+let H=[+(Math.atan(Math.sinh(Math.asinh(Math.tan(lat*R))-(y-224)*2*Math.PI/S))/R).toFixed(7),+(lng+(x-224)*360/S).toFixed(7)]
+let points=a=>Array.from({length:a.length/2},(_,i)=>{let dx=a[2*i]-x,dy=a[2*i+1]-y;return [Math.round((dx*Math.cos(phi)+dy*Math.sin(phi))*unit),Math.round((-dx*Math.sin(phi)+dy*Math.cos(phi))*unit)]})
+let path=points(wall),bases=points(base),profile=[],cross=([x,y],[u,v])=>x*v-y*u
+for(let i=0;i<=4;i++){let a=(i-2)*Math.PI/8,d=[Math.sin(a),-Math.cos(a)],dist=0
+for(let j=1;j<path.length;j++){let p=path[j-1],e=path[j].map((x,k)=>x-p[k]),t=cross(p,d)/cross(d,e),u=cross(p,e)/cross(d,e);if(t>=0&&t<=1&&u>0){dist=5*Math.round(u/5);break}}
+profile.push(dist)}
+return {key,name,H,angle,bases,path,profile,type,note,url}
+}
+  const errors=[],maps=[],reviews=new Map(),additions=[],seen=new Set()
+  const safe=u=>typeof u==='string'&&/^https:\/\/[\w.-]+\//.test(u)&&!/[\s"'<>]/.test(u)
+  const states={CA:[32,42.2,-125,-114],NV:[34.9,42.1,-120.1,-114],AZ:[31,37.1,-115,-109],TX:[25,37,-107,-93],FL:[24,31.1,-88,-79]}
+  for(let p of db.programs){
+    let {id,state='CA',school,city}=p
+    try{
+      const check=(ok,msg)=>{if(!ok)throw Error(msg)}
+      let row=db.traces[id],r=db.reviews[id],bounds=states[state]
+      check(bounds&&school&&city&&/^[a-z0-9-]+\/[a-z0-9-]+$/.test(id)&&!seen.has(id),'identity')
+      check(r&&safe(r.source)&&(!r.other||safe(r.other))&&(!r.report||safe(r.report))&&r.note&&['open','conflict','published','confirmed','open-field'].includes(r.kind)&&/^20\d\d-\d\d-\d\d$/.test(r.date),'review')
+      seen.add(id)
+      const team={id,state,city,name:school,addr:p.addr||'',u:safe(p.team)?p.team:r.source,f:[],p:[],regional:true,venue:p.venue||'',team:safe(p.team)?p.team:null}
+      additions.push(team)
+      if(!row){check(!p.profile&&!r.feet,'unmapped distances');reviews.set(id,r);continue}
+      let [day,lat,lon,b,wall,type,note,url,name,z=18]=row,[x,y,u,v]=b
+      let corners=[x,y,x+u,y+v,x+u+v,y+v-u,x+v,y-u]
+      check(b.length===4&&wall.length%2===0&&[...corners,...wall].every(t=>Number.isFinite(t)&&t>=0&&t<=448),'pixels')
+      check(lat>=bounds[0]&&lat<=bounds[1]&&lon>=bounds[2]&&lon<=bounds[3]&&[17,18,19].includes(z)&&safe(url)&&name&&note&&day<=db.asOf,'location')
+      check(['edge','fence','shared','partial'].includes(type)&&((type==='shared')===(wall.length===0)),'type')
+      let f=measure([id.split('/')[1],name,lat,lon,z,corners,wall,type,note,url])
+      let n=f.profile.filter(Boolean).length
+      check(Math.abs(Math.hypot(...f.bases[1])-(fast?60:90))<=5,'base spacing')
+      check(f.path.every(q=>Math.hypot(...q)>80&&Math.hypot(...q)<575),'wall scale')
+      check(type==='partial'?n>0&&n<5:type==='shared'?n===0:n===5,'wall intersections')
+      if(p.profile)check(p.profile.length===5&&f.profile.every((v,k)=>v===p.profile[k]),'stored distances')
+      if(r.feet){
+        check(type==='fence'&&['confirmed','published'].includes(r.kind)&&r.feet.length===5&&r.feet.some(Boolean)&&r.feet.every((v,i)=>Number.isInteger(v)&&(!v||Math.abs(v-f.profile[i])<=15)),'published evidence')
+        check(r.kind!=='confirmed'||(r.feet.every(Boolean)&&r.other&&r.other!==r.source),'independent evidence')
+        f.estimate=f.profile.slice();f.profile=f.profile.map((v,k)=>r.feet[k]||v)
+      }else check(!['confirmed','published'].includes(r.kind),'missing directions')
+      f.id=id;f.day=day
+      f.inspect='survey.html#'+[lat,lon,z,f.key,...b,...wall].join(',')
+      maps.push(f);reviews.set(id,r)
+    }catch(err){errors.push(id+' '+err.message)}
+  }
+  return {maps,additions,reviews,errors,asOf:db.asOf}
+}
+async function boot(baseSchools){
+const soft=new URLSearchParams(location.search).get('sport')==='softball'
+const schools=soft?[]:baseSchools,saveKey=soft?'hsSoftball':'hsField'
+const regionNames={CA:'California',NV:'Nevada',AZ:'Arizona',TX:'Texas',FL:'Florida'}
+let lists=[]
 const $=id=>document.getElementById(id),can=document.querySelector('canvas'),c=can.getContext('2d'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+for(const id of ['baseball','softball']){
+  const active=(id==='softball')===soft
+  $(id).className=active?'on':''
+  $(id).setAttribute('aria-pressed',String(active))
+  $(id).onclick=()=>{
+    if(active)return
+    const next=new URL(location.href)
+    if(soft)next.searchParams.delete('sport')
+    else next.searchParams.set('sport','softball')
+    if(selected)next.hash=slug(selected)
+    location.assign(next.href)
+  }
+}
+$('softAbout').hidden=$('state').hidden=$('softPanel').hidden=!soft
+$('baseAbout').hidden=$('gamePanel').hidden=soft
+if(soft){
+  document.title='HSFieldVision • Varsity softball'
+  $('q').placeholder='Search school, city, field or state'
+  $('reviewSlot').appendChild($('evidence'))
+}
 let selected,mark=null,fav=[],recent=[],hits=[]
-try{[fav,recent]=JSON.parse(localStorage.hsField||'[[],[]]')}catch{}
+try{[fav,recent]=JSON.parse(localStorage[saveKey]||'[[],[]]')}catch{}
 const slug=x=>x.id||x.u.split('/').slice(4,6).join('/'),lookup=id=>schools.find(x=>slug(x)===id)
 let overlay=true,view=1,loadStatus='Checking for updates…'
 
-const baseMaps=typeof fieldAtlas==='undefined'?[]:fieldAtlas
+const baseMaps=soft||typeof fieldAtlas==='undefined'?[]:fieldAtlas
 const readJSON=async name=>{
   let r=await fetch(name+'?v='+Math.floor(Date.now()/900000),{cache:'no-store',...(typeof AbortSignal!=='undefined'&&AbortSignal.timeout?{signal:AbortSignal.timeout(8000)}:{})})
   if(!r.ok)throw Error(name)
@@ -63,34 +162,85 @@ const readJSON=async name=>{
 }
 let batch={maps:baseMaps,reviews:new Map(),errors:[],asOf:''}
 try{
-  const result=compileAtlas(await readJSON('mapping.json'),schools,baseMaps)
+  let result
+  if(soft){
+    const data=(await readJSON('inventory.json')).softball
+    result=buildRegional(data,true)
+    lists=Object.values(data.rosters||{}).filter(r=>Array.isArray(r.entries)&&/^https:\/\/[\w.-]+\//.test(r.source)&&!/[\s"'<>]/.test(r.source))
+  }else result=compileAtlas(await readJSON('mapping.json'),schools,baseMaps)
   schools.push(...result.additions)
   batch=result
 }catch{batch.errors.push('Field updates could not be loaded')}
+if(soft&&!schools.length){
+  $('switchNote').hidden=false
+  $('switchNote').textContent='Softball fields could not be loaded. Reload to retry.'
+  for(const el of document.querySelectorAll('.search,header,.grid,footer'))el.hidden=true
+  return
+}
 for(const x of schools)x.review=batch.reviews.get(slug(x))
 for(const f of batch.maps){
 let x=lookup(f.id.split("@")[0]);if(!x)continue
 if(f.id.includes("@")){(x.otherMaps??=[]).push(f);continue}
 x.geo=f
-if(!x.addr)x.addr=({'west-warriors':'20401 Victor St, Torrance, CA 90503','south-spartans':'4801 Pacific Coast Hwy, Torrance, CA 90505','narbonne-gauchos':'24300 S Western Ave, Harbor City, CA 90710','leuzinger-olympians':'4118 W Rosecrans Ave, Lawndale, CA 90260'})[f.key]||''
+if(!soft&&!x.addr)x.addr=({'west-warriors':'20401 Victor St, Torrance, CA 90503','south-spartans':'4801 Pacific Coast Hwy, Torrance, CA 90505','narbonne-gauchos':'24300 S Western Ave, Harbor City, CA 90710','leuzinger-olympians':'4118 W Rosecrans Ave, Lawndale, CA 90260'})[f.key]||''
 let a=f.angle*Math.PI/180
-let center=[+(f.H[0]+Math.cos(a)*175/365225).toFixed(7),+(f.H[1]+Math.sin(a)*175/(365225*Math.cos(f.H[0]*Math.PI/180))).toFixed(7)]
+let center=[+(f.H[0]+Math.cos(a)*(soft?100:175)/365225).toFixed(7),+(f.H[1]+Math.sin(a)*(soft?100:175)/(365225*Math.cos(f.H[0]*Math.PI/180))).toFixed(7)]
 let tag={edge:'Satellite · boundary only',fence:'Satellite · estimated fence',partial:'Satellite · partial fence',shared:'Satellite · infield only'}[f.type]
 x.v=[f.name,f.path.length?f.profile:null,tag,f.note,f.url,center]
 }
-function quick(){try{localStorage.hsField=JSON.stringify([fav,recent])}catch{}
-$('quick').innerHTML=[...new Set([...fav,...recent,'torrance/torrance-tartars','el-segundo/el-segundo-eagles','huntington-beach/huntington-beach-oilers'])].filter(lookup).slice(0,3).map(id=>'<button data-id="'+id+'">'+(fav.includes(id)?'★ ':'')+esc(lookup(id).name)+'</button>').join('')
+function quick(){try{localStorage[saveKey]=JSON.stringify([fav,recent])}catch{}
+$('quick').innerHTML=[...new Set([...fav,...recent,'torrance/torrance-tartars','el-segundo/el-segundo-eagles',soft?'manhattan-beach/mira-costa-mustangs':'huntington-beach/huntington-beach-oilers'])].filter(lookup).slice(0,3).map(id=>'<button data-id="'+id+'">'+(fav.includes(id)?'★ ':'')+esc(lookup(id).name)+'</button>').join('')
 $('star').textContent=fav.includes(slug(selected))?'★':'☆';$('star').className=fav.includes(slug(selected))?'on':''}
 $('star').onclick=()=>{let id=slug(selected);fav=fav.includes(id)?fav.filter(i=>i!==id):[id,...fav];quick()}
+function browseState(state){
+  $('state').value=state
+  $('filter').selectedIndex=0;$('q').value=''
+  $('q').focus();search();$('q').scrollIntoView({block:'center'})
+}
+function peers(x,state=x.state){
+  let group=schools.filter(t=>t.state===state),mapped=group.filter(t=>t.geo)
+  $('totals').textContent=regionNames[state]+' · '+mapped.length+' mapped of '+group.length+' listed programs'
+  $('states').innerHTML=Object.keys(regionNames).map(k=>'<button aria-pressed="'+(k===state)+'" class="'+(k===state?'on':'')+'" data-state="'+k+'">'+k+'</button>').join('')
+  $('states').onclick=e=>{if(e.target.dataset.state)peers(x,e.target.dataset.state)}
+  let dist=t=>{
+    if(!t.geo)return Infinity
+    if(!x.geo||x.state!==state)return 0
+    let [lat,lon]=x.geo.H,[b,l]=t.geo.H
+    return Math.hypot(b-lat,(l-lon)*Math.cos(lat*Math.PI/180))
+  }
+  $('peers').innerHTML=group.filter(t=>t!==x).sort((a,b)=>dist(a)-dist(b)||a.name.localeCompare(b.name)).slice(0,5).map(t=>'<button data-id="'+t.id+'"><span>'+esc(t.name)+'<small>'+esc(t.city)+', '+state+'</small></span><strong>'+({fence:'Fence estimate',edge:'Boundary only',partial:'Partial fence',shared:'Infield only'}[t.geo?.type]||'Site pending')+' ›</strong></button>').join('')
+  $('showAll').textContent='Browse '+regionNames[state]
+  $('showAll').onclick=e=>{e.stopPropagation();browseState(state)}
+}
 function search(){let s=$('q').value.toLowerCase().replace(/\bhigh school\b|\bhs\b/g,'').trim(),i=$('filter').selectedIndex
-hits=schools.filter(x=>[true,x.v?.[1]&&x.geo?.type!=="edge",x.v,fav.includes(slug(x)),x.geo,x.geo?.type==="edge",x.geo?.type==="fence",x.geo?.type==="partial",x.geo?.type==="shared",x.review?.feet,!x.geo,x.review][i]&&s.split(/\s+/).every(w=>[x.name,x.city,x.addr,x.v?.[0],slug(x)].join(' ').toLowerCase().includes(w))).sort((a,b)=>a.name.localeCompare(b.name))
-$('list').hidden=false;$('list').innerHTML=hits.map(x=>'<button data-id="'+slug(x)+'"><b>'+esc(x.name)+'</b> · '+esc(x.city)+'<br><small>'+esc(x.v?.[0]||'Venue pending')+(x.geo||x.v?.[1]?' · '+x.v[2]:'')+'</small></button>').join('')||'<div class="pad">No matching schools. Try All schools or a different city.</div>'}
-$('q').oninput=$('q').onfocus=$('filter').onchange=search;$('browse').onclick=()=>$('list').hidden?search():$('list').hidden=true
+hits=schools.filter(x=>(!soft||!$('state').value||x.state===$('state').value)&&[true,x.v?.[1]&&x.geo?.type!=="edge",x.v||x.venue,fav.includes(slug(x)),x.geo,x.geo?.type==="edge",x.geo?.type==="fence",x.geo?.type==="partial",x.geo?.type==="shared",x.review?.feet,!x.geo,x.review][i]&&s.split(/\s+/).every(w=>[x.name,x.city,x.addr,x.v?.[0],x.venue,x.state,regionNames[x.state],slug(x)].join(' ').toLowerCase().includes(w))).sort((a,b)=>a.name.localeCompare(b.name))
+let extra=''
+if(soft&&s.length>=2&&(i===0||i===10)){
+  for(const r of lists){
+    if($('state').value&&$('state').value!==r.state)continue
+    for(const n of r.entries){
+      if(r.matches?.[n]||!s.split(/\s+/).every(w=>(n+' '+r.state+' '+regionNames[r.state]).toLowerCase().includes(w)))continue
+      extra+='<a target="_blank" rel="noopener" href="'+r.source+'"><b>'+esc(n)+' · '+r.state+'</b><small>Roster only · '+esc(r.name)+' ↗</small></a>'
+    }
+  }
+}
+$('list').hidden=false;$('list').scrollTop=0;$('list').innerHTML=hits.map(x=>'<button data-id="'+slug(x)+'"><b>'+esc(x.name)+'</b> · '+esc(x.city)+(soft?', '+x.state:'')+'<br><small>'+esc(x.v?.[0]||x.venue||'Venue pending')+(x.geo||x.v?.[1]?' · '+x.v[2]:'')+'</small></button>').join('')+extra||'<div class="pad">No matching schools. Try All schools or a different city.</div>'}
+$('state').onchange=$('q').oninput=$('q').onfocus=$('filter').onchange=search;$('browse').onclick=()=>$('list').hidden?search():$('list').hidden=true
 $('q').onkeydown=e=>{if(e.key==='Enter'&&hits.length)select(hits[0]);if(e.key==='ArrowDown')$('list').querySelector('button')?.focus()}
 document.onkeydown=e=>{if(e.key==='Escape')$('list').hidden=true}
 document.onclick=e=>{let id=e.target.closest('[data-id]')?.dataset.id;if(id)select(lookup(id));if(!e.target.closest('.search'))$('list').hidden=true}
-function select(x,alternate){selected=x;mark=null;satellite=false;scale=1;origin=[0,0];overlay=true;$('toggle').setAttribute('aria-pressed','true');$('tools').hidden=!x.geo;let id=slug(x);recent=[id,...recent.filter(i=>i!==id)].slice(0,4);quick();history.replaceState(null,'','#'+id);$('list').hidden=true;$('q').value=''
-$('title').textContent=x.name;$('city').textContent=x.city+', CA   /   Varsity baseball';$('address').textContent=x.addr?'Campus · '+x.addr:'California'
+function select(x,alternate){if(!x)return
+$('switchNote').hidden=true
+if(soft&&$('state').value&&$('state').value!==x.state)$('state').value=''
+selected=x;mark=null;satellite=false;scale=1;origin=[0,0];overlay=true;$('toggle').setAttribute('aria-pressed','true');$('tools').hidden=!x.geo;let id=slug(x);recent=[id,...recent.filter(i=>i!==id)].slice(0,4);quick();history.replaceState(null,'','#'+id);$('list').hidden=true;$('q').value=''
+$('title').textContent=x.name;$('city').textContent=x.city+(soft?', '+x.state+'   /   Varsity softball':', CA   /   Varsity baseball')
+$('address').textContent=x.addr?'Campus · '+x.addr:soft?'':'California'
+if(soft){
+  document.title=x.name+' Softball · HSFieldVision'
+  $('teamSite').hidden=!x.team;$('teamSite').href=x.team||'#'
+  $('reviewKey').textContent=!x.geo?'Field assignment pending. No distances shown.':x.geo.type==='edge'?'The amber outline is a perimeter. Game fence distances are withheld.':x.geo.type==='shared'?'Only the infield is mapped.':x.review?.kind==='confirmed'?'All five directions independently confirmed.':'* Estimated from satellite imagery to the nearest 5 ft. A dash means the direction is unresolved.'
+  peers(x)
+}
 $('otherFields').hidden=!x.otherMaps
 if(x.otherMaps){
   x.primary??={geo:x.geo,v:x.v,review:x.review}
@@ -106,25 +256,32 @@ if(x.otherMaps){
 }
 let [name,d,label,note,url,coord,archive]=x.v||[]
 let edge=x.geo?.type==='edge',r=x.review
+if(soft&&edge)d=null
+if(soft){
+  can.parentElement.hidden=$('stats').hidden=$('closeup').parentElement.hidden=!x.geo
+  $('maplink').hidden=!coord
+  if(!x.geo){name=x.venue;label='Mapping pending'}
+}
 $('closeup').hidden=!x.geo
-$('closeup').href=x.geo?'survey.html#review='+x.geo.id:'#'
+$('closeup').href=x.geo?x.geo.inspect||'survey.html#review='+x.geo.id:'#'
 $('evidence').hidden=!r
 if(r){
   const names={published:'Published distances',confirmed:'Independently confirmed','open-field':'No fixed fence confirmed',open:'Review open',conflict:'Conflicting distances'}
   $('evidence').className=['open','conflict'].includes(r.kind)?'warn':''
-  $('evidence').innerHTML='<b>'+names[r.kind]+' · '+r.date+'</b>'+esc(r.note)+' <a href="'+r.source+'" rel="noopener" target="_blank">Source ↗</a>'+(r.other?' <a href="'+r.other+'" rel="noopener" target="_blank">Second source ↗</a>':'')
+  $('evidence').innerHTML='<b>'+names[r.kind]+' · '+r.date+'</b>'+esc(r.note)+' <a href="'+r.source+'" rel="noopener" target="_blank">Source ↗</a>'+(r.other?' <a href="'+r.other+'" rel="noopener" target="_blank">Second source ↗</a>':'')+(soft&&r.report?' <a href="'+r.report+'" rel="noopener" target="_blank">Report ↗</a>':'')
   if(r.feet)label='Satellite · '+(r.kind==='confirmed'?'confirmed fence':'published + estimated')
 }
 
 $('stats').className='stats'+(edge?' edge':'');$('status').className=edge?'edge':'accent';$('edgeNotice').hidden=!edge
-$('mode').textContent=x.geo?'Home plate and base positions are estimated from the diamond. '+(edge?'Amber distances measure to the visible perimeter. The game fence is unverified.':d?(r?.feet?'Unstarred distances are published. Starred gaps are aerial estimates.':'Starred fence distances are rounded to 5 ft.'):'No reliable fence line is visible.')+' Imagery reviewed '+(x.geo.day||'2026-12-22')+'.':''
-$('venue').innerHTML='<h2>'+esc(name||'Home field pending')+'</h2><small>'+(edge?'Field boundary':d?'Fence profile':x.geo?'Infield only':'Reference diamond')+'</small>'
+$('mode').textContent=x.geo?'Home plate and base positions are estimated from the diamond. '+(edge?(soft?'Amber marks the visible perimeter only.':'Amber distances measure to the visible perimeter. The game fence is unverified.'):d?(r?.feet?'Unstarred distances are published. Starred gaps are aerial estimates.':'Starred fence distances are rounded to 5 ft.'):'No reliable fence line is visible.')+' Imagery reviewed '+(x.geo.day||'2026-12-22')+'.':''
+$('venue').innerHTML='<h2>'+esc(name||'Home field pending')+'</h2><small>'+(edge?'Field boundary':d?'Fence profile':x.geo?'Infield only':soft?'Awaiting map':'Reference diamond')+'</small>'
 $('maplink').textContent=coord?'Satellite ↗':name?'Map ↗':'Campus ↗'
 $('maplink').href='https://www.google.com/maps/'+(coord?'@?api=1&map_action=map&center='+coord+'&zoom=19&basemap=satellite':'search/?api=1&query='+encodeURIComponent(name?name+' baseball '+x.city+' CA':x.addr||x.name+' '+x.city+' CA'))
 $('status').textContent=label||'Venue unconfirmed';$('source').hidden=!url;$('source').href=url||'#'
 $('notes').innerHTML=esc(note||'')+(archive?' <a target="_blank" rel="noopener" href="'+archive+'">1985 report ↗</a>':'')+(x.geo?(edge?' * Perimeter estimate.':''):!d?' Outfield distances unavailable. The diagram shows a standard infield and distance guides.':' * Estimated or historical. Blank positions have no reported distance.'.replace('* Estimated or historical. ',/Archive|Satellite/.test(label)?'* Estimated or historical. ':''))
+if(soft&&!x.geo)$('notes').textContent='Open the field review for site evidence and remaining checks.'
 $('stats').innerHTML=['LF','LC','CF','RC','RF'].map((s,i)=>'<div'+(r?.feet?.[i]?' class="published"':'')+'><small>'+s+'</small><b>'+(d?.[i]?d[i]+(!r?.feet?.[i]&&/Archive|Satellite/.test(label)?'*':''):'—')+'</b></div>').join('')
-view=Math.min(1,377/Math.max(...(d||[375]),...(x.geo?.path||[]).map(p=>-p[1])));draw();games()}
+view=soft?Math.min(1.8,366/Math.max(...(d||[215]),...(x.geo?.path||[]).map(p=>-p[1]))):Math.min(1,377/Math.max(...(d||[375]),...(x.geo?.path||[]).map(p=>-p[1])));if(!soft||x.geo)draw();if(!soft)games()}
 const opponentNames={'El Segundo Eagles':'El Segundo','Monterey Trail Mustangs':'Monterey Trail','Birmingham Patriots':'Birmingham','Shasta Wolves':'Shasta','Eureka Loggers':'Eureka','Arcata Tigers':'Arcata','Capistrano Valley Cougars':'Capistrano Valley','Rolling Hills Prep Huskies':'Rolling Hills Prep','Coachella Valley Mighty Arabs':'Coachella Valley','Brawley Wildcats':'Brawley','Fallbrook Warriors':'Fallbrook','Trabuco Hills Mustangs':'Trabuco Hills','Upland Highlanders':'Upland','Glendale Nitros':'Glendale','Clayton Valley Charter Eagles':'Clayton Valley Charter','Fortuna Huskies':'Fortuna','McKinleyville Panthers':'McKinleyville','Beyer Patriots':'Beyer'}
 const gameDate=dt=>{let [day,t]=dt.split(' '),[m,d]=day.split('/');return 100000*m+2000*d+((parseInt(t)%12||0)+(t.endsWith('pm')?12:0))*60+(parseInt(t.split(':')[1])||0)}
 const dayString=d=>d.slice(5).split('-').map(Number).join('/')
@@ -159,7 +316,7 @@ x.f.sort((a,b)=>Date.parse(a[0].split(' ')[0]+'/2027')-Date.parse(b[0].split(' '
 }
 for(let x of schools)x.seasons={2026:x.p,2027:x.f}
 let season=2027
-infer()
+if(!soft)infer()
 function games(){
 let x=selected,years=Object.keys(x.seasons).map(Number).sort((a,b)=>b-a)
 if(!years.includes(season))season=years[0]
@@ -194,13 +351,13 @@ function trace(ps,color,w,dash=[]){if(!ps.length)return;c.beginPath();for(let p 
 if(isPhoto){
 let b=f.bases
 trace([...b,b[0]],'#fff',1.4)
-for(let i of [0,4])if(f.profile[i]){let sign=i===0?-1:1;trace([[0,0],[sign*f.profile[i]*.7071,-f.profile[i]*.7071]],'#ffffffbd',1.2,[5,5])}
+for(let i of [0,4])if(f.profile[i]&&!(soft&&f.type==='edge')){let sign=i===0?-1:1;trace([[0,0],[sign*f.profile[i]*.7071,-f.profile[i]*.7071]],'#ffffffbd',1.2,[5,5])}
 trace(f.path,'#07181b99',5);trace(f.path,ink,2.2,f.type==='edge'?[6,5]:[])
 }
 function tag(s,x,y,hue){
 let sz=15/size;c.font='bold '+sz+'px monospace';c.textAlign='center';c.textBaseline='middle'
 let w=c.measureText(s).width+10/size;c.fillStyle='#071b20dc';c.fillRect(x-w/2,y-11/size,w,22/size);c.fillStyle=hue;c.fillText(s,x,y)}
-if(isPhoto)f.profile.forEach((r,i)=>{if(!r)return;let a=(i-2)*Math.PI/8;tag(['LF','LC','CF','RC','RF'][i]+' '+r+(selected.review?.feet?.[i]?'':'*'),Math.sin(a)*(r-22/size),-Math.cos(a)*(r-22/size),ink)})
+if(isPhoto&&!(soft&&f.type==='edge'))f.profile.forEach((r,i)=>{if(!r)return;let a=(i-2)*Math.PI/8;tag(['LF','LC','CF','RC','RF'][i]+' '+r+(selected.review?.feet?.[i]?'':'*'),Math.sin(a)*(r-22/size),-Math.cos(a)*(r-22/size),ink)})
 f.bases.forEach(([x,y],i)=>{if(isPhoto){c.save();c.translate(x,y);c.rotate(Math.PI/4);c.fillStyle='white';c.strokeStyle='#172a2b';c.lineWidth=1/size;c.fillRect(-5/size,-5/size,10/size,10/size);c.strokeRect(-5/size,-5/size,10/size,10/size);c.restore()}
 if(i)tag(i+'B',x+[0,24,0,-24][i]/size,y+(i===2?-19:0)/size,'white')})
 c.restore()}
@@ -249,29 +406,32 @@ c.save();c.beginPath();c.moveTo(0,0);fence.forEach(p=>c.lineTo(...p));c.closePat
 let grad=c.createLinearGradient(0,0,0,-400);grad.addColorStop(0,'#398258');grad.addColorStop(1,'#10493c');c.fillStyle=grad;c.fillRect(-400,-550,800,550)
 c.save();c.rotate(.5);c.fillStyle='#9ef7980e';for(let i=-660;i<540;i+=56)c.fillRect(i,-620,28,1000);c.restore()
 if(full&&!edge)line(fence,'#b08154',22)
-for(let r of [100,200,300,400]){line(Array.from({length:81},(_,i)=>point(i/20,r)),'#c6efe855',1,[4,6])}
-disc(0,-60,95,'#be8359');c.restore()
+for(let r of (soft?[100,150,200,250]:[100,200,300,400])){line(Array.from({length:81},(_,i)=>point(i/20,r)),'#c6efe855',1,[4,6])}
+disc(0,soft?-43:-60,soft?62:95,'#be8359');c.restore()
 if(full||f?.type==='partial')line(f?.path||fence,lime,3,edge?[8,6]:[])
 let base=f?[...f.bases,[0,0]]:[[0,0],[-63.64,-63.64],[0,-127.28],[63.64,-63.64],[0,0]]
-line(base,'#cb9369',14);c.fillStyle='#37865d';c.fill()
-disc(0,-60.5,10,'#dba77a');line([[-3,-60.5],[3,-60.5]],'white',2)
+line(base,'#cb9369',soft?8:14);if(!soft){c.fillStyle='#37865d';c.fill()}
+let rubber=soft?-43:-60.5;disc(0,rubber,soft?8:10,'#dba77a');line([[-3,rubber],[3,rubber]],'white',2)
 line([point(0,d?.[0]||400),[0,0],point(4,d?.[4]||400)],'#faf9df',1.5)
 for(let [x,y] of base){c.save();c.translate(x,y);c.rotate(Math.PI/4);c.fillStyle='white';c.fillRect(-4,-4,8,8);c.restore()}
-label('HOME',0,24);if(f)plotGeo(f,false);if(f?.type==='shared')label('DISTANCE GUIDES ONLY',0,-335,'#cefa71')
-if(!full&&!d)for(let r of [200,300,400])label(r+' ft',0,-r+5,'#badcd4','13px monospace')
-if(d)d.forEach((r,i)=>{if(!r)return;let [x,y]=point(i,r);disc(x,y,5,lime);let [a,b]=point(i,r+31);label(['LF','LC','CF','RC','RF'][i]+' '+r+(f&&!selected.review?.feet?.[i]?'*':''),a,b+4,selected.review?.feet?.[i]?'#fff':lime,'bold 17px monospace')})
+label('HOME',0,soft?17:24);if(f)plotGeo(f,false);if(f?.type==='shared')label('DISTANCE GUIDES ONLY',0,soft?-171:-335,'#cefa71')
+if(!full&&!d)for(let r of (soft?[125,200]:[200,300,400]))label(r+' ft',0,-r+5,'#badcd4','13px monospace')
+if(d)d.forEach((r,i)=>{if(!r)return;let [x,y]=point(i,r);disc(x,y,5,lime);let [a,b]=point(i,r+(soft?31/view:31));label(['LF','LC','CF','RC','RF'][i]+' '+r+(f&&!selected.review?.feet?.[i]?'*':''),a,b+4,selected.review?.feet?.[i]?'#fff':lime,soft?'bold '+(18/view)+'px monospace':'bold 17px monospace')})
 if(mark){line([[0,0],mark],'white',2,[6,3]);disc(...mark,8,'#fff');disc(...mark,5,'#f68142')}
 $('measure').textContent=mark?Math.round(Math.hypot(...mark))+' ft':''}
 function drag(e){let b=can.getBoundingClientRect();let p=[(e.clientX-b.left)*680/b.width-340,(e.clientY-b.top)*470/b.height-430];p=p.map(v=>v/view);if(satellite){p=[p[0]/scale,(p[1]+195/view)/scale-195/view];if(e.type==='pointerdown')movingHome=Math.hypot(p[0]-origin[0],p[1]-origin[1])*scale<18;if(movingHome)origin=p;else mark=p}else mark=p;draw()}
 can.onpointerdown=e=>{can.setPointerCapture(e.pointerId);drag(e)};can.onpointermove=e=>{if(can.hasPointerCapture(e.pointerId))drag(e)}
 $('reset').onclick=()=>{mark=null;origin=[0,0];scale=1;draw()}
-$('count').textContent=schools.length+' California programs · '+schools.filter(x=>x.geo).length+' satellite maps · '+schools.filter(x=>x.v?.[1]&&x.geo?.type!=='edge').length+' with fence data (including reported distances)'
+if(soft){
+  $('count').textContent=schools.length+' varsity softball programs · '+batch.maps.length+' satellite maps · '+new Set(schools.map(x=>x.state)).size+' states'
+  $('softRosters').innerHTML=lists.map(r=>'<a target="_blank" rel="noopener" href="'+r.source+'">'+esc(r.name)+' ('+r.entries.length+') ↗</a>').join('')
+}else $('count').textContent=schools.length+' California programs · '+schools.filter(x=>x.geo).length+' satellite maps · '+schools.filter(x=>x.v?.[1]&&x.geo?.type!=='edge').length+' with fence data (including reported distances)'
 let buckets=[['fence','Five directions'],['partial','Partial fences'],['edge','Boundaries only'],['shared','Infields only']]
 $('progress').innerHTML=buckets.map(([k,label],i)=>'<button type="button" data-filter="'+[6,7,5,8][i]+'"><b>'+schools.filter(x=>x.geo?.type===k).length+'</b>'+label+'</button>').join('')
 $('progress').onclick=e=>{
   e.stopPropagation()
   const item=e.target.closest('[data-filter]');if(!item)return
-  $('q').value='';$('filter').selectedIndex=Number(item.dataset.filter)
+  $('state').value='';$('q').value='';$('filter').selectedIndex=Number(item.dataset.filter)
   $('q').focus();search();$('q').scrollIntoView({block:'center'})
 }
 let confirmed=schools.filter(x=>x.review?.kind==='confirmed').length
@@ -292,9 +452,16 @@ $('rosters').ontoggle=async()=>{
     $('rosterInfo').textContent=linked+' of '+all+' roster entries linked to directory listings. '+sections.filter(s=>s.reconciled).length+' of '+sections.length+' section rosters reconciled. Statewide totals are still being checked.'
   }catch{$('rosterInfo').textContent='Section lists unavailable. Reopen to retry.'}
 }
-select(lookup(location.hash.slice(1))||lookup(fav[0])||schools[0]);if(selected.geo&&location.search?.includes('view=satellite'))$('sat').onclick();refresh()
-function whenVisible(){if(!document.hidden&&Date.now()-lastTry>1800000)refresh()}
-if(document.addEventListener){window.addEventListener('hashchange',()=>{let x=lookup(location.hash.slice(1));if(x&&x!==selected)select(x)});document.addEventListener('visibilitychange',whenVisible);setInterval(whenVisible,60000)}
+let requested=location.hash.slice(1),initial=lookup(requested)
+select(initial||lookup(fav[0])||lookup('torrance/torrance-tartars')||schools[0])
+if(requested.includes('/')&&!initial){
+  $('switchNote').textContent='The previous school isn’t listed for '+(soft?'softball':'baseball')+' yet. Showing '+selected.name+'.'
+  $('switchNote').hidden=false
 }
-boot()
+if(selected.geo&&location.search?.includes('view=satellite'))$('sat').onclick()
+if(!soft)refresh()
+function whenVisible(){if(!document.hidden&&Date.now()-lastTry>1800000)refresh()}
+if(document.addEventListener){window.addEventListener('hashchange',()=>{let x=lookup(location.hash.slice(1));if(x&&x!==selected)select(x)});if(!soft){document.addEventListener('visibilitychange',whenVisible);setInterval(whenVisible,60000)}}
+}
+boot(schools)
 </script></html>
