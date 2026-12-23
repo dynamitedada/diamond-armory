@@ -376,6 +376,18 @@
           "source": "https://www.nfhsnetwork.com/events/notre-dame-high-school-sherman-oaks-sherman-oaks-ca/gam137dcb4f54"
         }
       ]
+    },
+    "chula-vista/bonita-vista-barons": {
+      "checked": "2026-12-22",
+      "games": [
+        {
+          "date": "2026-12-21",
+          "opponent": "@ La Jolla Country Day",
+          "time": "TBA",
+          "result": "",
+          "source": "https://www.si.com/high-school/stats/california/baseball/games/7288877-bonita-vista-vs-la-jolla-country-day"
+        }
+      ]
     }
   }
 }
