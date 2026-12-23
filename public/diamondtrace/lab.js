@@ -39,12 +39,12 @@ async function analyze(file){
  const data=await api(base+'/upload',{method:'POST',body:form})
  sessionStorage.setItem('lab-job',data.token);poll(data.token)}catch(e){error(e)}
 }
-async function poll(id){
+async function poll(id,retries=0){
  token=id;job=base+'/job'
  show('busy')
  try{
  const data=await api(job)
- if(data.status==='error')throw Error(data.message)
+ if(data.status==='error')return error(Error(data.message))
  if(data.status==='ready'){
    busy('Loading replay',99)
    for(const k of ['replay','data']){
@@ -56,7 +56,10 @@ async function poll(id){
  }
  busy(data.message,data.progress)
  setTimeout(()=>poll(id),2500)
- }catch(e){error(e)}
+ }catch(e){
+   if(retries<4){$('stage').textContent='Reconnecting to your clip';setTimeout(()=>poll(id,retries+1),3000*(retries+1))}
+   else error(e)
+ }
 }
 function switchTo(which){
  if(view===which)return
@@ -72,7 +75,7 @@ function review(data){
  $('source').hidden=!urls.source
  const info=summary.field
  $('context').textContent=[info.field,info.age&&info.age+'U',info.bases&&info.bases+' ft bases',info.mound&&info.mound+' ft mound',...info.warnings,summary.review].filter(Boolean).join(' · ')
- $('stats').textContent=summary.events.length+' segments · '+summary.points+' detected positions · '+summary.seconds.toFixed(1)+' s'
+ $('stats').textContent=summary.events.length+' segments · '+summary.events.reduce((n,e)=>n+e.positions,0)+' detected positions · '+(summary.frames/summary.fps).toFixed(1)+' s'
  $('export').href=urls.tracked;$('export').download='DiamondTrace.mp4';$('json').href=urls.json;$('json').download='Tracking.json'
  $('list').replaceChildren()
  if(!summary.events.length)$('list').textContent='No reliable flight found. Try a steadier view with the ball visible against the field.'
