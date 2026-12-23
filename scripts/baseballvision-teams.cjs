@@ -126,11 +126,11 @@ function normalizeRows(rows, expected, source, track) {
   // Some events display pending entries but advertise only their approved total.
   const pending=track?rows.filter(r=>r[2]==='Pending').length:0;
   const approved=rows.filter(r=>r[2]==='Approved').length;
-  const registrations=[];
+  const registrations=[],teamIds={};
   if (rows.length !== expected && !(pending && approved===expected && approved+pending===rows.length)) throw new Error('Incomplete USSSA team listing');
   const groups = {};
   for (const [age, name, status, code, teamId] of rows) {
-    if (/\b(?:withdrawn|removed|declined|cancelled|canceled|rejected|waitlisted|wait list)\b/i.test(status || '')) continue;
+    if (/\b(?:withdrawn|removed|declined|cancelled|canceled|rejected|invited|invitation[ -]only|wait(?:ing)?[ -]?list(?:ed)?)\b/i.test(status || '')) continue;
     if (!Number.isInteger(age) || age < 4 || age > 19 || !name || name.length > 120 || /[<>|\r\n]/.test(name)) {
       throw new Error('Unrecognized USSSA team or age');
     }
@@ -138,11 +138,17 @@ function normalizeRows(rows, expected, source, track) {
       if(!/^\d{1,2}(?:Maj(?:60\/90)?|A{1,3}|Op)$/.test(code)||!Number.isSafeInteger(teamId))throw Error('Invalid USSSA division');
       registrations.push([age,name,code,['Pending','Approved'].includes(status)?status:'Listed',teamId]);
     }
+    // Keep the public team link ID for matching scores. Names and age alone
+    // can refer to different clubs or seasons. Never guess between two IDs.
+    if(!track&&Number.isSafeInteger(teamId)&&teamId>0){
+      const key=age+':'+name;
+      teamIds[key]=Object.hasOwn(teamIds,key)&&teamIds[key]!==teamId?null:teamId;
+    }
     const names = groups[age] ||= [];
     if (!names.includes(name)) names.push(name);
   }
   if (!Object.keys(groups).length && expected) throw new Error('No eligible USSSA listings');
-  return rows.length ? {groups, source,...(track?{registrations}:{})} : {groups, source, empty:true};
+  return rows.length ? {groups, source,...(track?{registrations}:{teamIds})} : {groups, source, empty:true};
 }
 
 return  async function collectUSSSA(key, event, sharedBrowser) {
@@ -281,7 +287,7 @@ async function refresh({events,parks},old,collect,schedules,day=Pacific()){
   async function check([key,e]){
     const previous=old.events?.[key];
     try{
-      const {groups,source,empty,registrations,venueClasses,venueReview}=await collect(key,e);
+      const {groups,source,empty,registrations,teamIds,venueClasses,venueReview}=await collect(key,e);
       const count=Object.values(groups).flat().length;
       if(!count&&!empty)throw Error('Unverified empty list');
       for(const [age,list] of Object.entries(groups)){
@@ -289,6 +295,7 @@ async function refresh({events,parks},old,collect,schedules,day=Pacific()){
       }
       const row={date:day,state:count?'ok':'empty',groups,source};
       if(registrations)row.registrations=registrations;
+      if(teamIds&&e.org==='USSSA')row.teamIds=teamIds;
       if(venueClasses)row.venueClasses=venueClasses;
       if(venueReview)row.venueReview=true;
       if(e.org==='NCS'&&count&&dates(e).start<=today+10*86400000){
@@ -299,7 +306,7 @@ async function refresh({events,parks},old,collect,schedules,day=Pacific()){
       report.push([key,e.org,count,row.state]);
     }catch(err){
       // Keep only last-known groups with their original date. Never carry over a stale game assignment.
-      data.events[key]={date:previous?.date||null,state:'unavailable',groups:previous?.groups||{},source:previous?.source||null,...(previous?.registrations?{registrations:previous.registrations,venueReview:true}:{})};
+      data.events[key]={date:previous?.date||null,state:'unavailable',groups:previous?.groups||{},source:previous?.source||null,...(previous?.teamIds?{teamIds:previous.teamIds}:{}),...(previous?.registrations?{registrations:previous.registrations,venueReview:true}:{})};
       report.push([key,e.org,0,'unavailable']);
       console.warn('::warning::Team listing unavailable for '+key+' ('+e.org+'). Retained prior data.');
     }
