@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DiamondTrace | Play Lab</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./lab.js"></script></head>
+<body data-mb="100">
+<header><div class="wrap nav"><a href="./" class="brand"><svg viewBox="0 0 44 44" width="40" fill="none" stroke="currentColor" stroke-width="4"><path d="M22 3 41 22 22 41 3 22Z"/><path d="m14 23 8 8 12-12"/><circle cx="20" cy="15" r="3" fill="currentColor" stroke="none"/></svg>DiamondTrace</a>
+<span class="tag">Analysis Lab</span><span class="status">Trained tracker</span></div></header>
+<main class="wrap">
+<section id="start">
+<div class="hero"><div class="kicker">BASEBALL &nbsp; / &nbsp; DEFENSIVE ANALYSIS</div>
+<h1>Follow the <em>play.</em></h1>
+<p>Track the ball, review each throw and export a highlight with the trail built in.</p></div>
+<details open><summary>Field details <span>Optional</span></summary>
+<form id="field"><label>Field name<input maxlength="64" name="field" placeholder="Park or diamond"></label>
+<label>Age group<select name="age"><option value="">Unknown</option><option value="6">6U</option><option value="7">7U</option><option value="8">8U</option><option value="9">9U</option><option value="10">10U</option><option value="11">11U</option><option value="12">12U</option><option value="13">13U</option><option value="14">14U</option><option value="15">15U</option><option value="16">16U</option><option value="17">17U</option><option value="18">18U</option></select></label>
+<label>Base path · ft<input type="number" name="bases" min="40" max="100" step="any" placeholder="70"></label>
+<label>Pitching distance · ft<input type="number" name="mound" min="30" max="75" step="any" placeholder="50"></label></form>
+<p id="advice">Use confirmed measurements when available. Field details provide context. Speed is measured in image pixels per second.</p></details>
+<div class="grid intro"><div id="drop" class="card">
+<svg width="62" height="62" viewBox="0 0 62 62" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="1" y="1" width="60" height="60" rx="18" fill="#1c3840" stroke="none"/><path d="M31 38V15m-9 10 9-10 9 10M16 34v9q0 4 4 4h22q4 0 4-4v-9"/></svg>
+<h2>Drop a game clip here</h2><p>MP4, MOV or M4V &nbsp;·&nbsp; Up to 60 seconds &nbsp;·&nbsp; 100 MB</p>
+<input id="file" hidden type="file" accept=".mp4,.mov,.m4v,video/mp4,video/quicktime"><button class="primary" id="choose">Choose video &nbsp; ↗</button>
+<small>Selecting a clip uploads it to Render for analysis.</small></div>
+<aside class="card sample">
+<svg class="field" viewBox="0 0 380 206" fill="none"><defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#304451"/></pattern></defs>
+<rect width="380" height="206" fill="url(#grid)"/><g transform="translate(190 170) scale(1 .67) rotate(45)">
+<path d="M0 0H-210A210 210 0 0 1 0-210Z" fill="#1e4d46" stroke="#528477" stroke-width="2"/>
+<path d="M0 0H-136V-136H0Z" stroke="#87b5a9" stroke-width="2" fill="#34494d"/>
+<rect x="-117" y="-117" width="98" height="98" rx="26" fill="#23645a"/>
+<circle cx="-68" cy="-68" r="13" fill="#405b57"/>
+<path d="M-230 0H0V-230" stroke="#b5d2cf" stroke-width="2"/>
+<path d="M-142 -6h12V6h-12ZM-6 -142H6v12H-6ZM-142 -142h12v12h-12ZM-7 -7H7V7H-7Z" fill="white"/></g>
+<path d="M190 170Q162 27 94 105" stroke="#ffce60" stroke-width="4" stroke-linecap="round"/>
+<circle cx="94" cy="105" r="12" stroke="#7fffe0" stroke-width="2"/><circle cx="94" cy="105" r="5" fill="white"/></svg>
+<div class="copy"><div class="kicker">FIELD NOTES</div><h2>Keep the diamond in view</h2><p>Use a steady, wide shot. Include the pitch, the throw and a few seconds after the play. Short clips work best.</p>
+</div></aside></div>
+<div id="error" role="alert"></div></section>
+<section id="busy" hidden class="card"><div class="kicker">ANALYZING VIDEO</div><h2 id="stage" aria-live="polite"></h2><progress id="progress" max="100"></progress><p id="pct"></p><p>Keep this tab open. A sleeping server may take a minute to start.</p></section>
+<section id="result" hidden>
+<div class="row title"><div><div class="kicker">PLAY REVIEW</div><h2 id="name"></h2></div><button class="secondary" id="again">＋ New clip</button></div>
+<div class="grid"><div><div class="player card"><video id="video" controls playsinline preload="metadata"></video>
+<div class="row tools"><div class="switch"><button id="tracked" aria-pressed="true">Overlay</button><button id="source" aria-pressed="false">Original</button></div>
+<div><button id="prev" title="Previous frame">−1 frame</button><button id="next" title="Next frame">+1 frame</button></div></div></div>
+<div class="row downloads"><a id="export" class="primary">↓ &nbsp; Export MP4</a><a id="json" class="secondary">Tracking JSON</a><button class="text" id="remove">Delete clip</button></div></div>
+<aside class="card review"><h2>Play by play</h2><p id="stats"></p><div id="list"></div><small>Choose an event to replay it. Directions are relative to the camera.</small></aside></div>
+<p id="context"></p><div class="legend"><span>● &nbsp; Detected</span><span>● &nbsp; Projected</span>Times show tracked segments. Safe and out calls need review.</div>
+</section></main>
+<footer class="wrap">DiamondTrace · Temporary processing on Render · Download before leaving. Replays expire 30 minutes after processing or earlier if the service restarts. Upload footage only with permission.</footer></body></html>
