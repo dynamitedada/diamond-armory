@@ -36,7 +36,7 @@ main,nav,footer{width:min(1120px,92%);margin:auto}nav,header,.row,.split,.tabs{d
 #teamQuery::placeholder{color:#465e62;opacity:1}
 #trends #teamClear{border:0;background:none;color:#18363b;padding:0;width:44px;height:44px;font-size:26px;flex:none}
 #teamList{position:absolute;z-index:20;top:calc(100% + 6px);left:0;background:#10282f;color:white;border:1px solid #567677;width:100%;max-height:min(340px,48vh);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 16px 45px #0009}
-#teamList [role=option],.teamHint{padding:11px 14px;border-bottom:1px solid #34515a;font-size:15px;overflow-wrap:anywhere}#teamList [role=option]{cursor:pointer}#teamList [role=option]:hover,#teamList [aria-selected=true]{background:#244d45;color:var(--lime)}#teamList small{display:block;font:13px/1.5 system-ui;color:#bed1d4;letter-spacing:0;text-transform:none}.teamHint{color:#a6bdbf;font-size:13px}#teamReport{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;padding:11px 14px;background:#102e31;border-left:3px solid var(--lime);font-size:14px;overflow-wrap:anywhere}#teamReport:empty{display:none}#trends #teamReport button{margin-left:auto;padding:5px 9px}.teamSource{margin-top:9px;font-size:14px;color:var(--muted)}#trends .teamSource a{margin-right:12px}#hosts .teamGame{font-size:14px;color:var(--lime)}#teamReport strong{font-size:20px;color:var(--lime)}
+#teamList [role=option],.teamHint{padding:11px 14px;border-bottom:1px solid #34515a;font-size:15px;overflow-wrap:anywhere}#teamList [role=option]{cursor:pointer}#teamList [role=option]:hover,#teamList [aria-selected=true]{background:#244d45;color:var(--lime)}#teamList small{display:block;font:13px/1.5 system-ui;color:#bed1d4;letter-spacing:0;text-transform:none}.teamHint{color:#a6bdbf;font-size:13px}#teamReport{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;padding:11px 14px;background:#102e31;border-left:3px solid var(--lime);font-size:14px;overflow-wrap:anywhere}#teamReport:empty{display:none}#teamReport select{max-width:100%;min-width:0}#trends #teamReport button{margin-left:auto;padding:5px 9px}.teamSource{margin-top:9px;font-size:14px;color:var(--muted)}#trends .teamSource a{margin-right:12px}#hosts .teamGame{font-size:14px;color:var(--lime)}#teamReport strong{font-size:20px;color:var(--lime)}
 #placeForm input{background:#10282f;color:#eef5f3;border:1px solid #658084;border-radius:3px;font-size:16px;width:min(100%,260px)}
 #placeForm input::placeholder{color:#bed1d4}
 #placeForm{border-top:1px solid var(--rule);margin-top:16px;max-width:480px;padding:12px 0 0}
@@ -418,31 +418,80 @@ function indexGames(data){
         let age=Number(division?.match(/\b(\d{1,2})\s*U\b/i)?.[1]||name.match(/\b(\d{1,2})\s*U\b/i)?.[1])||0;
         const id=historyKey(name,age),teamId=row[12+side]||0;
         if(!key)continue;
-        if(!gameLogs.has(id))gameLogs.set(id,{key,name,age,books:new Map()});
+        if(!gameLogs.has(id))gameLogs.set(id,{age,books:new Map(),ids:new Set()});
         const profile=i=>historyProfile(events[k].org,book.profiles?.[row[2]+':'+row[7+i]],row[12+i]);
         const teamURL=profile(side),opponentURL=profile(1-side);
         let club=gameLogs.get(id),bookId=JSON.stringify([k,teamId,division,key]);
-        if(!club.books.has(bookId))club.books.set(bookId,{k,teamId,teamURL,division,games:[]});
+        if(!club.books.has(bookId))club.books.set(bookId,{k,name,key,teamId,teamURL,division,games:[]});
+        if(teamId)club.ids.add(teamId);
         club.books.get(bookId).games.push({date,time,stage,park,venue,field,opponentURL,opponent:side?a:b,us:row[9+side],them:row[10-side],url})
       }
     }
   }
-  for(let club of gameLogs.values()){
-    let logs=[...club.books.values()].sort((a,b)=>b.games.at(-1).date.localeCompare(a.games.at(-1).date));
-    club.logs=logs;delete club.books;
-    const past=logs.find(x=>!up(x.k));
-    if(past)pastTeams.push({name:club.name,key:club.key,age:club.age,k:past.k,past:true})
+  // An incoming registration with a known ID must not inherit a different team's games.
+  for(const t of teamRows){
+    const club=gameLogs.get(historyKey(t.name,t.age));
+    if(!club||events[t.k].org!=='USSSA')continue;
+    const id=listedTeamId(t);
+    if(id)club.ids.add(id)
   }
+  for(const club of gameLogs.values()){
+    const logs=[...club.books.values()].sort((a,b)=>b.games.at(-1).date.localeCompare(a.games.at(-1).date));
+    delete club.books;
+    const counts=new Map();
+    for(const log of logs)counts.set(log.k,(counts.get(log.k)||0)+1);
+    club.split=club.ids.size>1||counts.size!==logs.length;
+    club.records=new Map();
+    // Only split ambiguous searches. Keep each organizer's links and scores together.
+    for(const log of logs){
+      let record='';
+      if(club.split){
+        record=log.teamId?'u'+log.teamId:'other';
+        if(counts.get(log.k)>1&&!log.teamId)record=log.k+'-'+log.key+'-'+teamKey(log.division);
+      }
+      if(!club.records.has(record))club.records.set(record,[]);
+      club.records.get(record).push(log)
+    }
+    for(const [record,books] of club.records){
+      const latest=books[0];
+      pastTeams.push({name:latest.name,key:latest.key,age:club.age,k:latest.k,past:true,record,division:latest.division})
+    }
+  }
+}
+function listedTeamId(t){
+  if(!t.k||t.past||t.scheduledOnly||events[t.k]?.org!=='USSSA')return 0;
+  const id=teamFeed[t.k]?.teamIds?.[t.age+':'+t.name]||entryFor(t)?.id;
+  return Number.isSafeInteger(id)&&id>0?id:0
+}
+// Prefer the official ID. If unavailable, a full name (including the position
+// of the age label) can resolve a collision only when it identifies one record.
+function teamRecord(team){
+  if(team.record)return team.record;
+  const club=gameLogs.get(historyKey(team.name,team.age));
+  if(!club?.split)return '';
+  const id=listedTeamId(team);
+  if(id)return 'u'+id;
+  const key=team.key||teamKey(team.name);
+  const exact=[...club.records].filter(([,books])=>books.some(log=>log.key===key));
+  if(exact.length===1)return exact[0][0];
+  const org=events[team.k]?.org;
+  const local=exact.filter(([,books])=>books.some(log=>log.key===key&&events[log.k].org===org));
+  return local.length===1?local[0][0]:''
+}
+function searchKey(team){
+  return historyKey(team.name,team.age)+':'+teamRecord(team)
 }
 function previousGames(team,league,active=false){
   if(!team)return [];
-  const logs=(gameLogs.get(historyKey(team.name,team.age))?.logs||[]).filter(x=>up(x.k)===active);
-  const ids=new Set(logs.map(x=>x.teamId).filter(Boolean));
-  if(!logs.length)return [];
-  const registered=new Set(teamRows.filter(t=>historyKey(t.name,t.age)===historyKey(team.name,team.age)&&events[t.k].org==='USSSA').map(t=>entryFor(t)?.id).filter(Boolean).map(Number));
-  const matches=logs.filter(x=>(league==='All'||events[x.k].org===league)&&(!x.teamId||(registered.size?registered.has(x.teamId):ids.size===1)));
-  // Two clubs with identical names in different divisions cannot be resolved safely.
-  return matches.filter(x=>matches.filter(y=>y.k===x.k).length===1)
+  const club=gameLogs.get(historyKey(team.name,team.age));
+  const logs=club?.records.get(teamRecord(team))||[];
+  return logs.filter(x=>up(x.k)===active&&(league==='All'||events[x.k].org===league))
+}
+function recordLabel(t){
+  const ref=teamRecord(t);
+  if(!ref)return '';
+  const log=gameLogs.get(historyKey(t.name,t.age))?.records.get(ref)?.[0];
+  return log?[log.division,stamp(log.k),events[log.k].name,log.teamId?'USSSA #'+log.teamId:''].filter(Boolean).join(' · '):''
 }
 function logRecord(log){
   let w=0,l=0,t=0;
@@ -511,20 +560,20 @@ let words=input.replace(/(\d{1,2})\s+u\b/ig,'$1u').toLowerCase().trim().split(/\
 for(let t of (q.length>=2?teamRows.concat(pastTeams):teamRows)){
 let hay=t.key+(t.age?t.age+'u':'')+(!t.past&&entryFor(t)?.code.toLowerCase()||'');
 if(!words.every(w=>hay.includes(w)))continue;
-let id=historyKey(t.name,t.age),row=unique.get(id);
+let id=searchKey(t),row=unique.get(id);
 if(!row){
 row={...t,rank:t.key===q?3:t.key.startsWith(q)?2:1,keys:new Set()};unique.set(id,row)
 }
 if(!t.past||row.past)row.keys.add(t.k)
 }
-return Array.from(unique.values()).sort((a,b)=>b.rank-a.rank||Number(!!a.past)-Number(!!b.past)||a.name.localeCompare(b.name)||a.age-b.age)
+return Array.from(unique.values()).sort((a,b)=>b.rank-a.rank||Number(!!a.past)-Number(!!b.past)||a.name.localeCompare(b.name)||a.age-b.age||day(b.k)-day(a.k))
 }
 function teamMatches(profile){
 let text=(profile.team||'').replace(/\s(\d{1,2})\s*$/,' $1U'),q=clubKey(text),age=profile.age||Number(text.match(/\b(\d{1,2})\s*u\b/i)?.[1])||0;
 if(!chosenTeam&&q.length<2)return [];
-let found=new Map();
+let found=new Map(),target=chosenTeam&&searchKey(chosenTeam);
 for(let t of teamRows){
-let rank=chosenTeam?Number(t.alias===clubKey(chosenTeam.name)&&t.age===chosenTeam.age)*3:
+let rank=chosenTeam?Number(t.age===chosenTeam.age&&searchKey(t)===target)*3:
 (age&&t.age&&age!==t.age)?0:q===t.alias?2:q.length>=6&&t.alias.startsWith(q)?1:0;
 if(rank&&rank>(found.get(t.k)?.rank||0))found.set(t.k,{...t,rank})
 }
@@ -576,11 +625,23 @@ if(teamFeed[t?.k]?.schedule)return [];
 let games=teamFeed[t?.k]?.assignments;
 return Array.isArray(games)?games.filter(r=>Array.isArray(r)&&typeof r[1]==='string'&&teamKey(r[1])===t.key&&(!t.age||+r[0]===t.age)&&typeof r[3]==='string'):[]
 }
+function findListedTeam(name,age,record=''){
+  const key=teamKey(name);
+  if(!key||record&&!teamLoaded)return null;
+  const choices=teamRows.concat(pastTeams).filter(t=>{
+    if(age&&t.age!==age)return false;
+    if(!record||teamRecord(t)===record)return true;
+    const club=gameLogs.get(historyKey(t.name,t.age));
+    return club&&!club.split&&club.ids.size===1&&record==='u'+[...club.ids][0]
+  });
+  const matches=choices.filter(t=>t.key===key);
+  if(matches.length)return matches[0];
+  if(!age)return null;
+  const aliases=choices.filter(t=>historyKey(t.name,t.age)===historyKey(name,age));
+  return new Set(aliases.map(searchKey)).size===1?aliases[0]:null
+}
 function findTeamFromURL(){
-let key=teamKey(params.get('team')||''),age=Number(params.get('age'));
-const all=teamRows.concat(pastTeams);
-return key&&(all.find(t=>t.key===key&&(!age||age===t.age))||
-  (age&&all.find(t=>historyKey(t.name,t.age)===historyKey(params.get('team'),age))))||null
+  return findListedTeam(params.get('team')||'',Number(params.get('age')),params.get('record')||'')
 }
 chosenTeam=findTeamFromURL();
 async function loadTeams(){
@@ -805,8 +866,8 @@ const miles=x=>x<1?'&lt;1 mi':Math.round(x)+' mi',place=$('place'),form=$('place
 const teamInput=$('teamQuery'),teamList=$('teamList'),clearTeam=$('teamClear');
 let choices=[],cursor=-1,ignoreDeepLink=false;
 const quickKey='fv-team-shortcuts-v1',quick=$('quickTeams'),note=$('quickNote');
-const sameClub=(a,b)=>a&&b&&historyKey(a.name,a.age)===historyKey(b.name,b.age);
-const compact=t=>({name:t.name,age:t.age});
+const sameClub=(a,b)=>a&&b&&searchKey(a)===searchKey(b);
+const compact=t=>({name:t.name,age:t.age,record:teamRecord(t)||undefined});
 let stars=[],recent=[],shortcuts=[],saveFailed=false;
 try{
   const saved=JSON.parse(localStorage.getItem(quickKey));
@@ -835,7 +896,7 @@ function drawClubs(){
     stars.length?'':'Star a team to open it automatically next time.'
 }
 function resolveClub(t){
-  return teamRows.concat(pastTeams).find(r=>sameClub(r,t))
+  return findListedTeam(t.name,t.age,t.record)
 }
 quick.onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
@@ -872,7 +933,7 @@ if(otherDivision)allOptions=suggestTeams(input.replace(/\b\d{1,2}\s*u\b/ig,'')).
 choices=allOptions.slice(0,50);cursor=-1;
 clearTeam.hidden=!teamInput.value&&!chosenTeam;
 teamInput.removeAttribute('aria-activedescendant');
-teamList.innerHTML=(otherDivision&&choices.length?'<div class="teamHint">No exact age match. Select a different division below.</div>':'')+choices.map((t,i)=>'<div role="option" aria-selected="false" id="club'+i+'" data-club="'+i+'"><b>'+esc(teamTitle(t))+'</b><small>'+(t.past?'Past · ':'')+esc(events[t.k].org)+' · '+stamp(t.k)+(t.keys.size>1?' · +'+(t.keys.size-1)+' more':'')+'</small></div>').join('')+'<div class="teamHint">'+(!choices.length?'No matching team found. Try a shorter name.':allOptions.length>choices.length?'First 50 matches · Keep typing to narrow them down.':'Listed teams · '+(teamThrough?'Checked '+teamThrough:'Saved list'))+'</div>';
+teamList.innerHTML=(otherDivision&&choices.length?'<div class="teamHint">No exact age match. Select a different division below.</div>':'')+choices.map((t,i)=>'<div role="option" aria-selected="false" id="club'+i+'" data-club="'+i+'"><b>'+esc(teamTitle(t))+'</b><small>'+(t.past?(up(t.k)?'Scores · ':'Past · '):'')+esc(events[t.k].org)+' · '+esc(t.record?recordLabel(t):stamp(t.k))+(t.keys.size>1?' · +'+(t.keys.size-1)+' more':'')+'</small></div>').join('')+'<div class="teamHint">'+(!choices.length?'No matching team found. Try a shorter name.':allOptions.length>choices.length?'First 50 matches · Keep typing to narrow them down.':'Listed teams · '+(teamThrough?'Checked '+teamThrough:'Saved list'))+'</div>';
 teamList.hidden=false;teamList.scrollTop=0;teamInput.setAttribute('aria-expanded','true')
 }
 teamInput.value=chosenTeam?teamTitle(chosenTeam):'';clearTeam.hidden=!chosenTeam;
@@ -912,7 +973,8 @@ let matchMap=new Map(matches.map(m=>[m.k,m]));
 let profileTeam=matches.find(t=>(!prefs.age||+prefs.age===t.age)&&historyKey(t.name,t.age)===historyKey(prefs.team||'',t.age));
 let club=chosenTeam||profileTeam,logs=previousGames(club,league),last=logs[0];
 let past=logs.find(log=>log.k===historyChoice);if(teamLoaded&&!past)historyChoice='';
-let focused=!!chosenTeam&&matches.length>0;
+let scores=chosenTeam?currentScores(chosenTeam,league):'';
+let focused=!!chosenTeam&&(matches.length>0||!!scores);
 const forTeam=focused||!!(chosenTeam&&last);
 if(forTeam&&eventResults.parentElement!==$('trends'))$('trends').append(eventResults);
 if(!forTeam&&directory.nextElementSibling!==eventResults)directory.after(eventResults);
@@ -923,9 +985,21 @@ if(forTeam&&report.parentElement!==heading)heading.insertBefore(report,$('switch
 if(!forTeam&&report.parentElement!==$('trends'))$('trends').append(report);
 let rows=nearby(pos,league,matchMap,forTeam);
 let details=chosenTeam?(matches.length?matches.length+' upcoming tournament'+(matches.length===1?'':'s')+' · All distances':(league==='All'?'No upcoming list match.':'No team match for '+league+'.')+(last?'':' Browse nearby events under Find your field.')):'';
-$('teamReport').innerHTML=chosenTeam?(forTeam?'':'<strong class="lime">'+esc(teamTitle(chosenTeam))+'</strong>')+'<span>'+esc(details)+'</span>'+(last?'<button type="button" id="openGames">Previous tournament ↓</button>':teamLoaded?'<span>No past results found'+(league==='All'?'':' for '+esc(league))+'.</span>':'')+'<button type="button" id="removeTeam">Clear team ×</button>':'';
-$("postedGames").innerHTML=chosenTeam?schedulePanel(matches)+currentScores(chosenTeam,league):"";
-if(chosenTeam)$('removeTeam').onclick=()=>chooseTeam(null);
+$('teamReport').innerHTML=chosenTeam?(forTeam?'':'<strong class="lime">'+esc(teamTitle(chosenTeam))+'</strong>')+'<span>'+esc(details)+'</span>'+(last?'<button type="button" id="openGames">Previous tournament ↓</button>':teamLoaded?'<span class="noHistory">No past results found'+(league==='All'?'':' for '+esc(league))+'.</span>':'')+'<button type="button" id="removeTeam">Clear team ×</button>':'';
+$("postedGames").innerHTML=chosenTeam?schedulePanel(matches)+scores:"";
+if(chosenTeam){
+  $('removeTeam').onclick=()=>chooseTeam(null);
+  const clubKeyAge=historyKey(chosenTeam.name,chosenTeam.age);
+  if(gameLogs.get(clubKeyAge)?.split&&!teamRecord(chosenTeam)){
+    const options=pastTeams.filter(t=>historyKey(t.name,t.age)===clubKeyAge&&(league==='All'||events[t.k].org===league));
+    const pick=document.createElement('select');
+    pick.setAttribute('aria-label','Choose a team record');
+    pick.add(new Option('Multiple teams · Choose results',''));
+    options.forEach((t,i)=>pick.add(new Option(recordLabel(t),String(i))));
+    pick.onchange=()=>{if(pick.value!=='')chooseTeam(options[+pick.value])};
+    if(options.length)report.querySelector('.noHistory')?.replaceWith(pick)
+  }
+}
 
 if(lastLeague!==league){selectedPark='';explicitEvent=false;selected='';lastLeague=league;track.scrollLeft=0}
 loc.textContent=message||(pos?mode:'All regions');
@@ -1037,7 +1111,7 @@ let refresh=trending();function results(){
 let q=normalize($('q').value),source=$('source').value,area=$('area').value,w=$('when').value,shown=0;
 $('feature').innerHTML=ev?'<small>'+events[ev].org+' · '+stamp(ev)+'</small><h3>'+events[ev].name+'</h3>'+ext(events[ev].url,'Organizer venue list')+' &nbsp; <a href="?">Close event ×</a>':'';refresh();
 for(let b of $('filters').children)b.setAttribute('aria-pressed',b.textContent===league);
-let query=new URLSearchParams();for(let k of ['q','area','when','source'])if($(k).value)query.set(k,$(k).value);if(league!=='All')query.set('org',league);if(ev)query.set('event',ev);if(chosenTeam){query.set('team',chosenTeam.name);if(chosenTeam.age)query.set('age',chosenTeam.age)}
+let query=new URLSearchParams();for(let k of ['q','area','when','source'])if($(k).value)query.set(k,$(k).value);if(league!=='All')query.set('org',league);if(ev)query.set('event',ev);if(chosenTeam){query.set('team',chosenTeam.name);if(chosenTeam.age)query.set('age',chosenTeam.age);if(teamRecord(chosenTeam))query.set('record',teamRecord(chosenTeam))}
 if(historyChoice)query.set('history',historyChoice);
 history.replaceState(null,'',location.pathname+(query.size?'?'+query:''));
 let list=[];
