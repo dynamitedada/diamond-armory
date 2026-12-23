@@ -340,6 +340,42 @@
           "source": "https://www.si.com/high-school/stats/california/baseball/games/7020881-palisades-vs-mira-costa"
         }
       ]
+    },
+    "wilmington/banning-pilots": {
+      "checked": "2026-12-22",
+      "games": [
+        {
+          "date": "2026-12-19",
+          "opponent": "@ Kennedy",
+          "time": "10:00am",
+          "result": "",
+          "source": "https://banninghs.lausd.org/apps/events/2026/12/19/64323729/?REC_ID=64323729&id=8"
+        }
+      ]
+    },
+    "sherman-oaks/notre-dame-so-knights": {
+      "checked": "2026-12-22",
+      "games": [
+        {
+          "date": "2026-12-19",
+          "opponent": "vs Camarillo",
+          "time": "10:00am",
+          "result": "",
+          "source": "https://www.nfhsnetwork.com/events/notre-dame-high-school-sherman-oaks-sherman-oaks-ca/gam137dcb4f54"
+        }
+      ]
+    },
+    "camarillo/camarillo-scorpions": {
+      "checked": "2026-12-22",
+      "games": [
+        {
+          "date": "2026-12-19",
+          "opponent": "@ Notre Dame (SO)",
+          "time": "10:00am",
+          "result": "",
+          "source": "https://www.nfhsnetwork.com/events/notre-dame-high-school-sherman-oaks-sherman-oaks-ca/gam137dcb4f54"
+        }
+      ]
     }
   }
 }
