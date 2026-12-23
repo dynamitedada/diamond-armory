@@ -330,14 +330,47 @@
       ]
     },
     "manhattan-beach/mira-costa-mustangs": {
-      "checked": "2026-12-22",
+      "checked": "2026-12-23",
       "games": [
+        {
+          "date": "2027-02-12",
+          "opponent": "vs Valencia",
+          "time": "3:00pm",
+          "result": "",
+          "source": "https://www.miracostabaseball.com/_files/ugd/8b3864_977799b5bd4d478fa4a12ffeb565e28c.pdf"
+        },
+        {
+          "date": "2027-02-20",
+          "opponent": "vs Crossroads",
+          "time": "10:00am",
+          "result": "",
+          "source": "https://www.miracostabaseball.com/_files/ugd/8b3864_977799b5bd4d478fa4a12ffeb565e28c.pdf",
+          "replaces": [
+            "2027-02-23",
+            "vs Crossroads",
+            "TBA"
+          ]
+        },
+        {
+          "date": "2027-02-25",
+          "opponent": "vs Wiseburn- Da Vinci",
+          "time": "3:00pm",
+          "result": "",
+          "source": "https://www.miracostabaseball.com/_files/ugd/8b3864_977799b5bd4d478fa4a12ffeb565e28c.pdf"
+        },
         {
           "date": "2027-03-10",
           "opponent": "vs Palisades",
           "time": "TBA",
           "result": "",
           "source": "https://www.si.com/high-school/stats/california/baseball/games/7020881-palisades-vs-mira-costa"
+        },
+        {
+          "date": "2027-04-08",
+          "opponent": "vs Capistrano Valley",
+          "time": "11:00am",
+          "result": "",
+          "source": "https://www.miracostabaseball.com/_files/ugd/8b3864_977799b5bd4d478fa4a12ffeb565e28c.pdf"
         }
       ]
     },
@@ -386,6 +419,128 @@
           "time": "TBA",
           "result": "",
           "source": "https://www.si.com/high-school/stats/california/baseball/games/7288877-bonita-vista-vs-la-jolla-country-day"
+        }
+      ]
+    },
+    "cerritos/valley-christian-defenders": {
+      "checked": "2026-12-23",
+      "games": [
+        {
+          "date": "2027-02-08",
+          "opponent": "@ St. Anthony",
+          "time": "3:00pm",
+          "result": "",
+          "source": "https://www.maxpreps.com/ca/cerritos/valley-christian-defenders/baseball/schedule/"
+        },
+        {
+          "date": "2027-02-11",
+          "opponent": "vs Milken",
+          "time": "6:00pm",
+          "result": "",
+          "source": "https://www.maxpreps.com/ca/cerritos/valley-christian-defenders/baseball/"
+        },
+        {
+          "date": "2027-02-17",
+          "opponent": "@ Troy",
+          "time": "3:00pm",
+          "result": "",
+          "source": "https://www.maxpreps.com/ca/cerritos/valley-christian-defenders/baseball/"
+        },
+        {
+          "date": "2027-02-19",
+          "opponent": "vs Paramount",
+          "time": "6:30pm",
+          "result": "",
+          "source": "https://www.maxpreps.com/ca/cerritos/valley-christian-defenders/baseball/schedule/"
+        },
+        {
+          "date": "2027-02-27",
+          "opponent": "vs South Gate",
+          "time": "6:00pm",
+          "result": "",
+          "source": "https://www.maxpreps.com/ca/cerritos/valley-christian-defenders/baseball/schedule/"
+        },
+        {
+          "date": "2027-03-12",
+          "opponent": "@ Whittier Christian",
+          "time": "3:30pm",
+          "result": "",
+          "source": "https://www.maxpreps.com/ca/cerritos/valley-christian-defenders/baseball/schedule/"
+        },
+        {
+          "date": "2027-04-06",
+          "opponent": "@ Segerstrom",
+          "time": "3:15pm",
+          "result": "",
+          "source": "https://www.maxpreps.com/ca/cerritos/valley-christian-defenders/baseball/schedule/"
+        },
+        {
+          "date": "2027-04-09",
+          "opponent": "vs Whittier",
+          "time": "6:00pm",
+          "result": "",
+          "source": "https://www.maxpreps.com/ca/cerritos/valley-christian-defenders/baseball/schedule/"
+        }
+      ]
+    },
+    "el-segundo/el-segundo-eagles": {
+      "checked": "2026-12-23",
+      "games": [
+        {
+          "date": "2027-03-05",
+          "opponent": "vs St. Bernard",
+          "time": "3:30pm",
+          "result": "",
+          "source": "https://www.maxpreps.com/ca/el-segundo/el-segundo-eagles/baseball/schedule/"
+        },
+        {
+          "date": "2027-03-12",
+          "opponent": "@ Palos Verdes",
+          "time": "3:15pm",
+          "result": "",
+          "source": "https://www.maxpreps.com/ca/el-segundo/el-segundo-eagles/baseball/schedule/"
+        },
+        {
+          "date": "2027-03-19",
+          "opponent": "vs Torrance",
+          "time": "3:15pm",
+          "result": "",
+          "source": "https://www.maxpreps.com/ca/el-segundo/el-segundo-eagles/baseball/schedule/"
+        },
+        {
+          "date": "2027-03-20",
+          "opponent": "@ Santa Monica",
+          "time": "10:00am",
+          "result": "",
+          "source": "https://www.maxpreps.com/ca/el-segundo/el-segundo-eagles/baseball/schedule/"
+        },
+        {
+          "date": "2027-03-26",
+          "opponent": "vs Culver City",
+          "time": "6:00pm",
+          "result": "",
+          "source": "https://www.maxpreps.com/ca/el-segundo/el-segundo-eagles/baseball/schedule/"
+        },
+        {
+          "date": "2027-04-14",
+          "opponent": "vs Palos Verdes",
+          "time": "TBA",
+          "result": "",
+          "source": "https://www.maxpreps.com/ca/el-segundo/el-segundo-eagles/baseball/schedule/"
+        },
+        {
+          "date": "2027-04-16",
+          "opponent": "@ Palos Verdes",
+          "time": "3:15pm",
+          "result": "",
+          "source": "https://www.maxpreps.com/ca/el-segundo/el-segundo-eagles/baseball/schedule/"
+        },
+        {
+          "date": "2027-04-28",
+          "opponent": "vs Torrance",
+          "time": "3:15pm",
+          "result": "",
+          "source": "https://www.maxpreps.com/ca/el-segundo/el-segundo-eagles/baseball/schedule/"
         }
       ]
     }
