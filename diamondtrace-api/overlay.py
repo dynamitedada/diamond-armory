@@ -32,7 +32,7 @@ def _font(size, heavy=False):
 
 
 @lru_cache(maxsize=128)
-def _card(width, title, state, clock):
+def _card(width, title, state, clock, speed):
     s = width / 1280
     def q(x):
         return round(s*x)
@@ -45,13 +45,14 @@ def _card(width, title, state, clock):
     def write(x,y,text,size,color,heavy=False,anchor='lm'):
         d.text((q(x),q(y)), text, font=_font(max(8,q(size)),heavy), fill=color,anchor=anchor)
     write(41,21,'DIAMONDTRACE',15,white,True)
-    write(174,21,'AUTO ESTIMATE',14,teal,True)
+    write(205,21,'AUTO ESTIMATE',14,teal,True)
     d.line((q(18),q(35),q(515),q(35)),fill='#3b4957',width=max(1,q(1)))
     font_size = 23
     while font_size > 11 and _font(q(font_size),True).getlength(title) > q(492):
         font_size -= 1
     write(18,54,title,font_size,white,True)
-    write(18,79,'IMAGE SPEED   /   PIXELS PER SECOND',14,gray)
+    write(18,79,'IMAGE SPEED',14,gray)
+    write(145,79,speed,16,'#ffce53',True)
     d.line((q(530),q(14),q(530),q(82)), fill='#3b4957',width=max(1,q(1)))
     write(600,28,state,15,accent,True,'mm')
     write(600,60,clock,28,white,True,'mm')
@@ -114,22 +115,19 @@ class Overlay:
                 if target is not frame:
                     alpha = (1.2-since_end)/.75
                     cv2.addWeighted(target,alpha,frame,1-alpha,0,dst=frame)
-        box,alpha = _card(self.w,title,state,clock)
-        h,w = box.shape[:2]
-        x = round(self.w*.02)
-        y = x if self.top else self.h-h-x
-        roi = frame[y:y+h,x:x+w]
-        roi[:] = roi*alpha + box
+        speed_text = 'Unavailable'
         if current and since_end<1.2:
             frames=sorted(points)
             near=[k for k in frames if min(f,end)-5<=k<=min(f,end)+1]
             if len(near)>1:
                 speed=np.linalg.norm(np.subtract(points[near[-1]],points[near[0]]))*self.fps/(near[-1]-near[0])
-                text=f"{speed:.0f} px/s"
-                xx=max(12,min(self.w-175,x+25))
-                yy=max(50,min(self.h-65,y-32))
-                cv2.rectangle(frame,(xx-6,yy-24),(xx+132,yy+8),(29,16,6),-1)
-                cv2.putText(frame,text,(xx,yy),cv2.FONT_HERSHEY_SIMPLEX,.64,(80,214,255),2,cv2.LINE_AA)
+                speed_text=f"{speed:.0f} px/s"
+        box,alpha = _card(self.w,title,state,clock,speed_text)
+        h,w = box.shape[:2]
+        x = round(self.w*.02)
+        y = x if self.top else self.h-h-x
+        roi = frame[y:y+h,x:x+w]
+        roi[:] = roi*alpha + box
         return frame
 
 
