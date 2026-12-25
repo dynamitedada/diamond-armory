@@ -543,6 +543,42 @@
           "source": "https://www.maxpreps.com/ca/el-segundo/el-segundo-eagles/baseball/schedule/"
         }
       ]
+    },
+    "oceanside/oceanside-pirates": {
+      "checked": "2026-12-25",
+      "games": [
+        {
+          "date": "2026-12-23",
+          "opponent": "@ Vista",
+          "time": "TBA",
+          "result": "L 4-5",
+          "source": "https://www.si.com/high-school/stats/california/baseball/games/6986563-oceanside-vs-vista"
+        }
+      ]
+    },
+    "chula-vista/eastlake-titans": {
+      "checked": "2026-12-25",
+      "games": [
+        {
+          "date": "2027-01-02",
+          "opponent": "@ Rancho Bernardo",
+          "time": "TBA",
+          "result": "",
+          "source": "https://www.si.com/high-school/stats/california/baseball/games/6750736-eastlake-vs-rancho-bernardo"
+        }
+      ]
+    },
+    "san-diego/rancho-bernardo-broncos": {
+      "checked": "2026-12-25",
+      "games": [
+        {
+          "date": "2027-01-02",
+          "opponent": "vs Eastlake",
+          "time": "TBA",
+          "result": "",
+          "source": "https://www.si.com/high-school/stats/california/baseball/games/6750736-eastlake-vs-rancho-bernardo"
+        }
+      ]
     }
   }
 }
