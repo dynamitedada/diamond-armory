@@ -387,7 +387,7 @@
       ]
     },
     "sherman-oaks/notre-dame-so-knights": {
-      "checked": "2026-12-22",
+      "checked": "2026-12-26",
       "games": [
         {
           "date": "2026-12-19",
@@ -395,6 +395,13 @@
           "time": "10:00am",
           "result": "",
           "source": "https://www.nfhsnetwork.com/events/notre-dame-high-school-sherman-oaks-sherman-oaks-ca/gam137dcb4f54"
+        },
+        {
+          "date": "2027-01-09",
+          "opponent": "vs Mater Dei",
+          "time": "10:00am",
+          "result": "",
+          "source": "https://www.nfhsnetwork.com/events/notre-dame-high-school-sherman-oaks-sherman-oaks-ca/gam274a9f7061"
         }
       ]
     },
@@ -577,6 +584,18 @@
           "time": "TBA",
           "result": "",
           "source": "https://www.si.com/high-school/stats/california/baseball/games/6750736-eastlake-vs-rancho-bernardo"
+        }
+      ]
+    },
+    "santa-ana/mater-dei-monarchs": {
+      "checked": "2026-12-26",
+      "games": [
+        {
+          "date": "2027-01-09",
+          "opponent": "@ Notre Dame (SO)",
+          "time": "10:00am",
+          "result": "",
+          "source": "https://www.nfhsnetwork.com/events/notre-dame-high-school-sherman-oaks-sherman-oaks-ca/gam274a9f7061"
         }
       ]
     }
