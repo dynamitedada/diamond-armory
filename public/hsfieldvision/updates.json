@@ -330,8 +330,15 @@
       ]
     },
     "manhattan-beach/mira-costa-mustangs": {
-      "checked": "2026-12-23",
+      "checked": "2026-12-27",
       "games": [
+        {
+          "date": "2027-01-09",
+          "opponent": "vs Santa Margarita",
+          "time": "10:00am",
+          "result": "",
+          "source": "https://www.miracostabaseball.com/_files/ugd/8b3864_04fc10d836cb4d3ebe1075c85138b106.pdf"
+        },
         {
           "date": "2027-02-12",
           "opponent": "vs Valencia",
@@ -620,6 +627,42 @@
           "time": "10:00am",
           "result": "",
           "source": "https://valenciahighschoolbaseball.org/events/varsity-2027-01-09-granada-hills"
+        }
+      ]
+    },
+    "rancho-santa-margarita/santa-margarita-eagles": {
+      "checked": "2026-12-27",
+      "games": [
+        {
+          "date": "2027-01-09",
+          "opponent": "@ Mira Costa",
+          "time": "10:00am",
+          "result": "",
+          "source": "https://www.miracostabaseball.com/_files/ugd/8b3864_04fc10d836cb4d3ebe1075c85138b106.pdf"
+        }
+      ]
+    },
+    "el-cajon/granite-hills-eagles": {
+      "checked": "2026-12-27",
+      "games": [
+        {
+          "date": "2027-01-09",
+          "opponent": "vs La Costa Canyon",
+          "time": "10:30am",
+          "result": "",
+          "source": "https://granitehillsbaseball.netlify.app/schedule"
+        }
+      ]
+    },
+    "carlsbad/la-costa-canyon-mavericks": {
+      "checked": "2026-12-27",
+      "games": [
+        {
+          "date": "2027-01-09",
+          "opponent": "@ Granite Hills",
+          "time": "10:30am",
+          "result": "",
+          "source": "https://granitehillsbaseball.netlify.app/schedule"
         }
       ]
     }
