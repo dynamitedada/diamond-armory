@@ -598,6 +598,30 @@
           "source": "https://www.nfhsnetwork.com/events/notre-dame-high-school-sherman-oaks-sherman-oaks-ca/gam274a9f7061"
         }
       ]
+    },
+    "valencia/valencia-vikings": {
+      "checked": "2026-12-26",
+      "games": [
+        {
+          "date": "2027-01-09",
+          "opponent": "vs Granada Hills",
+          "time": "10:00am",
+          "result": "",
+          "source": "https://valenciahighschoolbaseball.org/events/varsity-2027-01-09-granada-hills"
+        }
+      ]
+    },
+    "granada-hills/granada-hills-charter-highlanders": {
+      "checked": "2026-12-26",
+      "games": [
+        {
+          "date": "2027-01-09",
+          "opponent": "@ Valencia",
+          "time": "10:00am",
+          "result": "",
+          "source": "https://valenciahighschoolbaseball.org/events/varsity-2027-01-09-granada-hills"
+        }
+      ]
     }
   }
 }
