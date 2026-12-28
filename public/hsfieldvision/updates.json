@@ -665,6 +665,30 @@
           "source": "https://granitehillsbaseball.netlify.app/schedule"
         }
       ]
+    },
+    "newport-beach/corona-del-mar-sea-kings": {
+      "checked": "2026-12-28",
+      "games": [
+        {
+          "date": "2027-01-07",
+          "opponent": "vs Dana Hills",
+          "time": "2:30pm",
+          "result": "",
+          "source": "https://cdmbaseball.org/schedules"
+        }
+      ]
+    },
+    "dana-point/dana-hills-dolphins": {
+      "checked": "2026-12-28",
+      "games": [
+        {
+          "date": "2027-01-07",
+          "opponent": "@ Corona del Mar",
+          "time": "2:30pm",
+          "result": "",
+          "source": "https://cdmbaseball.org/schedules"
+        }
+      ]
     }
   }
 }
