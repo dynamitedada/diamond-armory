@@ -330,14 +330,14 @@
       ]
     },
     "manhattan-beach/mira-costa-mustangs": {
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "games": [
         {
           "date": "2027-01-09",
           "opponent": "vs Santa Margarita",
           "time": "10:00am",
           "result": "",
-          "source": "https://www.miracostabaseball.com/_files/ugd/8b3864_04fc10d836cb4d3ebe1075c85138b106.pdf"
+          "source": "https://www.miracostabaseball.com/_files/ugd/8b3864_fc4e001867d54763b7416f302cd857ee.pdf"
         },
         {
           "date": "2027-02-12",
@@ -631,14 +631,14 @@
       ]
     },
     "rancho-santa-margarita/santa-margarita-eagles": {
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "games": [
         {
           "date": "2027-01-09",
           "opponent": "@ Mira Costa",
           "time": "10:00am",
           "result": "",
-          "source": "https://www.miracostabaseball.com/_files/ugd/8b3864_04fc10d836cb4d3ebe1075c85138b106.pdf"
+          "source": "https://www.miracostabaseball.com/_files/ugd/8b3864_fc4e001867d54763b7416f302cd857ee.pdf"
         }
       ]
     },
@@ -687,6 +687,80 @@
           "time": "2:30pm",
           "result": "",
           "source": "https://cdmbaseball.org/schedules"
+        }
+      ]
+    },
+    "san-marcos/mission-hills-grizzlies": {
+      "checked": "2026-12-29",
+      "games": [
+        {
+          "date": "2027-01-02",
+          "opponent": "@ Mt. Carmel",
+          "time": "TBA",
+          "result": "",
+          "source": "https://www.si.com/high-school/stats/california/baseball/games/7052029-mission-hills-vs-mt-carmel"
+        },
+        {
+          "date": "2027-01-07",
+          "opponent": "vs San Marcos",
+          "time": "TBA",
+          "result": "",
+          "source": "https://www.si.com/high-school/stats/california/baseball/games/7070251-san-marcos-vs-mission-hills"
+        },
+        {
+          "date": "2027-01-09",
+          "opponent": "vs Capistrano Valley Christian",
+          "time": "TBA",
+          "result": "",
+          "source": "https://www.si.com/high-school/stats/california/baseball/games/6863067-capistrano-valley-christian-vs-mission-hills"
+        }
+      ]
+    },
+    "san-marcos/san-marcos-knights": {
+      "checked": "2026-12-29",
+      "games": [
+        {
+          "date": "2027-01-07",
+          "opponent": "@ Mission Hills",
+          "time": "TBA",
+          "result": "",
+          "source": "https://www.si.com/high-school/stats/california/baseball/games/7070251-san-marcos-vs-mission-hills"
+        }
+      ]
+    },
+    "san-diego/torrey-pines-falcons": {
+      "checked": "2026-12-29",
+      "games": [
+        {
+          "date": "2027-01-09",
+          "opponent": "@ La Jolla Country Day",
+          "time": "TBA",
+          "result": "",
+          "source": "https://www.si.com/high-school/stats/california/baseball/games/6837874-la-jolla-country-day-vs-torrey-pines"
+        }
+      ]
+    },
+    "garden-grove/pacifica-mariners": {
+      "checked": "2026-12-29",
+      "games": [
+        {
+          "date": "2027-01-12",
+          "opponent": "vs Capistrano Valley",
+          "time": "5:00pm",
+          "result": "",
+          "source": "https://www.pacificamariners.com/apps/events/2027/1/12/55980598/?id=1"
+        }
+      ]
+    },
+    "mission-viejo/capistrano-valley-cougars": {
+      "checked": "2026-12-29",
+      "games": [
+        {
+          "date": "2027-01-12",
+          "opponent": "@ Pacifica",
+          "time": "5:00pm",
+          "result": "",
+          "source": "https://www.pacificamariners.com/apps/events/2027/1/12/55980598/?id=1"
         }
       ]
     }
