@@ -655,7 +655,7 @@
       ]
     },
     "carlsbad/la-costa-canyon-mavericks": {
-      "checked": "2026-12-27",
+      "checked": "2026-12-30",
       "games": [
         {
           "date": "2027-01-09",
@@ -663,6 +663,13 @@
           "time": "10:30am",
           "result": "",
           "source": "https://granitehillsbaseball.netlify.app/schedule"
+        },
+        {
+          "date": "2027-01-02",
+          "opponent": "@ Cathedral Catholic",
+          "time": "9:30am",
+          "result": "",
+          "source": "https://www.cchsdonsathletics.com/schedule/"
         }
       ]
     },
@@ -852,6 +859,18 @@
           "time": "5:00pm",
           "result": "",
           "source": "https://northwoodhighbaseball.org/schedule/"
+        }
+      ]
+    },
+    "san-diego/cathedral-catholic-dons": {
+      "checked": "2026-12-30",
+      "games": [
+        {
+          "date": "2027-01-02",
+          "opponent": "vs La Costa Canyon",
+          "time": "9:30am",
+          "result": "",
+          "source": "https://www.cchsdonsathletics.com/schedule/"
         }
       ]
     }
