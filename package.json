@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "postbuild": "node -e \"require('node:fs').cpSync('dist/baseballvision', 'dist/fieldvision', { recursive: true })\"",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:catalog": "node tests/catalog.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
