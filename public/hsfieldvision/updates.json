@@ -755,7 +755,7 @@
       ]
     },
     "garden-grove/pacifica-mariners": {
-      "checked": "2026-12-29",
+      "checked": "2026-12-31",
       "games": [
         {
           "date": "2027-01-12",
@@ -763,6 +763,13 @@
           "time": "5:00pm",
           "result": "",
           "source": "https://www.pacificamariners.com/apps/events/2027/1/12/55980598/?id=1"
+        },
+        {
+          "date": "2027-01-13",
+          "opponent": "@ JSerra Catholic",
+          "time": "5:00pm",
+          "result": "",
+          "source": "https://www.pacificamariners.com/apps/events/2027/1/13/55980608/?id=1"
         }
       ]
     },
@@ -890,6 +897,18 @@
           "time": "TBA",
           "result": "",
           "source": "https://www.si.com/high-school/stats/california/baseball/games/7006785-carlsbad-vs-oceanside"
+        }
+      ]
+    },
+    "san-juan-capistrano/jserra-catholic-lions": {
+      "checked": "2026-12-31",
+      "games": [
+        {
+          "date": "2027-01-13",
+          "opponent": "vs Pacifica",
+          "time": "5:00pm",
+          "result": "",
+          "source": "https://www.pacificamariners.com/apps/events/2027/1/13/55980608/?id=1"
         }
       ]
     }
