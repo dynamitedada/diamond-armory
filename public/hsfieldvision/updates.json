@@ -559,7 +559,7 @@
       ]
     },
     "oceanside/oceanside-pirates": {
-      "checked": "2026-12-25",
+      "checked": "2026-12-30",
       "games": [
         {
           "date": "2026-12-23",
@@ -567,6 +567,13 @@
           "time": "TBA",
           "result": "L 4-5",
           "source": "https://www.si.com/high-school/stats/california/baseball/games/6986563-oceanside-vs-vista"
+        },
+        {
+          "date": "2027-01-13",
+          "opponent": "vs Carlsbad",
+          "time": "TBA",
+          "result": "",
+          "source": "https://www.si.com/high-school/stats/california/baseball/games/7006785-carlsbad-vs-oceanside"
         }
       ]
     },
@@ -871,6 +878,18 @@
           "time": "9:30am",
           "result": "",
           "source": "https://www.cchsdonsathletics.com/schedule/"
+        }
+      ]
+    },
+    "carlsbad/carlsbad-lancers": {
+      "checked": "2026-12-30",
+      "games": [
+        {
+          "date": "2027-01-13",
+          "opponent": "@ Oceanside",
+          "time": "TBA",
+          "result": "",
+          "source": "https://www.si.com/high-school/stats/california/baseball/games/7006785-carlsbad-vs-oceanside"
         }
       ]
     }
