@@ -911,6 +911,18 @@
           "source": "https://www.pacificamariners.com/apps/events/2027/1/13/55980608/?id=1"
         }
       ]
+    },
+    "san-diego/scripps-ranch-falcons": {
+      "checked": "2026-12-31",
+      "games": [
+        {
+          "date": "2027-01-02",
+          "opponent": "vs Monte Vista (Spring Valley)",
+          "time": "10:30am",
+          "result": "",
+          "source": "https://www.cifsdshome.org/widget/calendar?apply_wp_styles=1&available_event_type_ids%5B0%5D=home&available_event_type_ids%5B1%5D=away&available_event_type_ids%5B2%5D=neutral&available_event_type_ids%5B3%5D=2&available_event_type_ids%5B4%5D=3&available_event_type_ids%5B5%5D=4&available_event_type_ids%5B6%5D=5&event_type_ids%5B0%5D=home&event_type_ids%5B1%5D=away&event_type_ids%5B2%5D=neutral&filters%5B0%5D=year&filters%5B1%5D=sport&filters%5B2%5D=level&filters%5B3%5D=game_type&filters%5B4%5D=opponent&filters%5B5%5D=facility&hide_past_dates=1&layout=top&page=1&school_id=731&view=listYear&year=2026"
+        }
+      ]
     }
   }
 }
