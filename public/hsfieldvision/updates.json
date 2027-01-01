@@ -330,7 +330,7 @@
       ]
     },
     "manhattan-beach/mira-costa-mustangs": {
-      "checked": "2026-12-29",
+      "checked": "2027-01-01",
       "games": [
         {
           "date": "2027-01-09",
@@ -378,6 +378,13 @@
           "time": "11:00am",
           "result": "",
           "source": "https://www.miracostabaseball.com/_files/ugd/8b3864_977799b5bd4d478fa4a12ffeb565e28c.pdf"
+        },
+        {
+          "date": "2027-01-13",
+          "opponent": "@ Mater Dei",
+          "time": "6:00pm",
+          "result": "",
+          "source": "https://www.miracostabaseball.com/_files/ugd/8b3864_04fc10d836cb4d3ebe1075c85138b106.pdf"
         }
       ]
     },
@@ -578,31 +585,31 @@
       ]
     },
     "chula-vista/eastlake-titans": {
-      "checked": "2026-12-25",
+      "checked": "2027-01-01",
       "games": [
         {
           "date": "2027-01-02",
           "opponent": "@ Rancho Bernardo",
           "time": "TBA",
-          "result": "",
+          "result": "Canceled",
           "source": "https://www.si.com/high-school/stats/california/baseball/games/6750736-eastlake-vs-rancho-bernardo"
         }
       ]
     },
     "san-diego/rancho-bernardo-broncos": {
-      "checked": "2026-12-25",
+      "checked": "2027-01-01",
       "games": [
         {
           "date": "2027-01-02",
           "opponent": "vs Eastlake",
           "time": "TBA",
-          "result": "",
+          "result": "Canceled",
           "source": "https://www.si.com/high-school/stats/california/baseball/games/6750736-eastlake-vs-rancho-bernardo"
         }
       ]
     },
     "santa-ana/mater-dei-monarchs": {
-      "checked": "2026-12-26",
+      "checked": "2027-01-01",
       "games": [
         {
           "date": "2027-01-09",
@@ -610,6 +617,13 @@
           "time": "10:00am",
           "result": "",
           "source": "https://www.nfhsnetwork.com/events/notre-dame-high-school-sherman-oaks-sherman-oaks-ca/gam274a9f7061"
+        },
+        {
+          "date": "2027-01-13",
+          "opponent": "vs Mira Costa",
+          "time": "6:00pm",
+          "result": "",
+          "source": "https://www.miracostabaseball.com/_files/ugd/8b3864_04fc10d836cb4d3ebe1075c85138b106.pdf"
         }
       ]
     },
@@ -705,13 +719,13 @@
       ]
     },
     "san-marcos/mission-hills-grizzlies": {
-      "checked": "2026-12-29",
+      "checked": "2027-01-01",
       "games": [
         {
           "date": "2027-01-02",
           "opponent": "@ Mt. Carmel",
           "time": "TBA",
-          "result": "",
+          "result": "Canceled",
           "source": "https://www.si.com/high-school/stats/california/baseball/games/7052029-mission-hills-vs-mt-carmel"
         },
         {
@@ -743,7 +757,7 @@
       ]
     },
     "san-diego/torrey-pines-falcons": {
-      "checked": "2026-12-29",
+      "checked": "2027-01-01",
       "games": [
         {
           "date": "2027-01-09",
@@ -751,6 +765,13 @@
           "time": "TBA",
           "result": "",
           "source": "https://www.si.com/high-school/stats/california/baseball/games/6837874-la-jolla-country-day-vs-torrey-pines"
+        },
+        {
+          "date": "2027-01-12",
+          "opponent": "@ Del Norte",
+          "time": "TBA",
+          "result": "",
+          "source": "https://www.si.com/high-school/stats/california/baseball/games/7052263-torrey-pines-vs-del-norte"
         }
       ]
     },
