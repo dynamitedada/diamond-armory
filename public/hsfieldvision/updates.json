@@ -566,7 +566,7 @@
       ]
     },
     "oceanside/oceanside-pirates": {
-      "checked": "2026-12-30",
+      "checked": "2027-01-01",
       "games": [
         {
           "date": "2026-12-23",
@@ -581,6 +581,13 @@
           "time": "TBA",
           "result": "",
           "source": "https://www.si.com/high-school/stats/california/baseball/games/7006785-carlsbad-vs-oceanside"
+        },
+        {
+          "date": "2027-01-09",
+          "opponent": "vs Valley Center",
+          "time": "TBA",
+          "result": "",
+          "source": "https://www.si.com/high-school/stats/california/baseball/games/7477150-valley-center-vs-oceanside"
         }
       ]
     },
