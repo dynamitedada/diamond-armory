@@ -330,7 +330,7 @@
       ]
     },
     "manhattan-beach/mira-costa-mustangs": {
-      "checked": "2027-01-01",
+      "checked": "2027-01-02",
       "games": [
         {
           "date": "2027-01-09",
@@ -383,6 +383,13 @@
           "date": "2027-01-13",
           "opponent": "@ Mater Dei",
           "time": "6:00pm",
+          "result": "",
+          "source": "https://www.miracostabaseball.com/_files/ugd/8b3864_04fc10d836cb4d3ebe1075c85138b106.pdf"
+        },
+        {
+          "date": "2027-01-16",
+          "opponent": "@ El Camino Real",
+          "time": "10:00am",
           "result": "",
           "source": "https://www.miracostabaseball.com/_files/ugd/8b3864_04fc10d836cb4d3ebe1075c85138b106.pdf"
         }
@@ -826,7 +833,7 @@
       ]
     },
     "playa-del-rey/st-bernard-vikings": {
-      "checked": "2026-12-29",
+      "checked": "2027-01-02",
       "games": [
         {
           "date": "2027-01-06",
@@ -834,6 +841,13 @@
           "time": "4:45pm",
           "result": "",
           "source": "https://www.stbernardhs.org/apps/events/2027/1/6/57444269/?id=1"
+        },
+        {
+          "date": "2027-01-16",
+          "opponent": "vs Oakwood",
+          "time": "9:00am",
+          "result": "",
+          "source": "https://www.oakwoodschool.org/team-detail?Team=253777"
         }
       ]
     },
@@ -949,6 +963,68 @@
           "time": "10:30am",
           "result": "",
           "source": "https://www.cifsdshome.org/widget/calendar?apply_wp_styles=1&available_event_type_ids%5B0%5D=home&available_event_type_ids%5B1%5D=away&available_event_type_ids%5B2%5D=neutral&available_event_type_ids%5B3%5D=2&available_event_type_ids%5B4%5D=3&available_event_type_ids%5B5%5D=4&available_event_type_ids%5B6%5D=5&event_type_ids%5B0%5D=home&event_type_ids%5B1%5D=away&event_type_ids%5B2%5D=neutral&filters%5B0%5D=year&filters%5B1%5D=sport&filters%5B2%5D=level&filters%5B3%5D=game_type&filters%5B4%5D=opponent&filters%5B5%5D=facility&hide_past_dates=1&layout=top&page=1&school_id=731&view=listYear&year=2026"
+        }
+      ]
+    },
+    "north-hollywood/oakwood-owls": {
+      "checked": "2027-01-02",
+      "games": [
+        {
+          "date": "2027-01-09",
+          "opponent": "@ Cantwell-Sacred Heart of Mary",
+          "time": "11:00am",
+          "result": "",
+          "source": "https://www.oakwoodschool.org/team-detail?Team=253777"
+        },
+        {
+          "date": "2027-01-16",
+          "opponent": "@ St. Bernard",
+          "time": "9:00am",
+          "result": "",
+          "source": "https://www.oakwoodschool.org/team-detail?Team=253777"
+        },
+        {
+          "date": "2027-01-16",
+          "opponent": "@ Culver City",
+          "time": "12:00pm",
+          "result": "",
+          "source": "https://www.oakwoodschool.org/team-detail?Team=253777"
+        }
+      ]
+    },
+    "montebello/cantwell-sacred-heart-of-mary-cardinals": {
+      "checked": "2027-01-02",
+      "games": [
+        {
+          "date": "2027-01-09",
+          "opponent": "vs Oakwood",
+          "time": "11:00am",
+          "result": "",
+          "source": "https://www.oakwoodschool.org/team-detail?Team=253777"
+        }
+      ]
+    },
+    "culver-city/culver-city-centaurs": {
+      "checked": "2027-01-02",
+      "games": [
+        {
+          "date": "2027-01-16",
+          "opponent": "vs Oakwood",
+          "time": "12:00pm",
+          "result": "",
+          "source": "https://www.oakwoodschool.org/team-detail?Team=253777"
+        }
+      ]
+    },
+    "woodland-hills/el-camino-real-royals": {
+      "checked": "2027-01-02",
+      "games": [
+        {
+          "date": "2027-01-16",
+          "opponent": "vs Mira Costa",
+          "time": "10:00am",
+          "result": "",
+          "source": "https://www.miracostabaseball.com/_files/ugd/8b3864_04fc10d836cb4d3ebe1075c85138b106.pdf"
         }
       ]
     }
